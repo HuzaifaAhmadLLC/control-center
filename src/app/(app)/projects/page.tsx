@@ -5,7 +5,7 @@ import { addActivity, currentUser, update, type Project, type ProjectStatus } fr
 import { useData, useUser } from '@/lib/use-store';
 
 const STATUSES: ProjectStatus[] = ['Active', 'In Progress', 'Planning', 'Completed', 'On Hold'];
-const types = ['Ecommerce', 'Corporate', 'Portfolio', 'Landing Page', 'Blog', 'Other'];
+const types = ['Service Website', 'Corporate', 'Landing Page', 'Ecommerce', 'Portfolio', 'Blog', 'Other'];
 
 type FormState = {
   name: string; type: string; status: ProjectStatus; phase: string;

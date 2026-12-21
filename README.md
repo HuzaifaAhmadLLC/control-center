@@ -26,6 +26,7 @@ Owner login: `owner` / `ChangeMeNow!123`. Admin login: `admin` / `Admin@123`. Th
 - **All Projects** — multi-business website portfolio, niches, stages, progress and assigned agents
 - **Agent Office** — live OpenCode worker floor with role agents, worker machines, task progress and run/pause controls
 - **Project Chat** — ChatGPT-style project context, source notes and agent updates
+- **Live Work Queue** — owner prompts, worker status, progress, outputs and changed-file reporting
 - **Reports & History** — QA, bug, progress and final reports
 - **Approvals** — project manager/final QA approval gate before publishing
 - **Members & Access** — Owner-controlled human accounts, roles and passwords
@@ -34,13 +35,23 @@ Owner login: `owner` / `ChangeMeNow!123`. Admin login: `admin` / `Admin@123`. Th
 
 Data Analyzer → Data Checker → Competitor Researcher → All-Rounder → Project Planner → Backend Developer → Frontend Developer → Database Developer → Testing Agent → Bug Detector → Bug Solver → Project Manager → Content Publisher → Product Lister → Final QA Manager.
 
-## Project tools
+## Active project
 
-RC Rush is one project workspace and includes Storefront, Products, Cart, Checkout, COD/Bank Transfer, Orders, Track Order and payment settings.
+The workspace currently contains one active project: **GrowthForge Marketing Agency Website**. Its source workspace is `projects/growthforge-marketing-agency`. Projects remain local while agents build and test; Vercel deployment is only allowed after final owner approval.
+
+## Local OpenCode worker
+
+Send an idea or change request from **Project ChatGPT**, then run the local bridge from the project root:
+
+```powershell
+npm run worker
+```
+
+The worker reads `data/work-queue.json`, runs the local `opencode run` command inside the relevant project folder and writes status/output back for **Live Work Queue**. OpenCode must be installed and available on PATH.
 
 ## Seed workspace
 
-Stored in browser `localStorage` under key `cc_data_v8`. Clearing site data resets to an agency workspace with 5 local-only business projects, 15 fully trained software agents, local previews, reports, chat, approvals and project workspaces. Vercel links are added only after final approval. For real production use, connect a proper backend/database and real auth.
+Stored in browser `localStorage` under key `cc_data_v9`. Clearing site data resets to one local-only GrowthForge project, 15 fully trained software agents, local previews, reports, chat, approvals and a work queue. Vercel links are added only after final approval. For real production use, connect a proper backend/database and real auth.
 
 ## Build
 

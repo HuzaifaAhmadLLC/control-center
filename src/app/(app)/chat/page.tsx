@@ -15,7 +15,15 @@ export default function ProjectChatPage() {
   function send() {
     if (!message.trim() || !project) return;
     const actor = currentUser()?.username || 'owner';
-    update(d => d.chat.push({ id: uid('msg'), projectId: project.id, at: new Date().toISOString(), sender: actor, senderType: 'owner', text: message.trim() }));
+    const now = new Date().toISOString();
+    const workItem = { id: uid('work'), projectId: project.id, prompt: message.trim(), status: 'Queued' as const, progress: 0, currentStep: 'Waiting for local OpenCode worker', assignedAgentIds: project.agentIds, output: 'Prompt queued. The local worker will pick it up and report progress here.', filesChanged: [], workspacePath: project.workspacePath || `projects/${project.slug}`, createdAt: now, updatedAt: now };
+    update(d => {
+      d.chat.push({ id: uid('msg'), projectId: project.id, at: now, sender: actor, senderType: 'owner', text: message.trim() });
+      d.workItems.unshift(workItem);
+      const target = d.projects.find(p => p.id === project.id);
+      if (target) { target.status = 'In Progress'; target.pipelineStage = 'Prompt queued'; target.updatedAt = now; }
+    });
+    void fetch('/api/work', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(workItem) }).catch(() => undefined);
     addActivity(actor, 'project_message_sent', 'project', `${project.name}: ${message.trim().slice(0, 80)}`);
     setMessage('');
   }
@@ -26,7 +34,9 @@ export default function ProjectChatPage() {
     const title = idea.trim().split(/\r?\n/)[0].slice(0, 80) || 'New Website Project';
     const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-4);
     const id = `p${Date.now().toString(36)}`;
+    const workItem = { id: uid('work'), projectId: id, prompt: idea.trim(), status: 'Queued' as const, progress: 0, currentStep: 'Waiting for local OpenCode worker', assignedAgentIds: [] as string[], output: 'New project brief queued for the local worker.', filesChanged: [], workspacePath: `projects/${slug}`, createdAt: now, updatedAt: now };
     update(d => {
+      workItem.assignedAgentIds = d.agents.map(a => a.id);
       d.projects.unshift({
         id, name: title, slug, type: 'Website', status: 'Planning', phase: 'Idea Intake',
         description: idea.trim(), storeId: null, agentIds: d.agents.map(a => a.id),
@@ -34,11 +44,13 @@ export default function ProjectChatPage() {
         client: 'To be confirmed', priority: 'Medium', progress: 0, tasksTotal: 0, tasksDone: 0,
         health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Idea Intake',
         previewUrl: `http://127.0.0.1:3010/preview/${slug}`, localUrl: `http://127.0.0.1:3010/preview/${slug}`,
-        deploymentStatus: 'Local Testing',
+        deploymentStatus: 'Local Testing', workspacePath: `projects/${slug}`,
       });
       d.chat.unshift({ id: uid('msg'), projectId: id, at: now, sender: currentUser()?.username || 'owner', senderType: 'owner', text: `New local project created from idea: ${idea.trim()}` });
       d.chat.unshift({ id: uid('msg'), projectId: id, at: now, sender: 'project-planner', senderType: 'agent', text: 'Idea received. The agent pipeline will first understand the brief, niche, concerns, scope and success criteria before planning work.' });
+      d.workItems.unshift(workItem);
     });
+    void fetch('/api/work', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(workItem) }).catch(() => undefined);
     addActivity(currentUser()?.username || 'owner', 'project_created_from_idea', 'project', title);
     setProjectId(id);
     setIdea('');

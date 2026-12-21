@@ -14,6 +14,7 @@ const nav: NavItem[] = [
   { href: '/agents', label: 'Agent Office', icon: '♟', group: 'Agency', roles: ['Owner', 'Admin'] },
   { href: '/reports', label: 'Reports & History', icon: '▥', group: 'Agency' },
   { href: '/chat', label: 'Project ChatGPT', icon: '✦', group: 'Agency' },
+  { href: '/work', label: 'Live Work Queue', icon: '▶', group: 'Agency' },
   { href: '/approvals', label: 'Approvals', icon: '✓', group: 'Agency', roles: ['Owner', 'Admin', 'Manager'] },
   { href: '/users', label: 'Members & Access', icon: '☺', group: 'Team', roles: ['Owner'] },
   { href: '/settings', label: 'Settings', icon: '⚙', group: 'System' },

@@ -106,6 +106,7 @@ export type Project = {
   localUrl?: string;
   repositoryUrl?: string;
   deploymentStatus?: 'Live' | 'Local Testing' | 'Approved for Deploy' | 'Preview' | 'Not deployed';
+  workspacePath?: string;
 };
 
 export type Product = {
@@ -150,6 +151,20 @@ export type Activity = { id: string; at: string; actor: string; action: string; 
 export type ChatMessage = { id: string; projectId: string; at: string; sender: string; senderType: 'owner' | 'agent' | 'system'; text: string };
 export type Report = { id: string; projectId: string; at: string; author: string; type: 'Progress' | 'QA' | 'Bug' | 'Final'; title: string; summary: string; status: 'Open' | 'Resolved' | 'Approved' };
 export type Approval = { id: string; projectId: string; at: string; requestedBy: string; stage: string; status: 'Pending' | 'Approved' | 'Changes Requested'; note: string };
+export type WorkItem = {
+  id: string;
+  projectId: string;
+  prompt: string;
+  status: 'Queued' | 'Planning' | 'In Progress' | 'Blocked' | 'Completed';
+  progress: number;
+  currentStep: string;
+  assignedAgentIds: string[];
+  output: string;
+  filesChanged: string[];
+  workspacePath: string;
+  createdAt: string;
+  updatedAt: string;
+};
 
 export type Data = {
   users: User[];
@@ -163,11 +178,12 @@ export type Data = {
   chat: ChatMessage[];
   reports: Report[];
   approvals: Approval[];
+  workItems: WorkItem[];
   activeStoreId: string;
   session: string | null;
 };
 
-const KEY = 'cc_data_v8';
+const KEY = 'cc_data_v9';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -268,7 +284,7 @@ function seed(): Data {
   const agents: Agent[] = agentSeed.map(([id, name, username, specialty, description, currentTask, workingState, progress, stage], index) => ({
     id, userId: '', name, username, email: `${username}@agents.controlcenter.local`, phone: '',
     specialty, status: 'Active', storeIds: index >= 5 && index <= 14 ? ['s1'] : [],
-    projectIds: ['p1', 'p2', 'p3', 'p4', 'p5'], tasks: 8 + index * 2, rating: 4.5 + (index % 5) / 10,
+    projectIds: ['p1'], tasks: 8 + index * 2, rating: 4.5 + (index % 5) / 10,
     joinedAt: now, agentType: name, description, workingState,
     currentTask, machine: `OpenCode Worker ${String((index % 4) + 1).padStart(2, '0')}`,
     progress, stage, lastActivity: now, output: 'Waiting for the next pipeline event.',
@@ -283,34 +299,25 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Multi-Agent Delivery', description: 'RC cars storefront for Pakistan with COD, bank transfer and product operations.', storeId: 's1', agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'RC Rush Pakistan', niche: 'RC Cars & Toys', client: 'RC Rush Pakistan', priority: 'High', progress: 78, tasksTotal: 42, tasksDone: 33, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Final QA', previewUrl: 'http://127.0.0.1:3010/storefront', localUrl: 'http://127.0.0.1:3010/storefront', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center', deploymentStatus: 'Local Testing' },
-      { id: 'p2', name: 'Urban Threads Fashion Website', slug: 'urban-threads-fashion', type: 'Ecommerce', status: 'In Progress', phase: 'Design & Content', description: 'Fashion ecommerce website with catalog, content publishing and conversion-focused UX.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a7', 'a9', 'a12', 'a13', 'a14', 'a15'], createdAt: now, updatedAt: now, business: 'Urban Threads', niche: 'Fashion & Apparel', client: 'Urban Threads', priority: 'Medium', progress: 46, tasksTotal: 35, tasksDone: 16, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Development' },
-      { id: 'p3', name: 'DineDash Restaurant Platform', slug: 'dinedash-restaurant', type: 'Web App', status: 'Planning', phase: 'Research & Scope', description: 'Restaurant ordering and delivery platform for local food businesses.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a6', 'a8', 'a12'], createdAt: now, updatedAt: now, business: 'DineDash', niche: 'Food & Restaurants', client: 'DineDash Local', priority: 'High', progress: 22, tasksTotal: 50, tasksDone: 11, health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Discovery' },
-      { id: 'p4', name: 'PropertyHub Real Estate Portal', slug: 'propertyhub-real-estate', type: 'Marketplace', status: 'In Progress', phase: 'Development', description: 'Property listings, agent profiles, search and lead management portal.', storeId: null, agentIds: ['a1', 'a3', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12'], createdAt: now, updatedAt: now, business: 'PropertyHub', niche: 'Real Estate', client: 'PropertyHub PK', priority: 'Critical', progress: 61, tasksTotal: 64, tasksDone: 39, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Testing' },
-      { id: 'p5', name: 'SaaSFlow CRM Dashboard', slug: 'saasflow-crm', type: 'SaaS Platform', status: 'Planning', phase: 'Architecture', description: 'Multi-tenant CRM dashboard with teams, pipelines and reporting.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a15'], createdAt: now, updatedAt: now, business: 'SaaSFlow', niche: 'B2B Software', client: 'SaaSFlow Inc.', priority: 'Medium', progress: 15, tasksTotal: 72, tasksDone: 11, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Planning' },
+      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'Planning', phase: 'Idea Intake', description: 'A premium marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 0, tasksTotal: 0, tasksDone: 0, health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Discovery', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
     ],
     products: rcProducts('s1'),
     orders: [],
     cart: [],
     activity: [
-      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'Agency workspace ready with multi-agent delivery pipeline.' },
-      { id: uid('act'), at: now, actor: 'project-manager', action: 'pipeline_started', entity: 'project', detail: 'RC Rush Pakistan Store moved to Final QA.' },
-      { id: uid('act'), at: now, actor: 'testing-agent', action: 'test_run_completed', entity: 'project', detail: 'PropertyHub regression suite completed with 39/64 tasks done.' },
+      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'GrowthForge Marketing Agency project workspace ready for discovery.' },
+      { id: uid('act'), at: now, actor: 'project-planner', action: 'pipeline_started', entity: 'project', detail: 'GrowthForge Marketing Agency Website is ready for the first owner brief.' },
     ],
     chat: [
-      { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-manager', senderType: 'agent', text: 'All assigned agents have reported. The RC Rush build is in final QA and waiting for owner approval.' },
-      { id: uid('msg'), projectId: 'p1', at: now, sender: 'bug-detector', senderType: 'agent', text: 'No release-blocking defects found in the latest regression pass. Checkout and order tracking were checked.' },
-      { id: uid('msg'), projectId: 'p4', at: now, sender: 'project-manager', senderType: 'agent', text: 'PropertyHub is in testing. Bug Detector and Bug Solver are active on the current build.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'GrowthForge workspace is ready. Send the agency vision, services, target clients and concerns here to start the local build.' },
     ],
     reports: [
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'RC Rush regression pass', summary: 'Storefront, cart, COD checkout, bank transfer and order tracking checked.', status: 'Open' },
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'final-qa-manager', type: 'Final', title: 'RC Rush release checklist', summary: 'Awaiting owner review before publishing the final release.', status: 'Open' },
-      { id: uid('rpt'), projectId: 'p4', at: now, author: 'bug-detector', type: 'Bug', title: 'PropertyHub test findings', summary: 'Two medium-priority issues assigned to Bug Solver Agent.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Marketing agency discovery pending', summary: 'Waiting for the owner brief before the research and planning agents begin.', status: 'Open' },
     ],
     approvals: [
-      { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Pending', note: 'Owner approval required before content publishing and final handoff.' },
-      { id: uid('apr'), projectId: 'p4', at: now, requestedBy: 'project-manager', stage: 'Testing', status: 'Pending', note: 'Approve test scope to continue final regression.' },
+      { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Pending', note: 'Final owner approval will be required before any Vercel deployment.' },
     ],
+    workItems: [],
     activeStoreId: 's1',
     session: null,
   };

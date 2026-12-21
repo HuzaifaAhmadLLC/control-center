@@ -11,6 +11,7 @@ export default function DashboardPage() {
   const review = data.agents.filter(a => a.workingState === 'Reviewing').length;
   const blockers = data.projects.filter(p => p.health === 'Blocked').length;
   const pendingApprovals = data.approvals.filter(a => a.status === 'Pending').length;
+  const activeWork = data.workItems.filter(w => w.status !== 'Completed').length;
   const totalTasks = data.projects.reduce((sum, p) => sum + (p.tasksTotal || 0), 0);
   const doneTasks = data.projects.reduce((sum, p) => sum + (p.tasksDone || 0), 0);
   const avgProgress = data.projects.length
@@ -22,6 +23,7 @@ export default function DashboardPage() {
     { label: 'Working Agents', value: working, note: `${data.agents.length} agents in office`, href: '/agents', color: 'emerald' },
     { label: 'Tasks Completed', value: `${doneTasks}/${totalTasks}`, note: `${avgProgress}% average progress`, href: '/reports', color: 'blue' },
     { label: 'Awaiting Approval', value: pendingApprovals, note: blockers ? `${blockers} blocked project` : 'Pipeline moving', href: '/approvals', color: 'violet' },
+    { label: 'Live Work Queue', value: activeWork, note: 'Prompts waiting / in progress', href: '/work', color: 'blue' },
   ];
 
   return (
@@ -35,7 +37,7 @@ export default function DashboardPage() {
         <Link href="/projects" className="btn btn-primary">+ Start Project</Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
         {stats.map(s => (
           <Link key={s.label} href={s.href} className="card p-5 hover:shadow-md transition-shadow">
             <div className="stat-label">{s.label}</div>
