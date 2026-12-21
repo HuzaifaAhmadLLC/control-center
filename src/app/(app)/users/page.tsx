@@ -18,11 +18,11 @@ export default function UsersPage() {
   const [pw, setPw] = useState({ old: '', next: '' });
   const [msg, setMsg] = useState('');
 
-  const isAdmin = !!user && ['Owner', 'Admin'].includes(user.role);
+  const isOwner = user?.role === 'Owner';
   useEffect(() => { setMounted(true); }, []);
-  useEffect(() => { if (mounted && user && !isAdmin) router.replace('/dashboard'); }, [mounted, user, isAdmin, router]);
+  useEffect(() => { if (mounted && user && !isOwner) router.replace('/dashboard'); }, [mounted, user, isOwner, router]);
 
-  if (!mounted || !isAdmin) return <div className="min-h-screen flex items-center justify-center text-slate-500">Loading…</div>;
+  if (!mounted || !isOwner) return <div className="min-h-screen flex items-center justify-center text-slate-500">Loading…</div>;
 
   function save() {
     if (!form) return;
@@ -63,6 +63,21 @@ export default function UsersPage() {
 
   function resetPw() {
     if (!pwUser) return;
+    if (pwUser.id !== me?.id) {
+      if (pw.next.length < 8) {
+        setMsg('New password must be at least 8 characters.');
+        return;
+      }
+      update(d => {
+        const target = d.users.find(u => u.id === pwUser.id);
+        if (target) target.password = pw.next;
+      });
+      addActivity(me?.username || 'owner', 'member_password_set', 'user', `${pwUser.username} password set by owner`);
+      setMsg('Member password updated.');
+      setPwUser(null);
+      setPw({ old: '', next: '' });
+      return;
+    }
     const res = doChangePassword(pwUser.id, pw.old, pw.next);
     setMsg(res.ok ? 'Password updated.' : (res.error || 'Failed.'));
     if (res.ok) { setPwUser(null); setPw({ old: '', next: '' }); }
@@ -71,7 +86,7 @@ export default function UsersPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><h1 className="text-2xl font-bold">Users &amp; Roles</h1><p className="text-slate-500 mt-1">Manage team accounts, roles and access.</p></div>
+        <div><h1 className="text-2xl font-bold">Members &amp; Access</h1><p className="text-slate-500 mt-1">Owner-only control for member accounts, roles and access.</p></div>
         <button className="btn btn-primary" onClick={() => setForm({ ...blank })}>+ Add User</button>
       </div>
       {msg && <div className="rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-sm px-4 py-3">{msg}</div>}
@@ -129,7 +144,7 @@ export default function UsersPage() {
             <h2 className="text-xl font-bold mb-1">Reset Password</h2>
             <p className="text-sm text-slate-500 mb-5">User: {pwUser.username}</p>
             <div className="space-y-4">
-              <div><label className="label">Current password</label><input className="input" type="password" value={pw.old} onChange={e => setPw({ ...pw, old: e.target.value })} /></div>
+              {pwUser.id === me?.id && <div><label className="label">Current password</label><input className="input" type="password" value={pw.old} onChange={e => setPw({ ...pw, old: e.target.value })} /></div>}
               <div><label className="label">New password (8+ characters)</label><input className="input" type="password" value={pw.next} onChange={e => setPw({ ...pw, next: e.target.value })} /></div>
             </div>
             <div className="flex gap-2 justify-end mt-6">

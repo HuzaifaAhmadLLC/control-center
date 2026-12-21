@@ -6,12 +6,12 @@ import { addActivity, currentUser, uid, update, type Agent, type AgentStatus } f
 import { useData, useUser } from '@/lib/use-store';
 
 type FormState = {
-  name: string; username: string; email: string; phone: string; password: string;
+  name: string; username: string; email: string; phone: string;
   specialty: string; storeIds: string[]; projectIds: string[]; status: AgentStatus;
 };
 
 const blank: FormState = {
-  name: '', username: '', email: '', phone: '', password: 'Agent@123',
+  name: '', username: '', email: '', phone: '',
   specialty: 'Store Operations', storeIds: [], projectIds: [], status: 'Active',
 };
 
@@ -35,8 +35,8 @@ export default function AgentsPage() {
   function save() {
     if (!form) return;
     if (!form.name.trim() || !form.username.trim()) { alert('Name and username are required.'); return; }
-    if (!editId && data.users.some(u => u.username.toLowerCase() === form.username.toLowerCase())) {
-      alert('Username already exists.'); return;
+    if (!editId && data.agents.some(a => a.username.toLowerCase() === form.username.toLowerCase())) {
+      alert('Agent username already exists.'); return;
     }
     const actor = currentUser()?.username || 'system';
     if (editId) {
@@ -47,21 +47,13 @@ export default function AgentsPage() {
           a.specialty = form.specialty.trim(); a.status = form.status;
           a.storeIds = form.storeIds; a.projectIds = form.projectIds;
         }
-        const u = d.users.find(x => x.username.toLowerCase() === form.username.toLowerCase());
-        if (u) { u.name = form.name.trim(); u.email = form.email.trim(); }
       });
       addActivity(actor, 'agent_updated', 'agent', form.name);
     } else {
-      const userId = uid('u');
       const agentId = uid('a');
       update(d => {
-        d.users.push({
-          id: userId, username: form.username.trim(), password: form.password || 'Agent@123',
-          role: 'Agent', name: form.name.trim(), email: form.email.trim(), active: true,
-          createdAt: new Date().toISOString(),
-        });
         d.agents.push({
-          id: agentId, userId, name: form.name.trim(), username: form.username.trim(),
+          id: agentId, userId: '', name: form.name.trim(), username: form.username.trim(),
           email: form.email.trim(), phone: form.phone.trim(), specialty: form.specialty.trim(),
           status: form.status, storeIds: form.storeIds, projectIds: form.projectIds,
           tasks: 0, rating: 5, joinedAt: new Date().toISOString(),
@@ -77,8 +69,6 @@ export default function AgentsPage() {
     update(d => {
       const t = d.agents.find(x => x.id === a.id);
       if (t) t.status = next;
-      const u = d.users.find(x => x.id === a.userId);
-      if (u) u.active = next === 'Active';
     });
     addActivity(currentUser()?.username || 'system', 'agent_status_changed', 'agent', `${a.name} → ${next}`);
   }
@@ -86,7 +76,7 @@ export default function AgentsPage() {
   function startEdit(a: Agent) {
     setEditId(a.id);
     setForm({
-      name: a.name, username: a.username, email: a.email, phone: a.phone, password: '',
+      name: a.name, username: a.username, email: a.email, phone: a.phone,
       specialty: a.specialty, storeIds: [...a.storeIds], projectIds: [...a.projectIds], status: a.status,
     });
   }
@@ -150,7 +140,6 @@ export default function AgentsPage() {
               <div><label className="label">Email</label><input className="input" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></div>
               <div><label className="label">Phone</label><input className="input" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></div>
               <div><label className="label">Specialty</label><input className="input" value={form.specialty} onChange={e => setForm({ ...form, specialty: e.target.value })} /></div>
-              {!editId && <div><label className="label">Login password</label><input className="input" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} /></div>}
               <div><label className="label">Status</label>
                 <select className="input" value={form.status} onChange={e => setForm({ ...form, status: e.target.value as AgentStatus })}>
                   <option>Active</option><option>On Leave</option><option>Inactive</option>

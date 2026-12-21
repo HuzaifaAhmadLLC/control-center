@@ -12,7 +12,7 @@ const nav: NavItem[] = [
   { href: '/dashboard', label: 'Overview', icon: '▦', group: 'Workspace' },
   { href: '/projects', label: 'Websites & Projects', icon: '▤', group: 'Workspace' },
   { href: '/agents', label: 'Agents', icon: '♟', group: 'Team', roles: ['Owner', 'Admin'] },
-  { href: '/users', label: 'Users & Roles', icon: '☺', group: 'Team', roles: ['Owner', 'Admin'] },
+  { href: '/users', label: 'Members & Access', icon: '☺', group: 'Team', roles: ['Owner'] },
   { href: '/stores', label: 'All Stores', icon: '▣', group: 'Stores' },
   { href: '/storefront', label: 'Storefront', icon: '◈', group: 'Stores' },
   { href: '/products', label: 'Products', icon: '⬡', group: 'Stores' },

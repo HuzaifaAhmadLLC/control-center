@@ -7,6 +7,8 @@ import { useData, useUser } from '@/lib/use-store';
 export default function DashboardPage() {
   const data = useData();
   const user = useUser();
+  const isOwner = user?.role === 'Owner';
+  const isAdmin = user?.role === 'Admin';
   const revenue = allRevenue(data);
   const pending = data.orders.filter(o => o.status === 'Pending (COD)' || o.status === 'Awaiting Payment').length;
   const activeAgents = data.agents.filter(a => a.status === 'Active').length;
@@ -23,8 +25,13 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Team Control Center</h1>
-        <p className="text-slate-500 mt-1">Welcome back, {user?.name || user?.username}. Manage your stores, agents and projects in one place.</p>
+        <div className="text-xs font-bold uppercase tracking-wide text-orange-600">{isOwner ? 'Owner Command Center' : 'Admin Operations'}</div>
+        <h1 className="text-2xl font-bold">{isOwner ? 'Owner Dashboard' : 'Admin Dashboard'}</h1>
+        <p className="text-slate-500 mt-1">
+          Welcome back, {user?.name || user?.username}. {isOwner
+            ? 'You have full control over the team, stores, projects and settings.'
+            : 'Manage the day-to-day store, agent, project and order operations.'}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -126,7 +133,23 @@ export default function DashboardPage() {
           <Link href="/stores" className="btn btn-primary">Manage Stores</Link>
           <Link href="/agents" className="btn btn-outline">Manage Agents</Link>
           <Link href="/projects" className="btn btn-outline">New Project</Link>
-          <Link href="/settings" className="btn btn-outline">Settings</Link>
+          <Link href={isOwner ? '/users' : '/orders'} className="btn btn-outline">{isOwner ? 'Manage Members' : 'Manage Orders'}</Link>
+        </div>
+      </div>
+
+      <div className={`rounded-xl border p-5 ${isOwner ? 'border-orange-200 bg-orange-50' : 'border-blue-200 bg-blue-50'}`}>
+        <div className="flex items-start gap-3">
+          <div className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold ${isOwner ? 'bg-orange-600 text-white' : 'bg-blue-600 text-white'}`}>
+            {isOwner ? 'O' : 'A'}
+          </div>
+          <div>
+            <h2 className="font-semibold">{isOwner ? 'Owner access is active' : 'Admin access is active'}</h2>
+            <p className="text-sm text-slate-600 mt-1">
+              {isOwner
+                ? 'You can manage members, agent assignments, stores, websites, payments and all order operations.'
+                : 'You can manage assigned operational work including agents, stores, websites, products and orders.'}
+            </p>
+          </div>
         </div>
       </div>
     </div>

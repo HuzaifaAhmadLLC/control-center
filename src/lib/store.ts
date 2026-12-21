@@ -127,7 +127,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v2';
+const KEY = 'cc_data_v5';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -194,35 +194,27 @@ function simpleProducts(storeId: string, kind: 'fashion' | 'gadget'): Product[] 
 function seed(): Data {
   const now = new Date().toISOString();
   const stores: Store[] = [
-    { id: 's1', name: 'RC Rush Pakistan', slug: 'rc-rush-pakistan', category: 'RC Cars & Toys', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Pakistan-focused RC car store with COD and bank transfer.', agentIds: ['a1', 'a2'], createdAt: now, settings: defaultSettings('+92 300 1234567', 'support@rcrush.pk') },
-    { id: 's2', name: 'Urban Threads PK', slug: 'urban-threads-pk', category: 'Fashion & Apparel', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Everyday wear and premium apparel for the local market.', agentIds: ['a1', 'a3'], createdAt: now, settings: defaultSettings('+92 301 4567890', 'support@urbanthreads.pk') },
-    { id: 's3', name: 'TechZone Pakistan', slug: 'techzone-pakistan', category: 'Electronics & Gadgets', country: 'Pakistan', currency: 'PKR', status: 'Setup', description: 'Audio, wearables and everyday tech accessories.', agentIds: ['a2', 'a3'], createdAt: now, settings: defaultSettings('+92 302 7654321', 'support@techzone.pk') },
+    { id: 's1', name: 'RC Rush Pakistan', slug: 'rc-rush-pakistan', category: 'RC Cars & Toys', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Pakistan-focused RC car store with COD and bank transfer.', agentIds: ['a1', 'a2', 'a3'], createdAt: now, settings: defaultSettings('+92 300 1234567', 'support@rcrush.pk') },
   ];
   return {
     users: [
-      { id: 'u1', username: 'owner', password: 'ChangeMeNow!123', role: 'Owner', name: 'Huzaifa Ahmad', email: 'huzaifaahmad6099@gmail.com', active: true, createdAt: now },
+      { id: 'u1', username: 'owner', password: 'ChangeMeNow!123', role: 'Owner', name: 'Workspace Owner', email: 'owner@controlcenter.pk', active: true, createdAt: now },
       { id: 'u2', username: 'admin', password: 'Admin@123', role: 'Admin', name: 'Store Admin', email: 'admin@controlcenter.pk', active: true, createdAt: now },
-      { id: 'u3', username: 'ayesha', password: 'Agent@123', role: 'Agent', name: 'Ayesha Khan', email: 'ayesha@controlcenter.pk', active: true, createdAt: now },
-      { id: 'u4', username: 'ali', password: 'Agent@123', role: 'Agent', name: 'Ali Raza', email: 'ali@controlcenter.pk', active: true, createdAt: now },
-      { id: 'u5', username: 'sana', password: 'Agent@123', role: 'Agent', name: 'Sana Malik', email: 'sana@controlcenter.pk', active: true, createdAt: now },
     ],
     agents: [
-      { id: 'a1', userId: 'u3', name: 'Ayesha Khan', username: 'ayesha', email: 'ayesha@controlcenter.pk', phone: '0300-1112233', specialty: 'Storefront & Design', status: 'Active', storeIds: ['s1', 's2'], projectIds: ['p1', 'p2', 'p4'], tasks: 24, rating: 4.8, joinedAt: now },
-      { id: 'a2', userId: 'u4', name: 'Ali Raza', username: 'ali', email: 'ali@controlcenter.pk', phone: '0301-2223344', specialty: 'Products & Catalog', status: 'Active', storeIds: ['s1', 's3'], projectIds: ['p1', 'p3'], tasks: 18, rating: 4.6, joinedAt: now },
-      { id: 'a3', userId: 'u5', name: 'Sana Malik', username: 'sana', email: 'sana@controlcenter.pk', phone: '0302-3334455', specialty: 'Orders & Customer Support', status: 'Active', storeIds: ['s2', 's3'], projectIds: ['p2', 'p3'], tasks: 31, rating: 4.9, joinedAt: now },
+      { id: 'a1', userId: '', name: 'Ayesha Khan', username: 'ayesha', email: 'ayesha@controlcenter.pk', phone: '0300-1112233', specialty: 'Storefront & Design', status: 'Active', storeIds: ['s1'], projectIds: ['p1'], tasks: 24, rating: 4.8, joinedAt: now },
+      { id: 'a2', userId: '', name: 'Ali Raza', username: 'ali', email: 'ali@controlcenter.pk', phone: '0301-2223344', specialty: 'Products & Catalog', status: 'Active', storeIds: ['s1'], projectIds: ['p1'], tasks: 18, rating: 4.6, joinedAt: now },
+      { id: 'a3', userId: '', name: 'Sana Malik', username: 'sana', email: 'sana@controlcenter.pk', phone: '0302-3334455', specialty: 'Orders & Customer Support', status: 'Active', storeIds: ['s1'], projectIds: ['p1'], tasks: 31, rating: 4.9, joinedAt: now },
     ],
     stores,
     projects: [
-      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Launch', description: 'RC cars storefront for Pakistan with COD and bank transfer.', storeId: 's1', agentIds: ['a1', 'a2'], createdAt: now, updatedAt: now },
-      { id: 'p2', name: 'Urban Threads Storefront', slug: 'urban-threads', type: 'Ecommerce', status: 'In Progress', phase: 'Development', description: 'Fashion storefront with catalog and order flow.', storeId: 's2', agentIds: ['a1', 'a3'], createdAt: now, updatedAt: now },
-      { id: 'p3', name: 'TechZone Website', slug: 'techzone', type: 'Ecommerce', status: 'Planning', phase: 'Design', description: 'Electronics store website and landing pages.', storeId: 's3', agentIds: ['a2', 'a3'], createdAt: now, updatedAt: now },
-      { id: 'p4', name: 'Agency Brand Portal', slug: 'agency-portal', type: 'Corporate', status: 'Active', phase: 'Maintenance', description: 'Company website and team portal.', storeId: null, agentIds: ['a1'], createdAt: now, updatedAt: now },
+      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Launch', description: 'RC cars storefront for Pakistan with COD and bank transfer.', storeId: 's1', agentIds: ['a1', 'a2', 'a3'], createdAt: now, updatedAt: now },
     ],
-    products: [...rcProducts('s1'), ...simpleProducts('s2', 'fashion'), ...simpleProducts('s3', 'gadget')],
+    products: rcProducts('s1'),
     orders: [],
     cart: [],
     activity: [
-      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'Control Center ready with stores, agents and projects.' },
+      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'RC Rush workspace ready with admin access and assigned agents.' },
     ],
     activeStoreId: 's1',
     session: null,
