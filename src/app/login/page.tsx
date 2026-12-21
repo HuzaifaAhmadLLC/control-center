@@ -42,7 +42,7 @@ export default function LoginPage() {
           <form onSubmit={submit} className="space-y-4">
             <div>
               <label className="label">Username</label>
-              <input className="input" value={username} onChange={e => setUsername(e.target.value)} placeholder="owner" autoComplete="username" required />
+              <input className="input" value={username} onChange={e => setUsername(e.target.value)} placeholder="admin" autoComplete="username" required />
             </div>
             <div>
               <label className="label">Password</label>
