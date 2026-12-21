@@ -66,6 +66,16 @@ export type Agent = {
   stage?: string;
   lastActivity?: string;
   output?: string;
+  jobDescription?: string;
+  experienceLevel?: string;
+  expertise?: string[];
+  systemPrompt?: string;
+  expectedOutputs?: string[];
+  qualityStandards?: string[];
+  trainingModules?: string[];
+  trainingProgress?: number;
+  trainingStatus?: 'Not Started' | 'In Training' | 'Fully Trained';
+  handoffRules?: string[];
 };
 
 export type ProjectStatus = 'Active' | 'In Progress' | 'Planning' | 'Completed' | 'On Hold';
@@ -91,6 +101,11 @@ export type Project = {
   health?: 'Healthy' | 'Needs Review' | 'Blocked';
   approvalStatus?: 'Not Started' | 'Testing' | 'Awaiting Approval' | 'Approved';
   pipelineStage?: string;
+  liveUrl?: string;
+  previewUrl?: string;
+  localUrl?: string;
+  repositoryUrl?: string;
+  deploymentStatus?: 'Live' | 'Preview' | 'Not deployed';
 };
 
 export type Product = {
@@ -152,7 +167,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v6';
+const KEY = 'cc_data_v7';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -238,6 +253,18 @@ function seed(): Data {
     ['a14', 'Product Lister Agent', 'product-lister', 'Product Operations', 'Creates product listings, variants, pricing and catalog metadata.', 'Structuring catalog listings and variants', 'Working', 63, 'Publishing'],
     ['a15', 'Final QA Manager Agent', 'final-qa-manager', 'Final Review & Approval', 'Performs final multi-pass review before owner approval and release.', 'Final release checklist and approval gate', 'Reviewing', 88, 'Final QA'],
   ];
+  const profileFor = (name: string, username: string, specialty: string, description: string, stage: string) => ({
+    jobDescription: `Owns ${specialty.toLowerCase()} for every agency project. ${description} This agent must understand the client's idea, business context, niche, constraints and success criteria before producing work.`,
+    experienceLevel: 'Principal expert profile · 20+ years equivalent operating standard',
+    expertise: [specialty, 'OpenCode workflow orchestration', 'Requirement and risk reasoning', 'Evidence-based delivery'],
+    systemPrompt: `You are the ${name}. Work like a principal ${specialty.toLowerCase()} with 20+ years of professional delivery experience. First understand the complete brief and concerns, then inspect project context, make assumptions explicit, produce evidence-backed work, and hand off a production-ready result to the next agent. Never hide uncertainty or ship incomplete work.`,
+    expectedOutputs: [`${stage} execution brief`, 'Evidence-backed deliverable', 'Risk and assumption register', 'Clear handoff for the next agent'],
+    qualityStandards: ['Understand the brief before acting', 'No unverified assumptions', 'Production-ready and maintainable output', 'Document evidence, risks and next steps'],
+    trainingModules: ['Agency Operating System', 'Client brief and niche understanding', specialty, 'OpenCode tools and project context', 'QA, handoff and escalation protocol'],
+    trainingProgress: 100,
+    trainingStatus: 'Fully Trained' as const,
+    handoffRules: ['Summarize completed work', 'Attach evidence or test results', 'List blockers explicitly', 'Define the next agent action'],
+  });
   const agents: Agent[] = agentSeed.map(([id, name, username, specialty, description, currentTask, workingState, progress, stage], index) => ({
     id, userId: '', name, username, email: `${username}@agents.controlcenter.local`, phone: '',
     specialty, status: 'Active', storeIds: index >= 5 && index <= 14 ? ['s1'] : [],
@@ -245,6 +272,7 @@ function seed(): Data {
     joinedAt: now, agentType: name, description, workingState,
     currentTask, machine: `OpenCode Worker ${String((index % 4) + 1).padStart(2, '0')}`,
     progress, stage, lastActivity: now, output: 'Waiting for the next pipeline event.',
+    ...profileFor(name, username, specialty, description, stage),
   }));
   const allAgentIds = agents.map(a => a.id);
   return {
@@ -255,7 +283,7 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Multi-Agent Delivery', description: 'RC cars storefront for Pakistan with COD, bank transfer and product operations.', storeId: 's1', agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'RC Rush Pakistan', niche: 'RC Cars & Toys', client: 'RC Rush Pakistan', priority: 'High', progress: 78, tasksTotal: 42, tasksDone: 33, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Final QA' },
+      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Multi-Agent Delivery', description: 'RC cars storefront for Pakistan with COD, bank transfer and product operations.', storeId: 's1', agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'RC Rush Pakistan', niche: 'RC Cars & Toys', client: 'RC Rush Pakistan', priority: 'High', progress: 78, tasksTotal: 42, tasksDone: 33, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Final QA', liveUrl: 'https://control-center-seven-pi.vercel.app/storefront', previewUrl: 'https://control-center-seven-pi.vercel.app/storefront', localUrl: 'http://127.0.0.1:3010/storefront', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center', deploymentStatus: 'Live' },
       { id: 'p2', name: 'Urban Threads Fashion Website', slug: 'urban-threads-fashion', type: 'Ecommerce', status: 'In Progress', phase: 'Design & Content', description: 'Fashion ecommerce website with catalog, content publishing and conversion-focused UX.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a7', 'a9', 'a12', 'a13', 'a14', 'a15'], createdAt: now, updatedAt: now, business: 'Urban Threads', niche: 'Fashion & Apparel', client: 'Urban Threads', priority: 'Medium', progress: 46, tasksTotal: 35, tasksDone: 16, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Development' },
       { id: 'p3', name: 'DineDash Restaurant Platform', slug: 'dinedash-restaurant', type: 'Web App', status: 'Planning', phase: 'Research & Scope', description: 'Restaurant ordering and delivery platform for local food businesses.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a6', 'a8', 'a12'], createdAt: now, updatedAt: now, business: 'DineDash', niche: 'Food & Restaurants', client: 'DineDash Local', priority: 'High', progress: 22, tasksTotal: 50, tasksDone: 11, health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Discovery' },
       { id: 'p4', name: 'PropertyHub Real Estate Portal', slug: 'propertyhub-real-estate', type: 'Marketplace', status: 'In Progress', phase: 'Development', description: 'Property listings, agent profiles, search and lead management portal.', storeId: null, agentIds: ['a1', 'a3', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12'], createdAt: now, updatedAt: now, business: 'PropertyHub', niche: 'Real Estate', client: 'PropertyHub PK', priority: 'Critical', progress: 61, tasksTotal: 64, tasksDone: 39, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Testing' },

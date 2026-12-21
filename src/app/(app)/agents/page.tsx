@@ -16,6 +16,7 @@ export default function AgentsPage() {
   const [form, setForm] = useState<FormState | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [q, setQ] = useState('');
+  const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
 
   const isAdmin = !!user && ['Owner', 'Admin', 'Manager'].includes(user.role);
   useEffect(() => { setMounted(true); }, []);
@@ -86,14 +87,14 @@ export default function AgentsPage() {
         <div className="flex items-center justify-between mb-4 text-white"><div><h2 className="font-semibold">Live Office Floor</h2><p className="text-xs text-slate-400 mt-1">Each desk represents an OpenCode agent worker.</p></div><span className="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">● {working} workers active</span></div>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
           {agents.map(a => (
-            <div key={a.id} className="monitor-card p-4">
+            <div key={a.id} className="monitor-card p-4 cursor-pointer hover:border-orange-400 transition-colors" onClick={() => setSelectedAgent(a)}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2"><span className={`office-light ${a.workingState === 'Working' ? 'on' : a.workingState === 'Blocked' ? 'danger' : 'idle'}`} /><div><div className="font-semibold text-sm">{a.name}</div><div className="text-[11px] text-slate-400">{a.specialty}</div></div></div>
                 <span className="text-[10px] text-slate-400">{a.workingState || 'Idle'}</span>
               </div>
               <div className="mt-4 rounded-lg bg-slate-800/80 p-3"><div className="text-[10px] uppercase tracking-wide text-slate-500">Current task</div><div className="text-xs text-slate-200 mt-1 min-h-8">{a.currentTask || 'Waiting for assignment'}</div><div className="text-[10px] text-slate-500 mt-2">{a.machine || 'OpenCode Worker'}</div></div>
               <div className="mt-3"><div className="flex justify-between text-[10px] text-slate-400"><span>{a.stage || 'Ready'}</span><span>{a.progress || 0}%</span></div><div className="h-1.5 rounded-full bg-slate-700 mt-1"><div className="h-full bg-orange-500 rounded-full" style={{ width: `${a.progress || 0}%` }} /></div></div>
-              <div className="flex gap-2 mt-4"><button className="btn btn-sm bg-white/10 text-white hover:bg-white/20" onClick={() => toggleAgent(a)}>{a.workingState === 'Working' ? 'Pause' : 'Run Agent'}</button><button className="btn btn-sm bg-white/10 text-slate-300 hover:bg-white/20" onClick={() => edit(a)}>Configure</button></div>
+              <div className="flex gap-2 mt-4"><button className="btn btn-sm bg-white/10 text-white hover:bg-white/20" onClick={e => { e.stopPropagation(); toggleAgent(a); }}>{a.workingState === 'Working' ? 'Pause' : 'Run Agent'}</button><button className="btn btn-sm bg-white/10 text-slate-300 hover:bg-white/20" onClick={e => { e.stopPropagation(); edit(a); }}>Configure</button><button className="btn btn-sm bg-orange-500/20 text-orange-200 hover:bg-orange-500/30" onClick={e => { e.stopPropagation(); setSelectedAgent(a); }}>View JD</button></div>
             </div>
           ))}
         </div>
@@ -111,6 +112,37 @@ export default function AgentsPage() {
               <div className="sm:col-span-2"><div className="label">Assign projects</div><div className="border rounded-lg p-3 grid sm:grid-cols-2 gap-2">{data.projects.map(p => <label key={p.id} className="flex items-start gap-2 text-sm"><input type="checkbox" className="accent-orange-600 mt-1" checked={form.projectIds.includes(p.id)} onChange={() => toggleProject(p.id)} /><span>{p.name}</span></label>)}</div></div>
             </div>
             <div className="flex gap-2 justify-end mt-6"><button className="btn btn-outline" onClick={() => { setForm(null); setEditing(null); }}>Cancel</button><button className="btn btn-primary" onClick={save}>{editing ? 'Save Agent' : 'Create Agent'}</button></div>
+          </div>
+        </div>
+      )}
+
+      {selectedAgent && (
+        <div className="fixed inset-0 z-20 bg-slate-900/70 flex items-center justify-center p-4" onClick={() => setSelectedAgent(null)}>
+          <div className="bg-white rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-auto p-6" onClick={e => e.stopPropagation()}>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-widest text-orange-600">Agent identity &amp; training profile</div>
+                <h2 className="text-2xl font-bold mt-1">{selectedAgent.name}</h2>
+                <p className="text-sm text-slate-500 mt-1">{selectedAgent.specialty} · <span className="font-mono">{selectedAgent.username}</span></p>
+              </div>
+              <div className="text-right"><span className="badge bg-emerald-50 text-emerald-700">{selectedAgent.trainingStatus || 'Fully Trained'}</span><div className="text-xs text-slate-500 mt-2">{selectedAgent.trainingProgress || 100}% readiness</div></div>
+            </div>
+            <div className="mt-5 rounded-xl bg-slate-950 text-slate-100 p-4">
+              <div className="flex justify-between text-xs text-slate-400"><span>Principal expert readiness</span><strong className="text-emerald-300">{selectedAgent.trainingProgress || 100}%</strong></div>
+              <div className="h-2 rounded-full bg-slate-700 mt-2"><div className="h-full bg-emerald-500 rounded-full" style={{ width: `${selectedAgent.trainingProgress || 100}%` }} /></div>
+              <p className="text-xs text-slate-300 mt-3">{selectedAgent.experienceLevel || 'Principal expert operating standard'}</p>
+            </div>
+            <div className="mt-5"><h3 className="font-semibold">Job Description</h3><p className="text-sm text-slate-600 mt-2 leading-6">{selectedAgent.jobDescription || selectedAgent.description}</p></div>
+            <div className="mt-5"><h3 className="font-semibold">What this agent is trained to do</h3><div className="flex flex-wrap gap-2 mt-3">{(selectedAgent.expertise || [selectedAgent.specialty]).map(item => <span key={item} className="badge bg-orange-50 text-orange-700">{item}</span>)}</div></div>
+            <div className="grid md:grid-cols-2 gap-5 mt-6">
+              <div className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold">Training modules</h3><ul className="mt-3 space-y-2 text-sm text-slate-600">{(selectedAgent.trainingModules || []).map(item => <li key={item} className="flex gap-2"><span className="text-emerald-600">✓</span>{item}</li>)}</ul></div>
+              <div className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold">Expected outputs</h3><ul className="mt-3 space-y-2 text-sm text-slate-600">{(selectedAgent.expectedOutputs || []).map(item => <li key={item} className="flex gap-2"><span className="text-orange-600">→</span>{item}</li>)}</ul></div>
+              <div className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold">Quality standards</h3><ul className="mt-3 space-y-2 text-sm text-slate-600">{(selectedAgent.qualityStandards || []).map(item => <li key={item} className="flex gap-2"><span className="text-blue-600">◆</span>{item}</li>)}</ul></div>
+              <div className="rounded-xl border border-slate-200 p-4"><h3 className="font-semibold">Handoff rules</h3><ul className="mt-3 space-y-2 text-sm text-slate-600">{(selectedAgent.handoffRules || []).map(item => <li key={item} className="flex gap-2"><span className="text-violet-600">↗</span>{item}</li>)}</ul></div>
+            </div>
+            <div className="mt-5 rounded-xl bg-slate-50 p-4"><h3 className="font-semibold">Operating instruction</h3><p className="text-sm text-slate-600 mt-2 leading-6">{selectedAgent.systemPrompt}</p></div>
+            <div className="mt-5 flex flex-wrap gap-3 text-sm"><span className="badge bg-slate-100">Current: {selectedAgent.currentTask}</span><span className="badge bg-slate-100">Stage: {selectedAgent.stage}</span><span className="badge bg-slate-100">Projects: {selectedAgent.projectIds.length}</span></div>
+            <div className="flex justify-end mt-6"><button className="btn btn-outline" onClick={() => setSelectedAgent(null)}>Close Profile</button></div>
           </div>
         </div>
       )}
