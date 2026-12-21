@@ -34,7 +34,7 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-orange-600 text-white font-extrabold text-lg mb-4">CC</div>
           <h1 className="text-3xl font-bold text-white">Control Center</h1>
-          <p className="text-slate-400 mt-2 text-sm">RC Rush Pakistan — Team Workspace &amp; Store Management</p>
+          <p className="text-slate-400 mt-2 text-sm">AI Website Development Agency — Owner Control Center</p>
         </div>
         <div className="bg-white rounded-2xl shadow-2xl p-7">
           <h2 className="text-xl font-bold mb-1">Welcome back</h2>
