@@ -1,18 +1,28 @@
 ﻿'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { addActivity, currentUser, doChangePassword, ROLES, update, type Role, type User } from '@/lib/store';
-import { useData } from '@/lib/use-store';
+import { useData, useUser } from '@/lib/use-store';
 
 const blank = { username: '', password: '', name: '', email: '', role: 'Viewer' as Role };
 
 export default function UsersPage() {
   const data = useData();
+  const user = useUser();
+  const router = useRouter();
   const me = data.users.find(u => u.id === data.session);
+  const [mounted, setMounted] = useState(false);
   const [form, setForm] = useState<{ username: string; password: string; name: string; email: string; role: Role } | null>(null);
   const [pwUser, setPwUser] = useState<User | null>(null);
   const [pw, setPw] = useState({ old: '', next: '' });
   const [msg, setMsg] = useState('');
+
+  const isAdmin = !!user && ['Owner', 'Admin'].includes(user.role);
+  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => { if (mounted && user && !isAdmin) router.replace('/dashboard'); }, [mounted, user, isAdmin, router]);
+
+  if (!mounted || !isAdmin) return <div className="min-h-screen flex items-center justify-center text-slate-500">Loading…</div>;
 
   function save() {
     if (!form) return;

@@ -1,32 +1,37 @@
 'use client';
 
 import Link from 'next/link';
-import { addActivity, currentUser, formatPKR, update } from '@/lib/store';
+import { activeStore, addActivity, currentUser, formatPKR, storeCart, update } from '@/lib/store';
 import { useData } from '@/lib/use-store';
 
 export default function CartPage() {
   const data = useData();
-  const items = data.cart.map(i => ({ ...i, product: data.products.find(p => p.id === i.id) })).filter(x => x.product);
+  const store = activeStore(data);
+  const items = storeCart(data).map(i => ({ ...i, product: data.products.find(p => p.id === i.id && p.storeId === store.id) })).filter(x => x.product);
   const subtotal = items.reduce((s, i) => s + (i.product?.price || 0) * i.qty, 0);
   const shipping = subtotal >= 10000 ? 0 : (subtotal > 0 ? 250 : 0);
 
   function qty(id: string, n: number) {
     update(d => {
-      const item = d.cart.find(i => i.id === id);
+      const item = d.cart.find(i => i.storeId === store.id && i.id === id);
       if (!item) return;
-      if (n < 1) d.cart = d.cart.filter(i => i.id !== id);
+      if (n < 1) d.cart = d.cart.filter(i => !(i.storeId === store.id && i.id === id));
       else item.qty = n;
     });
   }
   function clear() {
-    update(d => { d.cart = []; });
+    update(d => { d.cart = d.cart.filter(i => i.storeId !== store.id); });
     const u = currentUser();
-    addActivity(u?.username || 'system', 'cart_cleared', 'cart', 'Cart cleared');
+    addActivity(u?.username || 'system', 'cart_cleared', 'cart', `${store.name}: cart cleared`);
   }
 
   return (
     <div className="space-y-6">
-      <div><h1 className="text-2xl font-bold">Cart</h1><p className="text-slate-500 mt-1">Review your RC cars before checkout.</p></div>
+      <div>
+        <div className="text-xs font-bold uppercase tracking-wide text-orange-600">{store.name}</div>
+        <h1 className="text-2xl font-bold">Cart</h1>
+        <p className="text-slate-500 mt-1">Review products before checkout.</p>
+      </div>
       <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">

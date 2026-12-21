@@ -2,50 +2,49 @@
 
 import { useState } from 'react';
 import ProductCard from '@/components/ProductCard';
-import { formatPKR, type Product } from '@/lib/store';
+import { activeStore, formatPKR, storeProducts, type Product } from '@/lib/store';
 import { useData } from '@/lib/use-store';
-
-const categories = [
-  { value: 'all', label: 'All RC Cars' },
-  { value: 'off-road', label: 'Off-Road Crawlers' },
-  { value: 'drift', label: 'Drift & Racing' },
-  { value: 'monster', label: 'Monster Trucks' },
-  { value: 'stunt', label: 'Stunt & 360' },
-];
 
 export default function StorefrontPage() {
   const data = useData();
+  const store = activeStore(data);
   const [cat, setCat] = useState('all');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState('featured');
   const [detail, setDetail] = useState<Product | null>(null);
 
-  let products = data.products.filter(p =>
+  const products = storeProducts(data);
+  const cats = Array.from(new Set(products.map(p => p.category)));
+  let list = products.filter(p =>
     (cat === 'all' || p.category === cat) &&
     (p.name + ' ' + p.categoryLabel + ' ' + p.description).toLowerCase().includes(q.toLowerCase())
   );
-  if (sort === 'price-low') products = [...products].sort((a, b) => a.price - b.price);
-  if (sort === 'price-high') products = [...products].sort((a, b) => b.price - a.price);
-  if (sort === 'rating') products = [...products].sort((a, b) => b.rating - a.rating);
+  if (sort === 'price-low') list = [...list].sort((a, b) => a.price - b.price);
+  if (sort === 'price-high') list = [...list].sort((a, b) => b.price - a.price);
+  if (sort === 'rating') list = [...list].sort((a, b) => b.rating - a.rating);
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
+          <div className="text-xs font-bold uppercase tracking-wide text-orange-600">{store.name}</div>
           <h1 className="text-2xl font-bold">Storefront</h1>
-          <p className="text-slate-500 mt-1">RC cars for the Pakistan market — {data.products.length} products available.</p>
+          <p className="text-slate-500 mt-1">{products.length} products · {store.currency} · {store.country}</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">COD Available</span>
-          <span className="badge bg-blue-50 text-blue-700 border border-blue-200">Bank Transfer</span>
+          {store.settings.codEnabled && <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">COD Available</span>}
+          {store.settings.bankEnabled && <span className="badge bg-blue-50 text-blue-700 border border-blue-200">Bank Transfer</span>}
         </div>
       </div>
 
       <div className="card p-4 flex flex-wrap gap-4 items-center">
-        <input className="input max-w-sm" placeholder="Search RC cars…" value={q} onChange={e => setQ(e.target.value)} />
+        <input className="input max-w-sm" placeholder="Search products…" value={q} onChange={e => setQ(e.target.value)} />
         <div className="flex flex-wrap gap-2">
-          {categories.map(c => (
-            <button key={c.value} onClick={() => setCat(c.value)} className={`btn btn-sm ${cat === c.value ? 'btn-dark' : 'btn-outline'}`}>{c.label}</button>
+          <button onClick={() => setCat('all')} className={`btn btn-sm ${cat === 'all' ? 'btn-dark' : 'btn-outline'}`}>All</button>
+          {cats.map(c => (
+            <button key={c} onClick={() => setCat(c)} className={`btn btn-sm ${cat === c ? 'btn-dark' : 'btn-outline'}`}>
+              {products.find(p => p.category === c)?.categoryLabel || c}
+            </button>
           ))}
         </div>
         <select className="input max-w-[180px] ml-auto" value={sort} onChange={e => setSort(e.target.value)}>
@@ -57,9 +56,9 @@ export default function StorefrontPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        {products.map(p => <ProductCard key={p.id} product={p} onDetails={setDetail} />)}
+        {list.map(p => <ProductCard key={p.id} product={p} onDetails={setDetail} />)}
       </div>
-      {products.length === 0 && <div className="card p-10 text-center text-slate-500">No products match your search.</div>}
+      {list.length === 0 && <div className="card p-10 text-center text-slate-500">No products match your search. Add products from the Products page.</div>}
 
       {detail && (
         <div className="fixed inset-0 z-20 bg-slate-900/50 flex items-center justify-center p-4" onClick={() => setDetail(null)}>

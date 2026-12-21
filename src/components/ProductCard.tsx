@@ -1,21 +1,20 @@
 'use client';
 
-import { formatPKR, update, addActivity, currentUser, type Product } from '@/lib/store';
+import { addActivity, currentUser, formatPKR, storeCart, update, type Product } from '@/lib/store';
 import { useData } from '@/lib/use-store';
 
 export default function ProductCard({ product, onDetails }: { product: Product; onDetails?: (p: Product) => void }) {
   const data = useData();
-  const inCart = data.cart.find(i => i.id === product.id)?.qty || 0;
+  const inCart = storeCart(data).find(i => i.id === product.id)?.qty || 0;
 
   function addCart() {
     update(d => {
-      const item = d.cart.find(i => i.id === product.id);
+      const item = d.cart.find(i => i.storeId === product.storeId && i.id === product.id);
       if (item) item.qty += 1;
-      else d.cart.push({ id: product.id, qty: 1 });
+      else d.cart.push({ storeId: product.storeId, id: product.id, qty: 1 });
     });
     const u = currentUser();
     addActivity(u?.username || 'guest', 'cart_add', 'product', `${product.name} added to cart`);
-    window.dispatchEvent(new Event('cc:toast'));
   }
 
   return (

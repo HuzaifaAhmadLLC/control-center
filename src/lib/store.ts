@@ -2,8 +2,8 @@
 
 /* Client-side data layer (localStorage). Vercel-compatible, no server DB. */
 
-export type Role = 'Owner' | 'Admin' | 'Manager' | 'Developer' | 'Designer' | 'QA' | 'Viewer';
-export const ROLES: Role[] = ['Owner', 'Admin', 'Manager', 'Developer', 'Designer', 'QA', 'Viewer'];
+export type Role = 'Owner' | 'Admin' | 'Agent' | 'Manager' | 'Developer' | 'Designer' | 'QA' | 'Viewer';
+export const ROLES: Role[] = ['Owner', 'Admin', 'Agent', 'Manager', 'Developer', 'Designer', 'QA', 'Viewer'];
 
 export type User = {
   id: string;
@@ -16,21 +16,67 @@ export type User = {
   createdAt: string;
 };
 
+export type StoreSettings = {
+  whatsapp: string;
+  email: string;
+  address: string;
+  bankName: string;
+  accountTitle: string;
+  accountNumber: string;
+  iban: string;
+  codEnabled: boolean;
+  bankEnabled: boolean;
+};
+
+export type Store = {
+  id: string;
+  name: string;
+  slug: string;
+  category: string;
+  country: string;
+  currency: string;
+  status: 'Active' | 'Setup' | 'Paused';
+  description: string;
+  agentIds: string[];
+  createdAt: string;
+  settings: StoreSettings;
+};
+
+export type AgentStatus = 'Active' | 'On Leave' | 'Inactive';
+export type Agent = {
+  id: string;
+  userId: string;
+  name: string;
+  username: string;
+  email: string;
+  phone: string;
+  specialty: string;
+  status: AgentStatus;
+  storeIds: string[];
+  projectIds: string[];
+  tasks: number;
+  rating: number;
+  joinedAt: string;
+};
+
+export type ProjectStatus = 'Active' | 'In Progress' | 'Planning' | 'Completed' | 'On Hold';
 export type Project = {
   id: string;
   name: string;
   slug: string;
   type: string;
-  status: string;
+  status: ProjectStatus;
   phase: string;
   description: string;
-  members: string[];
+  storeId: string | null;
+  agentIds: string[];
   createdAt: string;
   updatedAt: string;
 };
 
 export type Product = {
   id: string;
+  storeId: string;
   name: string;
   category: string;
   categoryLabel: string;
@@ -55,6 +101,7 @@ export type Product = {
 export type OrderStatus = 'Pending (COD)' | 'Awaiting Payment' | 'Confirmed' | 'Shipped' | 'Delivered' | 'Cancelled';
 export type Order = {
   id: string;
+  storeId: string;
   createdAt: string;
   customer: { name: string; phone: string; email: string; city: string; address: string; note: string };
   items: { id: string; name: string; price: number; qty: number; image: string }[];
@@ -66,31 +113,21 @@ export type Order = {
 };
 
 export type Activity = { id: string; at: string; actor: string; action: string; entity: string; detail: string };
-export type Settings = {
-  storeName: string;
-  whatsapp: string;
-  email: string;
-  address: string;
-  bankName: string;
-  accountTitle: string;
-  accountNumber: string;
-  iban: string;
-  codEnabled: boolean;
-  bankEnabled: boolean;
-};
 
 export type Data = {
   users: User[];
+  agents: Agent[];
+  stores: Store[];
   projects: Project[];
   products: Product[];
   orders: Order[];
-  cart: { id: string; qty: number }[];
+  cart: { storeId: string; id: string; qty: number }[];
   activity: Activity[];
-  settings: Settings;
+  activeStoreId: string;
   session: string | null;
 };
 
-const KEY = 'cc_data_v1';
+const KEY = 'cc_data_v2';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -101,53 +138,93 @@ const IMG = {
   gt: 'https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=900&auto=format&fit=crop',
   pro: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=900&auto=format&fit=crop',
   flip: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=900&auto=format&fit=crop',
+  fashion: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=900&auto=format&fit=crop',
+  shirt: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=900&auto=format&fit=crop',
+  gadget: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=900&auto=format&fit=crop',
+  watch: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop',
 };
 
 export function uid(prefix = 'id') {
   return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 }
 
-function seedProducts(): Product[] {
+function defaultSettings(whatsapp: string, email: string): StoreSettings {
+  return {
+    whatsapp,
+    email,
+    address: 'Lahore, Pakistan',
+    bankName: 'HBL (Habib Bank Limited)',
+    accountTitle: 'Store Account',
+    accountNumber: '1234-56789012-03',
+    iban: 'PK00HABB0001234567890123',
+    codEnabled: true,
+    bankEnabled: true,
+  };
+}
+
+function rcProducts(storeId: string): Product[] {
+  const base = [
+    ['rc-001', 'Thunder Rock Crawler 4x4', 'off-road', 'Off-Road Crawler', 8500, 9990, 'Best Seller', 4.8, 124, IMG.crawler, [IMG.crawler, IMG.pro, IMG.buggy], 'In Stock', '1:18', '4WD', '20 km/h', 'Rechargeable (USB)', '25-30 min', '6+ years', 'A rugged 4x4 rock crawler built for rough surfaces, carpets, garden tracks, and uneven streets. Strong suspension, grippy tires, and responsive 2.4GHz control.', ['4-wheel drive for better grip', 'Shock-absorbing suspension', '2.4GHz interference-free control', 'Rechargeable battery included', 'Durable off-road tires']],
+    ['rc-002', 'Drift King Racer', 'drift', 'Drift & Racing', 6500, 7500, 'Hot', 4.6, 89, IMG.drift, [IMG.drift, IMG.gt, IMG.stunt], 'In Stock', '1:24', 'RWD', '25 km/h', 'Rechargeable (USB)', '20-25 min', '8+ years', 'Built for smooth floors and street-style drifting. Quick acceleration, sharp steering, and a sporty body.', ['Drift-ready tires', 'Sporty racing body', 'Fast steering response', 'Rechargeable battery', 'Great for indoor/outdoor smooth surfaces']],
+    ['rc-003', 'Monster Torque Truck', 'monster', 'Monster Truck', 9200, 10500, 'New', 4.7, 56, IMG.monster, [IMG.monster, IMG.crawler, IMG.flip], 'In Stock', '1:16', '2WD High Torque', '18 km/h', 'Rechargeable', '25 min', '6+ years', 'Big wheels, aggressive stance, and monster-truck attitude with strong road presence.', ['Oversized monster tires', 'High-torque motor', 'Impact-resistant body', 'Easy-to-use remote', 'Great gift choice']],
+    ['rc-004', 'Stunt Spinner 360', 'stunt', 'Stunt Car', 5800, 6900, 'Popular', 4.5, 73, IMG.stunt, [IMG.stunt, IMG.flip, IMG.drift], 'In Stock', '1:20', 'Dual-side', '15 km/h', 'Rechargeable (USB)', '20-25 min', '5+ years', 'A fun stunt RC car that flips, spins, and keeps going. Double-sided driving means the fun does not stop.', ['360° spins and flips', 'Double-sided driving', 'LED lights', 'Rechargeable battery', 'Kid-friendly controls']],
+    ['rc-005', 'Desert Buggy X-Pro', 'off-road', 'Off-Road Buggy', 7800, 8900, 'Value Pick', 4.6, 41, IMG.buggy, [IMG.buggy, IMG.crawler, IMG.pro], 'In Stock', '1:18', '4WD', '22 km/h', 'Rechargeable', '25 min', '8+ years', 'A fast off-road buggy with a sleek shell and stable handling. Great for open spaces.', ['Aerodynamic buggy design', 'Stable handling', '4WD traction', 'Responsive remote', 'Rechargeable battery']],
+    ['rc-006', 'Street Racer GT', 'drift', 'Drift & Racing', 7200, 8200, 'Fast', 4.7, 62, IMG.gt, [IMG.gt, IMG.drift, IMG.stunt], 'In Stock', '1:20', 'RWD', '28 km/h', 'Rechargeable (USB)', '20 min', '8+ years', 'A sleek street racer for speed lovers. The GT body and quick response make it perfect for racing.', ['High-speed racing performance', 'Low-profile GT body', 'Precise steering', 'USB rechargeable', '2.4GHz racing']],
+    ['rc-007', 'Mega Climb Crawler Pro', 'off-road', 'Off-Road Crawler', 11500, 13500, 'Premium', 4.9, 38, IMG.pro, [IMG.pro, IMG.crawler, IMG.monster], 'Low Stock', '1:16', '4WD', '18 km/h', 'Rechargeable (Upgraded)', '30-35 min', '8+ years', 'Our premium crawler for serious RC fans. Stronger build, better torque, improved suspension.', ['Upgraded motor & torque', 'Metal-look rugged body', 'Longer runtime battery', 'Superior suspension travel', 'Best for outdoor terrain']],
+    ['rc-008', 'Flip Master Storm', 'stunt', 'Stunt Car', 6200, 7200, 'Kids Favorite', 4.6, 95, IMG.flip, [IMG.flip, IMG.stunt, IMG.monster], 'In Stock', '1:22', 'Dual-side', '16 km/h', 'Rechargeable (USB)', '25 min', '5+ years', 'A colorful stunt machine with bright LEDs and wild flips. Built to survive tumbles.', ['LED stunt lights', '360 rotation', 'Double-sided action', 'Durable shell', 'Easy controls for kids']],
+  ] as const;
+  return base.map(r => ({
+    id: r[0], storeId, name: r[1], category: r[2], categoryLabel: r[3], price: r[4], oldPrice: r[5], badge: r[6],
+    rating: r[7], reviews: r[8], image: r[9], images: [...r[10]], stock: r[11], scale: r[12], drive: r[13], speed: r[14],
+    battery: r[15], runtime: r[16], age: r[17], description: r[18], features: [...r[19]],
+  }));
+}
+
+function simpleProducts(storeId: string, kind: 'fashion' | 'gadget'): Product[] {
+  if (kind === 'fashion') return [
+    { id: 'ut-001', storeId, name: 'Premium Cotton Hoodie', category: 'apparel', categoryLabel: 'Apparel', price: 3299, oldPrice: 3999, badge: 'Best Seller', rating: 4.7, reviews: 64, image: IMG.fashion, images: [IMG.fashion, IMG.shirt], stock: 'In Stock', scale: 'S–XXL', drive: '—', speed: '—', battery: '—', runtime: '—', age: '—', description: 'Heavyweight cotton hoodie with a clean fit and durable stitching.', features: ['100% cotton', 'Unisex fit', 'Machine washable', 'Multiple colors'] },
+    { id: 'ut-002', storeId, name: 'Classic Oxford Shirt', category: 'apparel', categoryLabel: 'Apparel', price: 2799, badge: 'New', rating: 4.5, reviews: 32, image: IMG.shirt, images: [IMG.shirt, IMG.fashion], stock: 'In Stock', scale: 'M–XXL', drive: '—', speed: '—', battery: '—', runtime: '—', age: '—', description: 'Everyday Oxford shirt, tailored for a sharp casual look.', features: ['Breathable fabric', 'Button-down collar', 'Regular fit', 'Easy care'] },
+  ];
   return [
-    { id: 'rc-001', name: 'Thunder Rock Crawler 4x4', category: 'off-road', categoryLabel: 'Off-Road Crawler', price: 8500, oldPrice: 9990, badge: 'Best Seller', rating: 4.8, reviews: 124, image: IMG.crawler, images: [IMG.crawler, IMG.pro, IMG.buggy], stock: 'In Stock', scale: '1:18', drive: '4WD', speed: '20 km/h', battery: 'Rechargeable (USB)', runtime: '25-30 min', age: '6+ years', description: 'A rugged 4x4 rock crawler built for rough surfaces, carpets, garden tracks, and uneven streets. Strong suspension, grippy tires, and responsive 2.4GHz control.', features: ['4-wheel drive for better grip', 'Shock-absorbing suspension', '2.4GHz interference-free control', 'Rechargeable battery included', 'Durable off-road tires'] },
-    { id: 'rc-002', name: 'Drift King Racer', category: 'drift', categoryLabel: 'Drift & Racing', price: 6500, oldPrice: 7500, badge: 'Hot', rating: 4.6, reviews: 89, image: IMG.drift, images: [IMG.drift, IMG.gt, IMG.stunt], stock: 'In Stock', scale: '1:24', drive: 'RWD', speed: '25 km/h', battery: 'Rechargeable (USB)', runtime: '20-25 min', age: '8+ years', description: 'Built for smooth floors and street-style drifting. Quick acceleration, sharp steering, and a sporty body that looks as good as it drives.', features: ['Drift-ready tires', 'Sporty racing body', 'Fast steering response', 'Rechargeable battery', 'Great for indoor/outdoor smooth surfaces'] },
-    { id: 'rc-003', name: 'Monster Torque Truck', category: 'monster', categoryLabel: 'Monster Truck', price: 9200, oldPrice: 10500, badge: 'New', rating: 4.7, reviews: 56, image: IMG.monster, images: [IMG.monster, IMG.crawler, IMG.flip], stock: 'In Stock', scale: '1:16', drive: '2WD High Torque', speed: '18 km/h', battery: 'Rechargeable', runtime: '25 min', age: '6+ years', description: 'Big wheels, aggressive stance, and monster-truck attitude. Tough-looking RC car with strong road presence and easy controls.', features: ['Oversized monster tires', 'High-torque motor', 'Impact-resistant body', 'Easy-to-use remote', 'Great gift choice'] },
-    { id: 'rc-004', name: 'Stunt Spinner 360', category: 'stunt', categoryLabel: 'Stunt Car', price: 5800, oldPrice: 6900, badge: 'Popular', rating: 4.5, reviews: 73, image: IMG.stunt, images: [IMG.stunt, IMG.flip, IMG.drift], stock: 'In Stock', scale: '1:20', drive: 'Dual-side', speed: '15 km/h', battery: 'Rechargeable (USB)', runtime: '20-25 min', age: '5+ years', description: 'A fun stunt RC car that flips, spins, and keeps going. Double-sided driving means the fun does not stop when it rolls over.', features: ['360° spins and flips', 'Double-sided driving', 'LED lights', 'Rechargeable battery', 'Kid-friendly controls'] },
-    { id: 'rc-005', name: 'Desert Buggy X-Pro', category: 'off-road', categoryLabel: 'Off-Road Buggy', price: 7800, oldPrice: 8900, badge: 'Value Pick', rating: 4.6, reviews: 41, image: IMG.buggy, images: [IMG.buggy, IMG.crawler, IMG.pro], stock: 'In Stock', scale: '1:18', drive: '4WD', speed: '22 km/h', battery: 'Rechargeable', runtime: '25 min', age: '8+ years', description: 'A fast off-road buggy with a sleek shell and stable handling. Great for open spaces, driveways, and park runs.', features: ['Aerodynamic buggy design', 'Stable handling', '4WD traction', 'Responsive remote', 'Rechargeable battery'] },
-    { id: 'rc-006', name: 'Street Racer GT', category: 'drift', categoryLabel: 'Drift & Racing', price: 7200, oldPrice: 8200, badge: 'Fast', rating: 4.7, reviews: 62, image: IMG.gt, images: [IMG.gt, IMG.drift, IMG.stunt], stock: 'In Stock', scale: '1:20', drive: 'RWD', speed: '28 km/h', battery: 'Rechargeable (USB)', runtime: '20 min', age: '8+ years', description: 'A sleek street racer for speed lovers. The GT body, low profile, and quick response make it perfect for racing.', features: ['High-speed racing performance', 'Low-profile GT body', 'Precise steering', 'USB rechargeable', '2.4GHz racing'] },
-    { id: 'rc-007', name: 'Mega Climb Crawler Pro', category: 'off-road', categoryLabel: 'Off-Road Crawler', price: 11500, oldPrice: 13500, badge: 'Premium', rating: 4.9, reviews: 38, image: IMG.pro, images: [IMG.pro, IMG.crawler, IMG.monster], stock: 'Low Stock', scale: '1:16', drive: '4WD', speed: '18 km/h', battery: 'Rechargeable (Upgraded)', runtime: '30-35 min', age: '8+ years', description: 'Our premium crawler for serious RC fans. Stronger build, better torque, and improved suspension for climbing obstacles.', features: ['Upgraded motor & torque', 'Metal-look rugged body', 'Longer runtime battery', 'Superior suspension travel', 'Best for outdoor terrain'] },
-    { id: 'rc-008', name: 'Flip Master Storm', category: 'stunt', categoryLabel: 'Stunt Car', price: 6200, oldPrice: 7200, badge: 'Kids Favorite', rating: 4.6, reviews: 95, image: IMG.flip, images: [IMG.flip, IMG.stunt, IMG.monster], stock: 'In Stock', scale: '1:22', drive: 'Dual-side', speed: '16 km/h', battery: 'Rechargeable (USB)', runtime: '25 min', age: '5+ years', description: 'A colorful stunt machine with bright LEDs and wild flips. Built to survive tumbles and keep kids entertained.', features: ['LED stunt lights', '360 rotation', 'Double-sided action', 'Durable shell', 'Easy controls for kids'] },
+    { id: 'tz-001', storeId, name: 'Wireless Headphones Pro', category: 'audio', categoryLabel: 'Audio', price: 5499, oldPrice: 6499, badge: 'Hot', rating: 4.8, reviews: 91, image: IMG.gadget, images: [IMG.gadget, IMG.watch], stock: 'In Stock', scale: 'One Size', drive: 'Bluetooth 5.3', speed: '—', battery: '30h', runtime: '30 hours', age: '—', description: 'Over-ear wireless headphones with deep bass and long battery life.', features: ['Bluetooth 5.3', '30-hour battery', 'Noise isolation', 'Foldable design'] },
+    { id: 'tz-002', storeId, name: 'Smart Watch Fit', category: 'wearables', categoryLabel: 'Wearables', price: 4999, badge: 'Popular', rating: 4.6, reviews: 48, image: IMG.watch, images: [IMG.watch, IMG.gadget], stock: 'Low Stock', scale: 'One Size', drive: 'Bluetooth', speed: '—', battery: '7 days', runtime: '7 days', age: '—', description: 'Fitness smart watch with heart-rate tracking and daily activity stats.', features: ['Heart-rate sensor', '7-day battery', 'Water resistant', 'AMOLED display'] },
   ];
 }
 
 function seed(): Data {
   const now = new Date().toISOString();
+  const stores: Store[] = [
+    { id: 's1', name: 'RC Rush Pakistan', slug: 'rc-rush-pakistan', category: 'RC Cars & Toys', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Pakistan-focused RC car store with COD and bank transfer.', agentIds: ['a1', 'a2'], createdAt: now, settings: defaultSettings('+92 300 1234567', 'support@rcrush.pk') },
+    { id: 's2', name: 'Urban Threads PK', slug: 'urban-threads-pk', category: 'Fashion & Apparel', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Everyday wear and premium apparel for the local market.', agentIds: ['a1', 'a3'], createdAt: now, settings: defaultSettings('+92 301 4567890', 'support@urbanthreads.pk') },
+    { id: 's3', name: 'TechZone Pakistan', slug: 'techzone-pakistan', category: 'Electronics & Gadgets', country: 'Pakistan', currency: 'PKR', status: 'Setup', description: 'Audio, wearables and everyday tech accessories.', agentIds: ['a2', 'a3'], createdAt: now, settings: defaultSettings('+92 302 7654321', 'support@techzone.pk') },
+  ];
   return {
     users: [
       { id: 'u1', username: 'owner', password: 'ChangeMeNow!123', role: 'Owner', name: 'Huzaifa Ahmad', email: 'huzaifaahmad6099@gmail.com', active: true, createdAt: now },
-      { id: 'u2', username: 'admin', password: 'Admin@123', role: 'Admin', name: 'Store Admin', email: 'admin@rcrush.pk', active: true, createdAt: now },
+      { id: 'u2', username: 'admin', password: 'Admin@123', role: 'Admin', name: 'Store Admin', email: 'admin@controlcenter.pk', active: true, createdAt: now },
+      { id: 'u3', username: 'ayesha', password: 'Agent@123', role: 'Agent', name: 'Ayesha Khan', email: 'ayesha@controlcenter.pk', active: true, createdAt: now },
+      { id: 'u4', username: 'ali', password: 'Agent@123', role: 'Agent', name: 'Ali Raza', email: 'ali@controlcenter.pk', active: true, createdAt: now },
+      { id: 'u5', username: 'sana', password: 'Agent@123', role: 'Agent', name: 'Sana Malik', email: 'sana@controlcenter.pk', active: true, createdAt: now },
     ],
+    agents: [
+      { id: 'a1', userId: 'u3', name: 'Ayesha Khan', username: 'ayesha', email: 'ayesha@controlcenter.pk', phone: '0300-1112233', specialty: 'Storefront & Design', status: 'Active', storeIds: ['s1', 's2'], projectIds: ['p1', 'p2', 'p4'], tasks: 24, rating: 4.8, joinedAt: now },
+      { id: 'a2', userId: 'u4', name: 'Ali Raza', username: 'ali', email: 'ali@controlcenter.pk', phone: '0301-2223344', specialty: 'Products & Catalog', status: 'Active', storeIds: ['s1', 's3'], projectIds: ['p1', 'p3'], tasks: 18, rating: 4.6, joinedAt: now },
+      { id: 'a3', userId: 'u5', name: 'Sana Malik', username: 'sana', email: 'sana@controlcenter.pk', phone: '0302-3334455', specialty: 'Orders & Customer Support', status: 'Active', storeIds: ['s2', 's3'], projectIds: ['p2', 'p3'], tasks: 31, rating: 4.9, joinedAt: now },
+    ],
+    stores,
     projects: [
-      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Launch', description: 'Pakistan-focused RC car store with COD and bank transfer.', members: ['u1', 'u2'], createdAt: now, updatedAt: now },
+      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Launch', description: 'RC cars storefront for Pakistan with COD and bank transfer.', storeId: 's1', agentIds: ['a1', 'a2'], createdAt: now, updatedAt: now },
+      { id: 'p2', name: 'Urban Threads Storefront', slug: 'urban-threads', type: 'Ecommerce', status: 'In Progress', phase: 'Development', description: 'Fashion storefront with catalog and order flow.', storeId: 's2', agentIds: ['a1', 'a3'], createdAt: now, updatedAt: now },
+      { id: 'p3', name: 'TechZone Website', slug: 'techzone', type: 'Ecommerce', status: 'Planning', phase: 'Design', description: 'Electronics store website and landing pages.', storeId: 's3', agentIds: ['a2', 'a3'], createdAt: now, updatedAt: now },
+      { id: 'p4', name: 'Agency Brand Portal', slug: 'agency-portal', type: 'Corporate', status: 'Active', phase: 'Maintenance', description: 'Company website and team portal.', storeId: null, agentIds: ['a1'], createdAt: now, updatedAt: now },
     ],
-    products: seedProducts(),
+    products: [...rcProducts('s1'), ...simpleProducts('s2', 'fashion'), ...simpleProducts('s3', 'gadget')],
     orders: [],
     cart: [],
     activity: [
-      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'Workspace ready with owner and admin accounts.' },
+      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'Control Center ready with stores, agents and projects.' },
     ],
-    settings: {
-      storeName: 'RC Rush Pakistan',
-      whatsapp: '+92 300 1234567',
-      email: 'support@rcrush.pk',
-      address: 'Lahore, Pakistan',
-      bankName: 'HBL (Habib Bank Limited)',
-      accountTitle: 'RC Rush Pakistan',
-      accountNumber: '1234-56789012-03',
-      iban: 'PK00HABB0001234567890123',
-      codEnabled: true,
-      bankEnabled: true,
-    },
+    activeStoreId: 's1',
     session: null,
   };
 }
@@ -162,7 +239,6 @@ export function readData(): Data {
       return fresh;
     }
     const parsed = JSON.parse(raw) as Data;
-    // merge missing keys for safety
     const base = seed();
     return { ...base, ...parsed };
   } catch {
@@ -230,16 +306,48 @@ export function formatPKR(amount: number) {
   return 'Rs. ' + Number(amount || 0).toLocaleString('en-PK');
 }
 
-export function cartCount() {
-  return readData().cart.reduce((s, i) => s + i.qty, 0);
+export function activeStore(d: Data): Store {
+  return d.stores.find(s => s.id === d.activeStoreId) || d.stores[0];
 }
 
-export function cartTotals() {
+export function setActiveStore(id: string) {
+  update(d => { d.activeStoreId = id; });
+}
+
+export function visibleStores(d: Data, user: User | null): Store[] {
+  if (!user || user.role !== 'Agent') return d.stores;
+  const agent = d.agents.find(a => a.userId === user.id);
+  if (!agent) return [];
+  return d.stores.filter(s => agent.storeIds.includes(s.id));
+}
+
+export function storeProducts(d: Data, storeId?: string): Product[] {
+  const id = storeId || d.activeStoreId;
+  return d.products.filter(p => p.storeId === id);
+}
+
+export function storeOrders(d: Data, storeId?: string): Order[] {
+  const id = storeId || d.activeStoreId;
+  return d.orders.filter(o => o.storeId === id);
+}
+
+export function storeCart(d: Data, storeId?: string) {
+  const id = storeId || d.activeStoreId;
+  return d.cart.filter(i => i.storeId === id);
+}
+
+export function cartTotals(storeId?: string) {
   const d = readData();
-  const subtotal = d.cart.reduce((s, i) => {
-    const p = d.products.find(x => x.id === i.id);
+  const id = storeId || d.activeStoreId;
+  const items = d.cart.filter(i => i.storeId === id);
+  const subtotal = items.reduce((s, i) => {
+    const p = d.products.find(x => x.id === i.id && x.storeId === id);
     return s + (p ? p.price * i.qty : 0);
   }, 0);
   const shipping = subtotal >= 10000 ? 0 : (subtotal > 0 ? 250 : 0);
   return { subtotal, shipping, total: subtotal + shipping };
+}
+
+export function allRevenue(d: Data) {
+  return d.orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0);
 }

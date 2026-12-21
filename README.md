@@ -1,6 +1,6 @@
-﻿# Control Center — RC Rush Pakistan
+﻿# Control Center — Team, Stores & Projects
 
-Unified Owner/Admin dashboard + RC cars ecommerce storefront. Built with Next.js 15, TypeScript and Tailwind. Data is stored client-side (localStorage), so it deploys cleanly to Vercel without a database.
+Unified Owner/Admin/Agent control center for running multiple ecommerce stores and client websites. Built with Next.js 15, TypeScript and Tailwind. All data is client-side (`localStorage`), so it deploys to Vercel without a database.
 
 ## Run locally
 
@@ -11,35 +11,36 @@ npm run dev
 
 Open: http://localhost:3010
 
-## Access
+## Roles
 
-- Owner: `owner` / `ChangeMeNow!123`
-- Admin: `admin` / `Admin@123`
+- **Owner** — full access to stores, agents, projects, users and settings
+- **Admin** — same as Owner, except owner-account protections
+- **Agent** — sees only the stores and projects assigned to them
 
-Passwords can be changed from **Settings → Change My Password**.
+Seed logins: `owner` / `ChangeMeNow!123`, `admin` / `Admin@123`, agents: `ayesha`, `ali`, `sana` / `Agent@123`. Change passwords from **Settings → Change My Password**.
 
 ## Modules
 
-- **Overview** — projects, orders, revenue, products, team, cart stats
-- **Projects** — project workspace list/create/delete
-- **Users & Roles** — team accounts, roles, enable/disable, password reset (Owner/Admin)
-- **Storefront** — RC car catalog, categories, search, sort, product details
-- **Products** — catalog CRUD
+**Team**
+- **Agents** — add agents, assign stores/projects, set specialty and status, track tasks/rating
+- **Users & Roles** — team accounts, roles, enable/disable, password reset
+- **Websites & Projects** — every website, linked to a store and assigned agents, with status/phase
+
+**Stores** (switch active store from the header)
+- **All Stores** — multiple storefronts with product/order/revenue/agent summary
+- **Storefront** — catalog, categories, search, sort, product details
+- **Products** — per-store catalog CRUD
 - **Cart / Checkout** — cart management, delivery details, COD or Bank Transfer
-- **Orders** — order list, filters, status updates, export JSON, order details
-- **Track Order** — order status lookup by ID
-- **Settings** — store details, payment settings, password change
-- **Activity Log** — auditable action trail
+- **Orders** — cross-store order list, filters, status updates, JSON export, details
+- **Track Order** — order lookup by ID
 
-## Market focus
-
-- RC cars only (off-road, drift/racing, monster trucks, stunt)
-- Pakistan market (PKR pricing, nationwide delivery)
-- Payments: **Cash on Delivery** and **Bank Transfer**
+**System**
+- **Settings** — per-store contact and payment settings (COD, bank account, IBAN, WhatsApp)
+- **Activity Log** — action trail across stores, agents, projects and orders
 
 ## Data
 
-All state lives in browser `localStorage` under key `cc_data_v1`. Clearing site data resets to seed data. For production, replace with a proper backend/database and real auth.
+Stored in browser `localStorage` under `cc_data_v2`. Clearing site data resets to seed data (3 stores, 3 agents, 4 projects, 12 products). For real production use, connect a proper backend/database and real auth.
 
 ## Build
 

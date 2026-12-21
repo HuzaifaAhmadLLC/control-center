@@ -52,7 +52,6 @@ export default function LoginPage() {
             <button className="btn btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
           </form>
         </div>
-        <p className="text-xs text-slate-500 mt-5 text-center">Owner: <span className="text-slate-300">owner</span> · Admin: <span className="text-slate-300">admin</span></p>
       </div>
     </main>
   );

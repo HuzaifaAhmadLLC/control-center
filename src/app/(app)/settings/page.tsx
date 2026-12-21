@@ -1,21 +1,25 @@
 ﻿'use client';
 
 import { useState } from 'react';
-import { addActivity, currentUser, doChangePassword, update } from '@/lib/store';
+import { activeStore, addActivity, currentUser, doChangePassword, update, type StoreSettings } from '@/lib/store';
 import { useData } from '@/lib/use-store';
 
 export default function SettingsPage() {
   const data = useData();
   const me = data.users.find(u => u.id === data.session);
-  const [settings, setSettings] = useState(data.settings);
+  const store = activeStore(data);
+  const [settings, setSettings] = useState<StoreSettings>(store.settings);
   const [saved, setSaved] = useState(false);
   const [pw, setPw] = useState({ old: '', next: '' });
   const [pwMsg, setPwMsg] = useState('');
 
   function saveSettings() {
-    update(d => { d.settings = { ...settings }; });
+    update(d => {
+      const s = d.stores.find(x => x.id === store.id);
+      if (s) s.settings = { ...settings };
+    });
     const u = currentUser();
-    addActivity(u?.username || 'system', 'settings_updated', 'settings', 'Store and payment settings updated');
+    addActivity(u?.username || 'system', 'settings_updated', 'store', `${store.name}: payment and contact settings updated`);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }
@@ -29,22 +33,25 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div><h1 className="text-2xl font-bold">Settings</h1><p className="text-slate-500 mt-1">Store details, payment methods and account security.</p></div>
+      <div>
+        <div className="text-xs font-bold uppercase tracking-wide text-orange-600">{store.name}</div>
+        <h1 className="text-2xl font-bold">Settings</h1>
+        <p className="text-slate-500 mt-1">Store contact details, payment methods and account security.</p>
+      </div>
 
       <div className="card p-6">
         <h2 className="font-semibold mb-1">Store Details</h2>
-        <p className="text-sm text-slate-500 mb-5">Used across storefront, checkout and order confirmations.</p>
+        <p className="text-sm text-slate-500 mb-5">Used across the storefront, checkout and order confirmations for <strong>{store.name}</strong>.</p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <div><label className="label">Store name</label><input className="input" value={settings.storeName} onChange={e => setSettings({ ...settings, storeName: e.target.value })} /></div>
           <div><label className="label">WhatsApp number</label><input className="input" value={settings.whatsapp} onChange={e => setSettings({ ...settings, whatsapp: e.target.value })} /></div>
           <div><label className="label">Support email</label><input className="input" value={settings.email} onChange={e => setSettings({ ...settings, email: e.target.value })} /></div>
-          <div><label className="label">Address</label><input className="input" value={settings.address} onChange={e => setSettings({ ...settings, address: e.target.value })} /></div>
+          <div className="sm:col-span-2"><label className="label">Address</label><input className="input" value={settings.address} onChange={e => setSettings({ ...settings, address: e.target.value })} /></div>
         </div>
       </div>
 
       <div className="card p-6">
         <h2 className="font-semibold mb-1">Payment Methods</h2>
-        <p className="text-sm text-slate-500 mb-5">Cash on Delivery and Bank Transfer for the Pakistan market.</p>
+        <p className="text-sm text-slate-500 mb-5">Cash on Delivery and Bank Transfer.</p>
         <div className="flex gap-6 mb-5 flex-wrap">
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-orange-600" checked={settings.codEnabled} onChange={e => setSettings({ ...settings, codEnabled: e.target.checked })} /> Enable Cash on Delivery</label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-orange-600" checked={settings.bankEnabled} onChange={e => setSettings({ ...settings, bankEnabled: e.target.checked })} /> Enable Bank Transfer</label>

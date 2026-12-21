@@ -2,48 +2,43 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { addActivity, cartTotals, currentUser, formatPKR, uid, update } from '@/lib/store';
+import { activeStore, addActivity, cartTotals, currentUser, formatPKR, storeCart, update } from '@/lib/store';
 import { useData } from '@/lib/use-store';
 
+const cities = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Sialkot', 'Gujranwala', 'Hyderabad', 'Other'];
+
 export default function CheckoutPage() {
-  const router = useRouter();
   const data = useData();
-  const totals = cartTotals();
+  const store = activeStore(data);
   const [method, setMethod] = useState<'cod' | 'bank'>('cod');
   const [form, setForm] = useState({ name: '', phone: '', email: '', city: '', address: '', note: '' });
   const [error, setError] = useState('');
   const [placed, setPlaced] = useState<{ id: string; total: number } | null>(null);
 
-  const cities = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Sialkot', 'Gujranwala', 'Hyderabad', 'Other'];
+  const cart = storeCart(data);
+  const totals = cartTotals();
 
   function placeOrder() {
     setError('');
-    if (data.cart.length === 0) { setError('Your cart is empty.'); return; }
+    if (cart.length === 0) { setError('Your cart is empty.'); return; }
     if (!form.name.trim() || !form.phone.trim() || !form.city || !form.address.trim()) {
       setError('Please fill all required delivery fields.'); return;
     }
     const id = 'RCPK-' + Date.now().toString().slice(-8);
-    const items = data.cart.map(i => {
-      const p = data.products.find(x => x.id === i.id)!;
+    const items = cart.map(i => {
+      const p = data.products.find(x => x.id === i.id && x.storeId === store.id)!;
       return { id: p.id, name: p.name, price: p.price, qty: i.qty, image: p.image };
     });
     update(d => {
       d.orders.unshift({
-        id,
-        createdAt: new Date().toISOString(),
-        customer: { ...form },
-        items,
-        subtotal: totals.subtotal,
-        shipping: totals.shipping,
-        total: totals.total,
-        paymentMethod: method,
-        status: method === 'bank' ? 'Awaiting Payment' : 'Pending (COD)',
+        id, storeId: store.id, createdAt: new Date().toISOString(), customer: { ...form }, items,
+        subtotal: totals.subtotal, shipping: totals.shipping, total: totals.total,
+        paymentMethod: method, status: method === 'bank' ? 'Awaiting Payment' : 'Pending (COD)',
       });
-      d.cart = [];
+      d.cart = d.cart.filter(i => i.storeId !== store.id);
     });
     const u = currentUser();
-    addActivity(u?.username || 'system', 'order_placed', 'order', `${id} · ${formatPKR(totals.total)} · ${method === 'cod' ? 'COD' : 'Bank Transfer'}`);
+    addActivity(u?.username || 'system', 'order_placed', 'order', `${store.name}: ${id} · ${formatPKR(totals.total)} · ${method === 'cod' ? 'COD' : 'Bank Transfer'}`);
     setPlaced({ id, total: totals.total });
   }
 
@@ -56,12 +51,13 @@ export default function CheckoutPage() {
           <p className="text-slate-500">Thank you, {form.name}. Your order has been received.</p>
           <div className="inline-block bg-slate-100 rounded-lg px-4 py-2 font-bold mt-4">Order ID: {placed.id}</div>
           <div className="mt-6 text-left bg-slate-50 rounded-xl p-5 text-sm space-y-2">
+            <div><strong>Store:</strong> {store.name}</div>
             <div><strong>Payment:</strong> {method === 'cod' ? 'Cash on Delivery — pay when delivered' : 'Bank Transfer — send screenshot on WhatsApp with Order ID'}</div>
             <div><strong>Total:</strong> {formatPKR(placed.total)}</div>
             <div><strong>Delivery:</strong> {form.city}, {form.address}</div>
           </div>
           <div className="flex gap-3 justify-center mt-6 flex-wrap">
-            <a className="btn btn-primary" target="_blank" href={`https://wa.me/${data.settings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, I placed order ${placed.id} (${formatPKR(placed.total)}, ${method === 'cod' ? 'COD' : 'Bank Transfer'}).`)}`}>Send on WhatsApp</a>
+            {store.settings.whatsapp && <a className="btn btn-primary" target="_blank" href={`https://wa.me/${store.settings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, I placed order ${placed.id} (${formatPKR(placed.total)}, ${method === 'cod' ? 'COD' : 'Bank Transfer'}).`)}`}>Send on WhatsApp</a>}
             <Link href="/track-order" className="btn btn-outline">Track Order</Link>
             <Link href="/orders" className="btn btn-outline">View Orders</Link>
           </div>
@@ -72,7 +68,11 @@ export default function CheckoutPage() {
 
   return (
     <div className="space-y-6">
-      <div><h1 className="text-2xl font-bold">Checkout</h1><p className="text-slate-500 mt-1">Enter delivery details and choose a payment method.</p></div>
+      <div>
+        <div className="text-xs font-bold uppercase tracking-wide text-orange-600">{store.name}</div>
+        <h1 className="text-2xl font-bold">Checkout</h1>
+        <p className="text-slate-500 mt-1">Enter delivery details and choose a payment method.</p>
+      </div>
       <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
         <div className="space-y-6">
           <div className="card p-6">
@@ -89,13 +89,15 @@ export default function CheckoutPage() {
 
           <div className="card p-6">
             <h2 className="font-semibold mb-4">Payment Method</h2>
-            <label className={`block border rounded-xl p-4 mb-3 cursor-pointer ${method === 'cod' ? 'border-orange-500 bg-orange-50' : 'border-slate-200'}`}>
-              <div className="flex gap-3 items-start">
-                <input type="radio" name="pay" checked={method === 'cod'} onChange={() => setMethod('cod')} className="mt-1 accent-orange-600" />
-                <div><div className="font-semibold">Cash on Delivery (COD)</div><div className="text-sm text-slate-500">Pay in cash when your RC car is delivered. Nationwide across Pakistan.</div></div>
-              </div>
-            </label>
-            {data.settings.bankEnabled && (
+            {store.settings.codEnabled && (
+              <label className={`block border rounded-xl p-4 mb-3 cursor-pointer ${method === 'cod' ? 'border-orange-500 bg-orange-50' : 'border-slate-200'}`}>
+                <div className="flex gap-3 items-start">
+                  <input type="radio" name="pay" checked={method === 'cod'} onChange={() => setMethod('cod')} className="mt-1 accent-orange-600" />
+                  <div><div className="font-semibold">Cash on Delivery (COD)</div><div className="text-sm text-slate-500">Pay in cash when your order is delivered. Nationwide across Pakistan.</div></div>
+                </div>
+              </label>
+            )}
+            {store.settings.bankEnabled && (
               <label className={`block border rounded-xl p-4 cursor-pointer ${method === 'bank' ? 'border-orange-500 bg-orange-50' : 'border-slate-200'}`}>
                 <div className="flex gap-3 items-start">
                   <input type="radio" name="pay" checked={method === 'bank'} onChange={() => setMethod('bank')} className="mt-1 accent-orange-600" />
@@ -104,28 +106,31 @@ export default function CheckoutPage() {
                     <div className="text-sm text-slate-500">Transfer the amount and share your payment screenshot on WhatsApp for confirmation.</div>
                     {method === 'bank' && (
                       <div className="mt-4 rounded-lg bg-white border border-slate-200 p-4 text-sm space-y-1">
-                        <div><span className="text-slate-500 w-32 inline-block">Bank</span><strong>{data.settings.bankName}</strong></div>
-                        <div><span className="text-slate-500 w-32 inline-block">Account Title</span><strong>{data.settings.accountTitle}</strong></div>
-                        <div><span className="text-slate-500 w-32 inline-block">Account Number</span><strong>{data.settings.accountNumber}</strong></div>
-                        <div><span className="text-slate-500 w-32 inline-block">IBAN</span><strong>{data.settings.iban}</strong></div>
-                        <div><span className="text-slate-500 w-32 inline-block">WhatsApp</span><strong>{data.settings.whatsapp}</strong></div>
+                        <div><span className="text-slate-500 w-32 inline-block">Bank</span><strong>{store.settings.bankName}</strong></div>
+                        <div><span className="text-slate-500 w-32 inline-block">Account Title</span><strong>{store.settings.accountTitle}</strong></div>
+                        <div><span className="text-slate-500 w-32 inline-block">Account Number</span><strong>{store.settings.accountNumber}</strong></div>
+                        <div><span className="text-slate-500 w-32 inline-block">IBAN</span><strong>{store.settings.iban}</strong></div>
+                        <div><span className="text-slate-500 w-32 inline-block">WhatsApp</span><strong>{store.settings.whatsapp}</strong></div>
                       </div>
                     )}
                   </div>
                 </div>
               </label>
             )}
+            {!store.settings.codEnabled && !store.settings.bankEnabled && (
+              <div className="rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-sm p-4">No payment method is enabled for this store. Enable one in Settings.</div>
+            )}
           </div>
         </div>
 
         <div className="card p-5 sticky top-20">
           <h2 className="font-semibold mb-4">Order Summary</h2>
-          {data.cart.map(i => {
-            const p = data.products.find(x => x.id === i.id);
+          {cart.map(i => {
+            const p = data.products.find(x => x.id === i.id && x.storeId === store.id);
             if (!p) return null;
             return <div key={i.id} className="flex justify-between text-sm py-2 border-b border-slate-100"><span className="text-slate-600">{p.name} × {i.qty}</span><span>{formatPKR(p.price * i.qty)}</span></div>;
           })}
-          {data.cart.length === 0 && <div className="text-sm text-slate-500 py-3">Cart is empty.</div>}
+          {cart.length === 0 && <div className="text-sm text-slate-500 py-3">Cart is empty.</div>}
           <div className="flex justify-between text-sm py-2 mt-2"><span className="text-slate-500">Subtotal</span><span>{formatPKR(totals.subtotal)}</span></div>
           <div className="flex justify-between text-sm py-2"><span className="text-slate-500">Shipping</span><span>{totals.shipping === 0 ? 'FREE' : formatPKR(totals.shipping)}</span></div>
           <div className="flex justify-between font-bold text-lg py-3 border-t border-slate-200"><span>Total</span><span>{formatPKR(totals.total)}</span></div>

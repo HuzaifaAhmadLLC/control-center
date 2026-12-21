@@ -2,22 +2,24 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { doLogout } from '@/lib/store';
+import { useEffect, useState } from 'react';
+import { doLogout, setActiveStore, visibleStores, type User } from '@/lib/store';
 import { useData, useUser } from '@/lib/use-store';
 
 type NavItem = { href: string; label: string; icon: string; group: string; roles?: string[] };
 
 const nav: NavItem[] = [
   { href: '/dashboard', label: 'Overview', icon: '▦', group: 'Workspace' },
-  { href: '/projects', label: 'Projects', icon: '▤', group: 'Workspace' },
-  { href: '/users', label: 'Users & Roles', icon: '☺', group: 'Workspace', roles: ['Owner', 'Admin'] },
-  { href: '/storefront', label: 'Storefront', icon: '▣', group: 'Commerce' },
-  { href: '/products', label: 'Products', icon: '◈', group: 'Commerce' },
-  { href: '/cart', label: 'Cart', icon: '▧', group: 'Commerce' },
-  { href: '/checkout', label: 'Checkout', icon: '✓', group: 'Commerce' },
-  { href: '/orders', label: 'Orders', icon: '☰', group: 'Commerce' },
-  { href: '/track-order', label: 'Track Order', icon: '◎', group: 'Commerce' },
+  { href: '/projects', label: 'Websites & Projects', icon: '▤', group: 'Workspace' },
+  { href: '/agents', label: 'Agents', icon: '♟', group: 'Team', roles: ['Owner', 'Admin'] },
+  { href: '/users', label: 'Users & Roles', icon: '☺', group: 'Team', roles: ['Owner', 'Admin'] },
+  { href: '/stores', label: 'All Stores', icon: '▣', group: 'Stores' },
+  { href: '/storefront', label: 'Storefront', icon: '◈', group: 'Stores' },
+  { href: '/products', label: 'Products', icon: '⬡', group: 'Stores' },
+  { href: '/cart', label: 'Cart', icon: '▧', group: 'Stores' },
+  { href: '/checkout', label: 'Checkout', icon: '✓', group: 'Stores' },
+  { href: '/orders', label: 'Orders', icon: '☰', group: 'Stores' },
+  { href: '/track-order', label: 'Track Order', icon: '◎', group: 'Stores' },
   { href: '/settings', label: 'Settings', icon: '⚙', group: 'System' },
   { href: '/activity', label: 'Activity Log', icon: '◷', group: 'System' },
 ];
@@ -27,22 +29,36 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const user = useUser();
   const data = useData();
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    if (!user) router.replace('/login');
-  }, [user, router]);
-
-  if (!user) return <div className="min-h-screen flex items-center justify-center text-slate-500">Redirecting…</div>;
-
-  const visible = nav.filter(n => !n.roles || n.roles.includes(user.role));
+  const canManage = user?.role === 'Owner' || user?.role === 'Admin';
+  const visible = nav.filter(n => !n.roles || (user && n.roles.includes(user.role)));
   const groups = Array.from(new Set(visible.map(n => n.group)));
+  const stores = visibleStores(data, user);
+  const allowedStoreIds = stores.map(s => s.id);
+  const activeStoreId = user?.role === 'Agent' && !allowedStoreIds.includes(data.activeStoreId)
+    ? (allowedStoreIds[0] || data.activeStoreId)
+    : data.activeStoreId;
+  const active = data.stores.find(s => s.id === activeStoreId) || stores[0] || data.stores[0];
+  const cartQty = data.cart.filter(i => i.storeId === activeStoreId).reduce((s, i) => s + i.qty, 0);
+
+  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    if (mounted && !user) router.replace('/login');
+  }, [mounted, user, router]);
+  useEffect(() => {
+    if (mounted && user?.role === 'Agent' && activeStoreId !== data.activeStoreId && activeStoreId) {
+      setActiveStore(activeStoreId);
+    }
+  }, [mounted, user, activeStoreId, data.activeStoreId]);
+
+  if (!mounted) return <div className="min-h-screen flex items-center justify-center text-slate-500">Loading…</div>;
+  if (!user) return <div className="min-h-screen flex items-center justify-center text-slate-500">Redirecting…</div>;
 
   function logout() {
     doLogout();
     router.replace('/login');
   }
-
-  const cartQty = data.cart.reduce((s, i) => s + i.qty, 0);
 
   return (
     <div className="flex min-h-screen">
@@ -51,20 +67,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="brand-mark">CC</div>
           <div>
             <div className="font-bold text-white leading-tight">Control Center</div>
-            <div className="text-[11px] text-slate-400">RC Rush Pakistan</div>
+            <div className="text-[11px] text-slate-400">Team · Stores · Projects</div>
           </div>
         </div>
         <nav className="flex-1 overflow-y-auto py-2">
           {groups.map(group => (
             <div key={group}>
-              <div className="side-group">{group}</div>
+              <div className="side-group">{group === 'Stores' && active ? `${group} · ${active.name}` : group}</div>
               {visible.filter(n => n.group === group).map(item => {
-                const active = pathname === item.href || pathname.startsWith(item.href + '/');
+                const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
                 return (
-                  <Link key={item.href} href={item.href} className={`side-link flex items-center gap-3 ${active ? 'active' : ''}`}>
+                  <Link key={item.href} href={item.href} className={`side-link flex items-center gap-3 ${isActive ? 'active' : ''}`}>
                     <span className="w-5 text-center text-base">{item.icon}</span>
                     <span>{item.label}</span>
-                    {item.href === '/cart' && cartQty > 0 && <span className="ml-auto bg-orange-500 text-white text-[10px] font-bold rounded-full px-2 py-0.5">{cartQty}</span>}
+                    {item.href === '/cart' && cartQty > 0 && (
+                      <span className="ml-auto bg-orange-500 text-white text-[10px] font-bold rounded-full px-2 py-0.5">{cartQty}</span>
+                    )}
                   </Link>
                 );
               })}
@@ -84,14 +102,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
-          <div>
-            <div className="font-semibold">AI Website Development &amp; Design Automation Platform</div>
-            <div className="text-xs text-slate-500">Control Center · Team workspace and store management</div>
+        <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between gap-4 px-6 sticky top-0 z-10">
+          <div className="min-w-0">
+            <div className="font-semibold truncate">AI Website Development &amp; Design Automation Platform</div>
+            <div className="text-xs text-slate-500 truncate">Control Center · {canManage ? 'Owner workspace' : 'Agent workspace'}</div>
           </div>
-          <div className="flex items-center gap-3 text-sm">
-            <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">Online</span>
-            <Link href="/storefront" className="btn btn-primary btn-sm">View Store</Link>
+          <div className="flex items-center gap-3 text-sm shrink-0">
+            <label className="text-xs text-slate-500 hidden sm:block">Active store</label>
+            <select
+              className="input max-w-[220px] py-2 text-xs font-semibold"
+              value={activeStoreId}
+              onChange={e => setActiveStore(e.target.value)}
+            >
+              {stores.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+              {!stores.some(s => s.id === activeStoreId) && active && <option value={active.id}>{active.name}</option>}
+            </select>
+            <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200 hidden md:inline-flex">Online</span>
           </div>
         </header>
         <main className="p-6 flex-1">{children}</main>
