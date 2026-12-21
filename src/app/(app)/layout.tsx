@@ -70,7 +70,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="brand-mark">CC</div>
           <div>
             <div className="font-bold text-white leading-tight">Control Center</div>
-            <div className="text-[11px] text-slate-400">Team · Stores · Projects</div>
+            <div className="text-[11px] text-slate-400">AI Agents · Projects · Delivery</div>
           </div>
         </div>
         <nav className="flex-1 overflow-y-auto py-2">
