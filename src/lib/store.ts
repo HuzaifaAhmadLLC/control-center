@@ -105,7 +105,7 @@ export type Project = {
   previewUrl?: string;
   localUrl?: string;
   repositoryUrl?: string;
-  deploymentStatus?: 'Live' | 'Preview' | 'Not deployed';
+  deploymentStatus?: 'Live' | 'Local Testing' | 'Approved for Deploy' | 'Preview' | 'Not deployed';
 };
 
 export type Product = {
@@ -167,7 +167,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v7';
+const KEY = 'cc_data_v8';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -283,7 +283,7 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Multi-Agent Delivery', description: 'RC cars storefront for Pakistan with COD, bank transfer and product operations.', storeId: 's1', agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'RC Rush Pakistan', niche: 'RC Cars & Toys', client: 'RC Rush Pakistan', priority: 'High', progress: 78, tasksTotal: 42, tasksDone: 33, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Final QA', liveUrl: 'https://control-center-seven-pi.vercel.app/storefront', previewUrl: 'https://control-center-seven-pi.vercel.app/storefront', localUrl: 'http://127.0.0.1:3010/storefront', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center', deploymentStatus: 'Live' },
+      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Multi-Agent Delivery', description: 'RC cars storefront for Pakistan with COD, bank transfer and product operations.', storeId: 's1', agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'RC Rush Pakistan', niche: 'RC Cars & Toys', client: 'RC Rush Pakistan', priority: 'High', progress: 78, tasksTotal: 42, tasksDone: 33, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Final QA', previewUrl: 'http://127.0.0.1:3010/storefront', localUrl: 'http://127.0.0.1:3010/storefront', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center', deploymentStatus: 'Local Testing' },
       { id: 'p2', name: 'Urban Threads Fashion Website', slug: 'urban-threads-fashion', type: 'Ecommerce', status: 'In Progress', phase: 'Design & Content', description: 'Fashion ecommerce website with catalog, content publishing and conversion-focused UX.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a7', 'a9', 'a12', 'a13', 'a14', 'a15'], createdAt: now, updatedAt: now, business: 'Urban Threads', niche: 'Fashion & Apparel', client: 'Urban Threads', priority: 'Medium', progress: 46, tasksTotal: 35, tasksDone: 16, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Development' },
       { id: 'p3', name: 'DineDash Restaurant Platform', slug: 'dinedash-restaurant', type: 'Web App', status: 'Planning', phase: 'Research & Scope', description: 'Restaurant ordering and delivery platform for local food businesses.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a6', 'a8', 'a12'], createdAt: now, updatedAt: now, business: 'DineDash', niche: 'Food & Restaurants', client: 'DineDash Local', priority: 'High', progress: 22, tasksTotal: 50, tasksDone: 11, health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Discovery' },
       { id: 'p4', name: 'PropertyHub Real Estate Portal', slug: 'propertyhub-real-estate', type: 'Marketplace', status: 'In Progress', phase: 'Development', description: 'Property listings, agent profiles, search and lead management portal.', storeId: null, agentIds: ['a1', 'a3', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12'], createdAt: now, updatedAt: now, business: 'PropertyHub', niche: 'Real Estate', client: 'PropertyHub PK', priority: 'Critical', progress: 61, tasksTotal: 64, tasksDone: 39, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Testing' },

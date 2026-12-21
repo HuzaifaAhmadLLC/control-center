@@ -9,10 +9,10 @@ const types = ['Ecommerce', 'Corporate', 'Portfolio', 'Landing Page', 'Blog', 'O
 
 type FormState = {
   name: string; type: string; status: ProjectStatus; phase: string;
-  description: string; storeId: string; agentIds: string[]; liveUrl: string; previewUrl: string; localUrl: string;
+  description: string; agentIds: string[]; liveUrl: string; previewUrl: string; localUrl: string;
 };
 
-const blank: FormState = { name: '', type: 'Ecommerce', status: 'Planning', phase: 'Planning', description: '', storeId: '', agentIds: [], liveUrl: '', previewUrl: '', localUrl: '' };
+const blank: FormState = { name: '', type: 'Ecommerce', status: 'Planning', phase: 'Planning', description: '', agentIds: [], liveUrl: '', previewUrl: '', localUrl: '' };
 
 export default function ProjectsPage() {
   const data = useData();
@@ -36,10 +36,12 @@ export default function ProjectsPage() {
       update(d => {
         const p = d.projects.find(x => x.id === editId);
         if (p) {
-          p.name = form.name.trim(); p.type = form.type; p.status = form.status; p.phase = form.phase.trim();
-           p.description = form.description.trim(); p.storeId = form.storeId || null; p.agentIds = form.agentIds;
-          p.liveUrl = form.liveUrl.trim() || undefined; p.previewUrl = form.previewUrl.trim() || undefined; p.localUrl = form.localUrl.trim() || undefined;
-          p.deploymentStatus = form.liveUrl.trim() ? 'Live' : form.previewUrl.trim() ? 'Preview' : 'Not deployed';
+           p.name = form.name.trim(); p.type = form.type; p.status = form.status; p.phase = form.phase.trim();
+           p.description = form.description.trim(); p.agentIds = form.agentIds;
+          const approvedForDeploy = p.approvalStatus === 'Approved';
+          p.liveUrl = approvedForDeploy ? (form.liveUrl.trim() || undefined) : undefined;
+          p.previewUrl = form.previewUrl.trim() || undefined; p.localUrl = form.localUrl.trim() || undefined;
+          p.deploymentStatus = approvedForDeploy && form.liveUrl.trim() ? 'Live' : (form.previewUrl.trim() || form.localUrl.trim() ? 'Local Testing' : 'Not deployed');
           p.updatedAt = now;
         }
       });
@@ -49,9 +51,9 @@ export default function ProjectsPage() {
         d.projects.unshift({
           id: 'p' + Date.now().toString(36), name: form.name.trim(), slug, type: form.type,
            status: form.status, phase: form.phase.trim() || 'Planning', description: form.description.trim(),
-           storeId: form.storeId || null, agentIds: form.agentIds, createdAt: now, updatedAt: now,
-          liveUrl: form.liveUrl.trim() || undefined, previewUrl: form.previewUrl.trim() || undefined, localUrl: form.localUrl.trim() || undefined,
-          deploymentStatus: form.liveUrl.trim() ? 'Live' : form.previewUrl.trim() ? 'Preview' : 'Not deployed',
+           storeId: null, agentIds: form.agentIds, createdAt: now, updatedAt: now,
+          previewUrl: form.previewUrl.trim() || undefined, localUrl: form.localUrl.trim() || undefined,
+          deploymentStatus: form.previewUrl.trim() || form.localUrl.trim() ? 'Local Testing' : 'Not deployed',
         });
       });
       addActivity(currentUser()?.username || 'system', 'project_created', 'project', form.name);
@@ -63,7 +65,7 @@ export default function ProjectsPage() {
     setEditId(p.id);
     setForm({
       name: p.name, type: p.type, status: p.status, phase: p.phase, description: p.description,
-      storeId: p.storeId || '', agentIds: [...p.agentIds],
+      agentIds: [...p.agentIds],
       liveUrl: p.liveUrl || '', previewUrl: p.previewUrl || '', localUrl: p.localUrl || '',
     });
   }
@@ -101,7 +103,6 @@ export default function ProjectsPage() {
 
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
         {list.map(p => {
-          const store = data.stores.find(s => s.id === p.storeId);
           return (
             <div key={p.id} className="card p-5 hover:shadow-md transition-shadow">
               <div className="flex items-start justify-between gap-3">
@@ -114,7 +115,6 @@ export default function ProjectsPage() {
               <p className="text-sm text-slate-600 mt-3 line-clamp-2">{p.description || 'No description.'}</p>
               <div className="flex flex-wrap gap-2 mt-4 text-xs">
                 <span className="badge bg-slate-100">Phase: {p.phase}</span>
-                {store && <span className="badge bg-orange-50 text-orange-700">Store: {store.name}</span>}
                 <span className="badge bg-slate-100">{p.agentIds.length} agent{p.agentIds.length === 1 ? '' : 's'}</span>
                 {p.approvalStatus && <span className="badge bg-violet-50 text-violet-700">{p.approvalStatus}</span>}
               </div>
@@ -150,14 +150,8 @@ export default function ProjectsPage() {
               <div><label className="label">Type</label><select className="input" value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>{types.map(t => <option key={t}>{t}</option>)}</select></div>
               <div><label className="label">Status</label><select className="input" value={form.status} onChange={e => setForm({ ...form, status: e.target.value as ProjectStatus })}>{STATUSES.map(s => <option key={s}>{s}</option>)}</select></div>
               <div><label className="label">Phase</label><input className="input" value={form.phase} onChange={e => setForm({ ...form, phase: e.target.value })} /></div>
-              <div><label className="label">Linked store</label>
-                <select className="input" value={form.storeId} onChange={e => setForm({ ...form, storeId: e.target.value })}>
-                  <option value="">None</option>
-                  {data.stores.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </select>
-              </div>
               <div className="sm:col-span-2"><label className="label">Description</label><textarea className="input" rows={3} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /></div>
-              <div className="sm:col-span-2 border-t border-slate-200 pt-4"><div className="label">Website links</div><p className="text-xs text-slate-500 mb-3">Add the live Vercel URL, preview URL or local development URL so clicking this project opens the right website.</p><div className="grid sm:grid-cols-3 gap-3"><input className="input" placeholder="Live website URL" value={form.liveUrl} onChange={e => setForm({ ...form, liveUrl: e.target.value })} /><input className="input" placeholder="Preview URL" value={form.previewUrl} onChange={e => setForm({ ...form, previewUrl: e.target.value })} /><input className="input" placeholder="Local URL" value={form.localUrl} onChange={e => setForm({ ...form, localUrl: e.target.value })} /></div></div>
+              <div className="sm:col-span-2 border-t border-slate-200 pt-4"><div className="label">Local website preview</div><p className="text-xs text-slate-500 mb-3">Projects stay local until testing and owner approval are complete. Vercel live deployment is unlocked only after approval.</p><div className="grid sm:grid-cols-2 gap-3"><input className="input" placeholder="Local preview URL" value={form.previewUrl} onChange={e => setForm({ ...form, previewUrl: e.target.value })} /><input className="input" placeholder="Local development URL" value={form.localUrl} onChange={e => setForm({ ...form, localUrl: e.target.value })} /></div>{editId && data.projects.find(x => x.id === editId)?.approvalStatus === 'Approved' && <input className="input mt-3" placeholder="Approved Vercel live URL" value={form.liveUrl} onChange={e => setForm({ ...form, liveUrl: e.target.value })} />}</div>
               <div className="sm:col-span-2">
                 <div className="label">Assigned agents</div>
                 <div className="border rounded-lg p-3 grid sm:grid-cols-2 gap-1">

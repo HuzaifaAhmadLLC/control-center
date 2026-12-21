@@ -40,7 +40,7 @@ RC Rush is one project workspace and includes Storefront, Products, Cart, Checko
 
 ## Seed workspace
 
-Stored in browser `localStorage` under key `cc_data_v7`. Clearing site data resets to an agency workspace with 5 business projects, 15 fully trained software agents, live project links, reports, chat, approvals and RC Rush project tools. For real production use, connect a proper backend/database and real auth.
+Stored in browser `localStorage` under key `cc_data_v8`. Clearing site data resets to an agency workspace with 5 local-only business projects, 15 fully trained software agents, local previews, reports, chat, approvals and project workspaces. Vercel links are added only after final approval. For real production use, connect a proper backend/database and real auth.
 
 ## Build
 

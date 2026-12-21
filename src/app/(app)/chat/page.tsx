@@ -8,6 +8,7 @@ export default function ProjectChatPage() {
   const data = useData();
   const [projectId, setProjectId] = useState(data.projects[0]?.id || '');
   const [message, setMessage] = useState('');
+  const [idea, setIdea] = useState('');
   const project = data.projects.find(p => p.id === projectId) || data.projects[0];
   const messages = data.chat.filter(m => m.projectId === project?.id);
 
@@ -19,9 +20,41 @@ export default function ProjectChatPage() {
     setMessage('');
   }
 
+  function createProjectFromIdea() {
+    if (!idea.trim()) return;
+    const now = new Date().toISOString();
+    const title = idea.trim().split(/\r?\n/)[0].slice(0, 80) || 'New Website Project';
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-4);
+    const id = `p${Date.now().toString(36)}`;
+    update(d => {
+      d.projects.unshift({
+        id, name: title, slug, type: 'Website', status: 'Planning', phase: 'Idea Intake',
+        description: idea.trim(), storeId: null, agentIds: d.agents.map(a => a.id),
+        createdAt: now, updatedAt: now, business: 'New Client Project', niche: 'To be researched',
+        client: 'To be confirmed', priority: 'Medium', progress: 0, tasksTotal: 0, tasksDone: 0,
+        health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Idea Intake',
+        previewUrl: `http://127.0.0.1:3010/preview/${slug}`, localUrl: `http://127.0.0.1:3010/preview/${slug}`,
+        deploymentStatus: 'Local Testing',
+      });
+      d.chat.unshift({ id: uid('msg'), projectId: id, at: now, sender: currentUser()?.username || 'owner', senderType: 'owner', text: `New local project created from idea: ${idea.trim()}` });
+      d.chat.unshift({ id: uid('msg'), projectId: id, at: now, sender: 'project-planner', senderType: 'agent', text: 'Idea received. The agent pipeline will first understand the brief, niche, concerns, scope and success criteria before planning work.' });
+    });
+    addActivity(currentUser()?.username || 'owner', 'project_created_from_idea', 'project', title);
+    setProjectId(id);
+    setIdea('');
+  }
+
   return (
     <div className="space-y-6">
       <div><div className="text-xs font-bold uppercase tracking-widest text-orange-600">ChatGPT project context</div><h1 className="text-2xl font-bold">Project Chat</h1><p className="text-slate-500 mt-1">Keep project source context, agent updates and decisions in one conversation.</p></div>
+      <div className="card p-5 border-orange-200 bg-orange-50/40">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div><h2 className="font-semibold">New idea → Local project</h2><p className="text-sm text-slate-600 mt-1">Tell the built-in project assistant your idea. It will create a local project workspace and assign the full agent pipeline.</p></div>
+          <span className="badge bg-white text-orange-700 border border-orange-200">No Vercel deploy before approval</span>
+        </div>
+        <textarea className="input mt-4 bg-white" rows={3} value={idea} onChange={e => setIdea(e.target.value)} placeholder="Example: I need a premium online learning website for Pakistan with courses, subscriptions and a student dashboard…" />
+        <div className="flex justify-end mt-3"><button className="btn btn-primary" onClick={createProjectFromIdea} disabled={!idea.trim()}>Understand Idea &amp; Create Project</button></div>
+      </div>
       <div className="grid lg:grid-cols-[280px_1fr] gap-6 items-start">
         <div className="card p-4"><div className="label">Select project</div><div className="space-y-2">{data.projects.map(p => <button key={p.id} onClick={() => setProjectId(p.id)} className={`w-full text-left rounded-lg p-3 text-sm ${project?.id === p.id ? 'bg-orange-50 border border-orange-200' : 'hover:bg-slate-50 border border-transparent'}`}><div className="font-semibold">{p.name}</div><div className="text-xs text-slate-500 mt-1">{p.type} · {p.niche}</div></button>)}</div><div className="mt-5 rounded-lg bg-slate-50 p-3 text-xs text-slate-600"><strong>Project context</strong><div className="mt-2">Agents: {project?.agentIds.length || 0}</div><div>Stage: {project?.pipelineStage}</div><div>Source files: workspace-linked</div></div></div>
         <div className="card overflow-hidden">
