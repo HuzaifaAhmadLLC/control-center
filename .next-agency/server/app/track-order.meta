@@ -1,0 +1,38 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(app)/layout,_N_T_/(app)/track-order/layout,_N_T_/(app)/track-order/page,_N_T_/track-order"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/!KGFwcCk/track-order/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/6228f425ac1f341314e32d6fa16e7fd220b12847c29019497716e0bdf131702a/$/track-order",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(app)/track-order/page"
+    },
+    "isFallback": false
+  }
+}

@@ -77,13 +77,20 @@ export default function ProjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Websites &amp; Projects</h1>
-          <p className="text-slate-500 mt-1">Every website your team is building, linked to stores and agents.</p>
+          <h1 className="text-2xl font-bold">All Websites &amp; Projects</h1>
+          <p className="text-slate-500 mt-1">Every business website in the agency pipeline, with agents, stages, testing and approval status.</p>
         </div>
         <div className="flex gap-2">
           <input className="input max-w-[220px]" placeholder="Search projects…" value={q} onChange={e => setQ(e.target.value)} />
           {isAdmin && <button className="btn btn-primary" onClick={() => { setEditId(null); setForm({ ...blank }); }}>+ New Project</button>}
         </div>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="card p-4"><div className="stat-label">Total Projects</div><div className="stat-value">{data.projects.length}</div><div className="text-xs text-slate-500 mt-1">Across business niches</div></div>
+        <div className="card p-4"><div className="stat-label">In Development</div><div className="stat-value">{data.projects.filter(p => p.status === 'In Progress').length}</div><div className="text-xs text-slate-500 mt-1">Agents actively building</div></div>
+        <div className="card p-4"><div className="stat-label">Testing</div><div className="stat-value">{data.projects.filter(p => p.approvalStatus === 'Testing').length}</div><div className="text-xs text-slate-500 mt-1">QA pipeline</div></div>
+        <div className="card p-4"><div className="stat-label">Needs Approval</div><div className="stat-value">{data.projects.filter(p => p.approvalStatus === 'Awaiting Approval').length + data.projects.filter(p => p.approvalStatus === 'Testing').length}</div><div className="text-xs text-slate-500 mt-1">Owner / manager gate</div></div>
       </div>
 
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -94,7 +101,7 @@ export default function ProjectsPage() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="font-bold text-lg">{p.name}</h2>
-                  <div className="text-xs text-slate-500 mt-1">{p.type} · {p.slug}</div>
+                  <div className="text-xs text-slate-500 mt-1">{p.type} · {p.business || 'Agency project'} · {p.niche || 'General'}</div>
                 </div>
                 <span className={`badge ${p.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : p.status === 'In Progress' ? 'bg-blue-50 text-blue-700' : p.status === 'Completed' ? 'bg-slate-100 text-slate-700' : 'bg-amber-50 text-amber-700'}`}>{p.status}</span>
               </div>
@@ -103,9 +110,14 @@ export default function ProjectsPage() {
                 <span className="badge bg-slate-100">Phase: {p.phase}</span>
                 {store && <span className="badge bg-orange-50 text-orange-700">Store: {store.name}</span>}
                 <span className="badge bg-slate-100">{p.agentIds.length} agent{p.agentIds.length === 1 ? '' : 's'}</span>
+                {p.approvalStatus && <span className="badge bg-violet-50 text-violet-700">{p.approvalStatus}</span>}
               </div>
               <div className="mt-3 text-xs text-slate-500">
                 <strong>Agents:</strong> {p.agentIds.map(id => data.agents.find(a => a.id === id)?.name).filter(Boolean).join(', ') || 'Unassigned'}
+              </div>
+              <div className="mt-3">
+                <div className="flex justify-between text-[11px] text-slate-500"><span>{p.pipelineStage || p.phase}</span><span>{p.progress || 0}% · {p.tasksDone || 0}/{p.tasksTotal || 0} tasks</span></div>
+                <div className="h-2 rounded-full bg-slate-100 mt-1 overflow-hidden"><div className="h-full rounded-full bg-orange-500" style={{ width: `${p.progress || 0}%` }} /></div>
               </div>
               {isAdmin && (
                 <div className="flex gap-2 mt-4">

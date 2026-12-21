@@ -2,8 +2,8 @@
 
 /* Client-side data layer (localStorage). Vercel-compatible, no server DB. */
 
-export type Role = 'Owner' | 'Admin' | 'Agent' | 'Manager' | 'Developer' | 'Designer' | 'QA' | 'Viewer';
-export const ROLES: Role[] = ['Owner', 'Admin', 'Agent', 'Manager', 'Developer', 'Designer', 'QA', 'Viewer'];
+export type Role = 'Owner' | 'Admin' | 'Agent' | 'Manager' | 'Project Manager' | 'Developer' | 'Designer' | 'QA' | 'Viewer';
+export const ROLES: Role[] = ['Owner', 'Admin', 'Agent', 'Manager', 'Project Manager', 'Developer', 'Designer', 'QA', 'Viewer'];
 
 export type User = {
   id: string;
@@ -57,6 +57,15 @@ export type Agent = {
   tasks: number;
   rating: number;
   joinedAt: string;
+  agentType?: string;
+  description?: string;
+  workingState?: 'Working' | 'Idle' | 'Reviewing' | 'Blocked';
+  currentTask?: string;
+  machine?: string;
+  progress?: number;
+  stage?: string;
+  lastActivity?: string;
+  output?: string;
 };
 
 export type ProjectStatus = 'Active' | 'In Progress' | 'Planning' | 'Completed' | 'On Hold';
@@ -72,6 +81,16 @@ export type Project = {
   agentIds: string[];
   createdAt: string;
   updatedAt: string;
+  business?: string;
+  niche?: string;
+  client?: string;
+  priority?: 'Low' | 'Medium' | 'High' | 'Critical';
+  progress?: number;
+  tasksTotal?: number;
+  tasksDone?: number;
+  health?: 'Healthy' | 'Needs Review' | 'Blocked';
+  approvalStatus?: 'Not Started' | 'Testing' | 'Awaiting Approval' | 'Approved';
+  pipelineStage?: string;
 };
 
 export type Product = {
@@ -113,6 +132,9 @@ export type Order = {
 };
 
 export type Activity = { id: string; at: string; actor: string; action: string; entity: string; detail: string };
+export type ChatMessage = { id: string; projectId: string; at: string; sender: string; senderType: 'owner' | 'agent' | 'system'; text: string };
+export type Report = { id: string; projectId: string; at: string; author: string; type: 'Progress' | 'QA' | 'Bug' | 'Final'; title: string; summary: string; status: 'Open' | 'Resolved' | 'Approved' };
+export type Approval = { id: string; projectId: string; at: string; requestedBy: string; stage: string; status: 'Pending' | 'Approved' | 'Changes Requested'; note: string };
 
 export type Data = {
   users: User[];
@@ -123,11 +145,14 @@ export type Data = {
   orders: Order[];
   cart: { storeId: string; id: string; qty: number }[];
   activity: Activity[];
+  chat: ChatMessage[];
+  reports: Report[];
+  approvals: Approval[];
   activeStoreId: string;
   session: string | null;
 };
 
-const KEY = 'cc_data_v5';
+const KEY = 'cc_data_v6';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -194,27 +219,69 @@ function simpleProducts(storeId: string, kind: 'fashion' | 'gadget'): Product[] 
 function seed(): Data {
   const now = new Date().toISOString();
   const stores: Store[] = [
-    { id: 's1', name: 'RC Rush Pakistan', slug: 'rc-rush-pakistan', category: 'RC Cars & Toys', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Pakistan-focused RC car store with COD and bank transfer.', agentIds: ['a1', 'a2', 'a3'], createdAt: now, settings: defaultSettings('+92 300 1234567', 'support@rcrush.pk') },
+    { id: 's1', name: 'RC Rush Pakistan', slug: 'rc-rush-pakistan', category: 'RC Cars & Toys', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Pakistan-focused RC car store with COD and bank transfer.', agentIds: ['a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15'], createdAt: now, settings: defaultSettings('+92 300 1234567', 'support@rcrush.pk') },
   ];
+  const agentSeed: Array<[string, string, string, string, string, string, 'Working' | 'Idle' | 'Reviewing' | 'Blocked', number, string]> = [
+    ['a1', 'Data Analyzer Agent', 'data-analyzer', 'Research & Analytics', 'Analyzes requirements, traffic, users and business data.', 'Requirement analysis and market data brief', 'Working', 72, 'Discovery'],
+    ['a2', 'Data Checker Agent', 'data-checker', 'Data Quality', 'Validates datasets, assumptions, inputs and source quality.', 'Checking source data and validation rules', 'Working', 58, 'Discovery'],
+    ['a3', 'Competitor Researcher Agent', 'competitor-researcher', 'Competition Research', 'Studies competitors, positioning, UX patterns and market gaps.', 'Competitor matrix and opportunity report', 'Working', 44, 'Research'],
+    ['a4', 'All-Rounder Agent', 'all-rounder', 'Cross-functional Support', 'Handles gaps between research, design, development and delivery.', 'Coordinating cross-team context', 'Idle', 100, 'Ready'],
+    ['a5', 'Project Planner Agent', 'project-planner', 'Planning & Scoping', 'Turns requirements into milestones, tasks, dependencies and plans.', 'Breaking the project into delivery milestones', 'Working', 66, 'Planning'],
+    ['a6', 'Backend Developer Agent', 'backend-developer', 'Backend Development', 'Builds APIs, server logic, integrations and secure workflows.', 'Implementing order and customer APIs', 'Working', 61, 'Development'],
+    ['a7', 'Frontend Developer Agent', 'frontend-developer', 'Frontend Development', 'Builds responsive pages, dashboards, components and interactions.', 'Building responsive storefront components', 'Working', 78, 'Development'],
+    ['a8', 'Database Developer Agent', 'database-developer', 'Database Engineering', 'Designs data models, migrations, indexing and data integrity.', 'Reviewing schema and data relationships', 'Reviewing', 84, 'Development'],
+    ['a9', 'Testing Agent', 'testing-agent', 'Quality Assurance', 'Runs functional, regression, accessibility and workflow tests.', 'Running regression test suite', 'Working', 52, 'Testing'],
+    ['a10', 'Bug Detector Agent', 'bug-detector', 'Bug Detection', 'Finds defects through tests, logs, edge cases and exploratory review.', 'Scanning latest build for defects', 'Working', 39, 'Testing'],
+    ['a11', 'Bug Solver Agent', 'bug-solver', 'Bug Resolution', 'Reproduces, prioritizes and fixes reported defects.', 'Fixing checkout validation issue', 'Working', 47, 'Fixing'],
+    ['a12', 'Project Manager Agent', 'project-manager', 'Project Management', 'Manages the pipeline, dependencies, handoffs and delivery status.', 'Reviewing agent outputs and blockers', 'Working', 70, 'Management'],
+    ['a13', 'Content Publisher Agent', 'content-publisher', 'Content Publishing', 'Publishes approved copy, pages, SEO content and media.', 'Preparing approved product content for publish', 'Idle', 100, 'Publishing'],
+    ['a14', 'Product Lister Agent', 'product-lister', 'Product Operations', 'Creates product listings, variants, pricing and catalog metadata.', 'Structuring catalog listings and variants', 'Working', 63, 'Publishing'],
+    ['a15', 'Final QA Manager Agent', 'final-qa-manager', 'Final Review & Approval', 'Performs final multi-pass review before owner approval and release.', 'Final release checklist and approval gate', 'Reviewing', 88, 'Final QA'],
+  ];
+  const agents: Agent[] = agentSeed.map(([id, name, username, specialty, description, currentTask, workingState, progress, stage], index) => ({
+    id, userId: '', name, username, email: `${username}@agents.controlcenter.local`, phone: '',
+    specialty, status: 'Active', storeIds: index >= 5 && index <= 14 ? ['s1'] : [],
+    projectIds: ['p1', 'p2', 'p3', 'p4', 'p5'], tasks: 8 + index * 2, rating: 4.5 + (index % 5) / 10,
+    joinedAt: now, agentType: name, description, workingState,
+    currentTask, machine: `OpenCode Worker ${String((index % 4) + 1).padStart(2, '0')}`,
+    progress, stage, lastActivity: now, output: 'Waiting for the next pipeline event.',
+  }));
+  const allAgentIds = agents.map(a => a.id);
   return {
     users: [
       { id: 'u1', username: 'owner', password: 'ChangeMeNow!123', role: 'Owner', name: 'Workspace Owner', email: 'owner@controlcenter.pk', active: true, createdAt: now },
       { id: 'u2', username: 'admin', password: 'Admin@123', role: 'Admin', name: 'Store Admin', email: 'admin@controlcenter.pk', active: true, createdAt: now },
     ],
-    agents: [
-      { id: 'a1', userId: '', name: 'Ayesha Khan', username: 'ayesha', email: 'ayesha@controlcenter.pk', phone: '0300-1112233', specialty: 'Storefront & Design', status: 'Active', storeIds: ['s1'], projectIds: ['p1'], tasks: 24, rating: 4.8, joinedAt: now },
-      { id: 'a2', userId: '', name: 'Ali Raza', username: 'ali', email: 'ali@controlcenter.pk', phone: '0301-2223344', specialty: 'Products & Catalog', status: 'Active', storeIds: ['s1'], projectIds: ['p1'], tasks: 18, rating: 4.6, joinedAt: now },
-      { id: 'a3', userId: '', name: 'Sana Malik', username: 'sana', email: 'sana@controlcenter.pk', phone: '0302-3334455', specialty: 'Orders & Customer Support', status: 'Active', storeIds: ['s1'], projectIds: ['p1'], tasks: 31, rating: 4.9, joinedAt: now },
-    ],
+    agents,
     stores,
     projects: [
-      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Launch', description: 'RC cars storefront for Pakistan with COD and bank transfer.', storeId: 's1', agentIds: ['a1', 'a2', 'a3'], createdAt: now, updatedAt: now },
+      { id: 'p1', name: 'RC Rush Pakistan Store', slug: 'rc-rush-pakistan', type: 'Ecommerce', status: 'Active', phase: 'Multi-Agent Delivery', description: 'RC cars storefront for Pakistan with COD, bank transfer and product operations.', storeId: 's1', agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'RC Rush Pakistan', niche: 'RC Cars & Toys', client: 'RC Rush Pakistan', priority: 'High', progress: 78, tasksTotal: 42, tasksDone: 33, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Final QA' },
+      { id: 'p2', name: 'Urban Threads Fashion Website', slug: 'urban-threads-fashion', type: 'Ecommerce', status: 'In Progress', phase: 'Design & Content', description: 'Fashion ecommerce website with catalog, content publishing and conversion-focused UX.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a7', 'a9', 'a12', 'a13', 'a14', 'a15'], createdAt: now, updatedAt: now, business: 'Urban Threads', niche: 'Fashion & Apparel', client: 'Urban Threads', priority: 'Medium', progress: 46, tasksTotal: 35, tasksDone: 16, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Development' },
+      { id: 'p3', name: 'DineDash Restaurant Platform', slug: 'dinedash-restaurant', type: 'Web App', status: 'Planning', phase: 'Research & Scope', description: 'Restaurant ordering and delivery platform for local food businesses.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a6', 'a8', 'a12'], createdAt: now, updatedAt: now, business: 'DineDash', niche: 'Food & Restaurants', client: 'DineDash Local', priority: 'High', progress: 22, tasksTotal: 50, tasksDone: 11, health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Discovery' },
+      { id: 'p4', name: 'PropertyHub Real Estate Portal', slug: 'propertyhub-real-estate', type: 'Marketplace', status: 'In Progress', phase: 'Development', description: 'Property listings, agent profiles, search and lead management portal.', storeId: null, agentIds: ['a1', 'a3', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12'], createdAt: now, updatedAt: now, business: 'PropertyHub', niche: 'Real Estate', client: 'PropertyHub PK', priority: 'Critical', progress: 61, tasksTotal: 64, tasksDone: 39, health: 'Healthy', approvalStatus: 'Testing', pipelineStage: 'Testing' },
+      { id: 'p5', name: 'SaaSFlow CRM Dashboard', slug: 'saasflow-crm', type: 'SaaS Platform', status: 'Planning', phase: 'Architecture', description: 'Multi-tenant CRM dashboard with teams, pipelines and reporting.', storeId: null, agentIds: ['a1', 'a2', 'a3', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a15'], createdAt: now, updatedAt: now, business: 'SaaSFlow', niche: 'B2B Software', client: 'SaaSFlow Inc.', priority: 'Medium', progress: 15, tasksTotal: 72, tasksDone: 11, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Planning' },
     ],
     products: rcProducts('s1'),
     orders: [],
     cart: [],
     activity: [
-      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'RC Rush workspace ready with admin access and assigned agents.' },
+      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'Agency workspace ready with multi-agent delivery pipeline.' },
+      { id: uid('act'), at: now, actor: 'project-manager', action: 'pipeline_started', entity: 'project', detail: 'RC Rush Pakistan Store moved to Final QA.' },
+      { id: uid('act'), at: now, actor: 'testing-agent', action: 'test_run_completed', entity: 'project', detail: 'PropertyHub regression suite completed with 39/64 tasks done.' },
+    ],
+    chat: [
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-manager', senderType: 'agent', text: 'All assigned agents have reported. The RC Rush build is in final QA and waiting for owner approval.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'bug-detector', senderType: 'agent', text: 'No release-blocking defects found in the latest regression pass. Checkout and order tracking were checked.' },
+      { id: uid('msg'), projectId: 'p4', at: now, sender: 'project-manager', senderType: 'agent', text: 'PropertyHub is in testing. Bug Detector and Bug Solver are active on the current build.' },
+    ],
+    reports: [
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'RC Rush regression pass', summary: 'Storefront, cart, COD checkout, bank transfer and order tracking checked.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'final-qa-manager', type: 'Final', title: 'RC Rush release checklist', summary: 'Awaiting owner review before publishing the final release.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p4', at: now, author: 'bug-detector', type: 'Bug', title: 'PropertyHub test findings', summary: 'Two medium-priority issues assigned to Bug Solver Agent.', status: 'Open' },
+    ],
+    approvals: [
+      { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Pending', note: 'Owner approval required before content publishing and final handoff.' },
+      { id: uid('apr'), projectId: 'p4', at: now, requestedBy: 'project-manager', stage: 'Testing', status: 'Pending', note: 'Approve test scope to continue final regression.' },
     ],
     activeStoreId: 's1',
     session: null,

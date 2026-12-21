@@ -1,6 +1,6 @@
-﻿# Control Center — Team, Stores & Projects
+# Control Center — AI Website Development Agency
 
-Unified Owner/Admin/Agent control center for running multiple ecommerce stores and client websites. Built with Next.js 15, TypeScript and Tailwind. All data is client-side (`localStorage`), so it deploys to Vercel without a database.
+Unified Owner/Admin control center for a website development agency. It orchestrates role-based OpenCode software agents across multiple businesses, niches and website types. Built with Next.js, TypeScript and Tailwind. All data is client-side (`localStorage`), so it deploys to Vercel without a database.
 
 ## Run locally
 
@@ -11,36 +11,36 @@ npm run dev
 
 Open: http://localhost:3010
 
-## Roles
+## Workspace roles
 
-- **Owner** — full access to stores, agents, projects, users and settings
-- **Admin** — same as Owner, except owner-account protections
-- **Agent** — sees only the stores and projects assigned to them
+- **Owner** — full access to stores, agents, projects, members and settings
+- **Admin** — daily operational access to agents, projects, stores and orders
+- **Manager** — project operations, agent coordination and approval workflow
+- **Software Agents** — role-based OpenCode workers; they are not human members or login accounts
 
-Owner login: `owner` / `ChangeMeNow!123`. Admin login: `admin` / `Admin@123`. Agents are operational profiles managed from the **Agents** page; they are not separate login members. Change passwords from **Settings → Change My Password**.
+Owner login: `owner` / `ChangeMeNow!123`. Admin login: `admin` / `Admin@123`. The Owner creates member usernames, passwords and access from **Members & Access**.
 
-## Modules
+## Agency modules
 
-**Team**
-- **Agents** — add agents, assign stores/projects, set specialty and status, track tasks/rating
-- **Users & Roles** — the admin member account and account security
-- **Websites & Projects** — RC Rush website, linked to the store and assigned agents
+- **Agency Overview** — project pipeline, task stats, agent activity and delivery gates
+- **All Projects** — multi-business website portfolio, niches, stages, progress and assigned agents
+- **Agent Office** — live OpenCode worker floor with role agents, worker machines, task progress and run/pause controls
+- **Project Chat** — ChatGPT-style project context, source notes and agent updates
+- **Reports & History** — QA, bug, progress and final reports
+- **Approvals** — project manager/final QA approval gate before publishing
+- **Members & Access** — Owner-controlled human accounts, roles and passwords
 
-**Stores** (switch active store from the header)
-- **All Stores** — RC Rush storefront with product/order/revenue/agent summary
-- **Storefront** — catalog, categories, search, sort, product details
-- **Products** — per-store catalog CRUD
-- **Cart / Checkout** — cart management, delivery details, COD or Bank Transfer
-- **Orders** — cross-store order list, filters, status updates, JSON export, details
-- **Track Order** — order lookup by ID
+## Software agent pipeline
 
-**System**
-- **Settings** — per-store contact and payment settings (COD, bank account, IBAN, WhatsApp)
-- **Activity Log** — action trail across stores, agents, projects and orders
+Data Analyzer → Data Checker → Competitor Researcher → All-Rounder → Project Planner → Backend Developer → Frontend Developer → Database Developer → Testing Agent → Bug Detector → Bug Solver → Project Manager → Content Publisher → Product Lister → Final QA Manager.
 
-## Data
+## Project tools
 
-Stored in browser `localStorage` under `cc_data_v5`. Clearing site data resets to seed data (1 store, 3 agents, 1 project, 8 products). For real production use, connect a proper backend/database and real auth.
+RC Rush is one project workspace and includes Storefront, Products, Cart, Checkout, COD/Bank Transfer, Orders, Track Order and payment settings.
+
+## Seed workspace
+
+Stored in browser `localStorage` under key `cc_data_v6`. Clearing site data resets to an agency workspace with 5 business projects, 15 software agents, reports, chat, approvals and RC Rush project tools. For real production use, connect a proper backend/database and real auth.
 
 ## Build
 

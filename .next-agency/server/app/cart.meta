@@ -1,0 +1,38 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(app)/layout,_N_T_/(app)/cart/layout,_N_T_/(app)/cart/page,_N_T_/cart"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/!KGFwcCk/cart/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/ed0164f5ed91b0a0a987f48fea26c5c5c8284150e1ab7b9ebf07fa8fa3d1e315/$/cart",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(app)/cart/page"
+    },
+    "isFallback": false
+  }
+}

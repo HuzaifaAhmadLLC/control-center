@@ -29,6 +29,11 @@ body { @apply bg-[#f5f6f8] text-slate-900 antialiased; font-family: ui-sans-seri
 .side-link { @apply block px-3 py-2.5 rounded-lg text-[13px] text-slate-300 hover:bg-slate-800 hover:text-white transition-colors; }
 .side-link.active { @apply bg-orange-600 text-white hover:bg-orange-600; }
 .side-group { @apply px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500; }
+.office-light { @apply w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0; }
+.office-light.on { @apply bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,.75)]; }
+.office-light.idle { @apply bg-amber-400; }
+.office-light.danger { @apply bg-red-500 shadow-[0_0_8px_rgba(239,68,68,.6)]; }
+.monitor-card { @apply bg-slate-900 rounded-xl text-slate-100 border border-slate-700 shadow-lg; }
 
 /* Stat cards */
 .stat-value { @apply text-3xl font-bold tracking-tight mt-1; }
