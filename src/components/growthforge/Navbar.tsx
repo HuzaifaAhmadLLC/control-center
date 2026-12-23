@@ -8,7 +8,9 @@ import { useState } from 'react';
 const links = [
   { label: 'Services', href: '/preview/growthforge-marketing-agency/services' },
   { label: 'Work', href: '/preview/growthforge-marketing-agency/work' },
+  { label: 'Approach', href: '/preview/growthforge-marketing-agency/approach' },
   { label: 'Agency', href: '/preview/growthforge-marketing-agency/agency' },
+  { label: 'Insights', href: '/preview/growthforge-marketing-agency/insights' },
   { label: 'Contact', href: '/preview/growthforge-marketing-agency/contact' },
 ];
 

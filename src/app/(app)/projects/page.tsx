@@ -193,11 +193,11 @@ export default function ProjectsPage() {
             </div>
             <div className="mt-5 rounded-xl border border-slate-200 p-4">
               <h3 className="font-semibold">Website access</h3>
-              <p className="text-xs text-slate-500 mt-1">Open the actual project when it is deployed, or use the local preview during development.</p>
+               <p className="text-xs text-slate-500 mt-1">{selectedProject.liveUrl ? 'This project has been approved and is available at its live production URL.' : 'Open the local preview during development; live access appears after approval.'}</p>
               <div className="flex flex-wrap gap-2 mt-4">
                 {selectedProject.liveUrl ? <a className="btn btn-primary" href={selectedProject.liveUrl} target="_blank" rel="noreferrer">Open Live Website ↗</a> : <span className="btn bg-slate-100 text-slate-500 cursor-not-allowed">Live Website Not Deployed</span>}
-                {selectedProject.previewUrl && <a className="btn btn-outline" href={selectedProject.previewUrl} target="_blank" rel="noreferrer">Open Preview ↗</a>}
-                {selectedProject.localUrl && <a className="btn btn-outline" href={selectedProject.localUrl} target="_blank" rel="noreferrer">Open Local Preview ↗</a>}
+                 {!selectedProject.liveUrl && selectedProject.previewUrl && <a className="btn btn-outline" href={selectedProject.previewUrl} target="_blank" rel="noreferrer">Open Preview ↗</a>}
+                 {!selectedProject.liveUrl && selectedProject.localUrl && <a className="btn btn-outline" href={selectedProject.localUrl} target="_blank" rel="noreferrer">Open Local Preview ↗</a>}
                 {selectedProject.repositoryUrl && <a className="btn btn-outline" href={selectedProject.repositoryUrl} target="_blank" rel="noreferrer">Source Repository ↗</a>}
               </div>
             </div>
