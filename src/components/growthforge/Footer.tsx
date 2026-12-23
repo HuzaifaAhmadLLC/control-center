@@ -1,9 +1,10 @@
 'use client';
 
 import { ArrowUpRight, Camera, Globe2, Hexagon } from 'lucide-react';
+import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 
-function ContactForm() {
+export function ContactForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -58,7 +59,7 @@ function ContactForm() {
   );
 }
 
-export default function Footer() {
+export default function Footer({ showForm = true }: { showForm?: boolean }) {
   return (
     <footer id="contact" className="bg-[#080c1c] py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
@@ -71,12 +72,12 @@ export default function Footer() {
         </div>
         <div className="grid gap-10 py-12 lg:grid-cols-[1fr_1fr_1fr_1.25fr]">
           <div>
-            <a href="#top" className="text-xl font-black text-white">growth<span className="text-[#00f0ff]">forge</span><span className="text-[#b026ff]">.</span></a>
+            <Link href="/preview/growthforge-marketing-agency" className="text-xl font-black text-white">growth<span className="text-[#00f0ff]">forge</span><span className="text-[#b026ff]">.</span></Link>
             <p className="mt-4 max-w-xs text-sm font-light leading-relaxed text-gray-500">Strategy, design and growth for the next version of your business.</p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Navigate</p>
-            <div className="mt-4 space-y-3 text-sm text-gray-300"><a className="block hover:text-white" href="#services">Services</a><a className="block hover:text-white" href="#work">Work</a><a className="block hover:text-white" href="#agency">Agency</a></div>
+            <div className="mt-4 space-y-3 text-sm text-gray-300"><Link className="block hover:text-white" href="/preview/growthforge-marketing-agency/services">Services</Link><Link className="block hover:text-white" href="/preview/growthforge-marketing-agency/work">Work</Link><Link className="block hover:text-white" href="/preview/growthforge-marketing-agency/agency">Agency</Link></div>
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Connect</p>
@@ -89,7 +90,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-500">Start a project</p>
-            <ContactForm />
+            {showForm ? <ContactForm /> : <p className="text-sm leading-relaxed text-gray-500">Use the brief form above or email us directly at <a className="text-gray-300 hover:text-[#00f0ff]" href="mailto:hello@growthforge.agency">hello@growthforge.agency</a>.</p>}
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-xs text-gray-600"><span>© 2026 GrowthForge. Local preview.</span><div className="flex gap-5"><a href="#contact" className="hover:text-gray-300">Privacy Policy</a><a href="#contact" className="hover:text-gray-300">Terms of Service</a></div></div>
