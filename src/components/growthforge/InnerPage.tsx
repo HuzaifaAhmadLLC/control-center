@@ -11,6 +11,14 @@ import Services from './Services';
 import Work from './Work';
 
 type InnerPageName = 'services' | 'work' | 'agency' | 'contact';
+const serviceDetails = [
+  ['Brand strategy', 'Positioning, promise, voice and visual direction that make the right people pay attention.', 'Position / Message / Identity'],
+  ['Web & digital', 'Conversion-first websites and digital products that feel distinctive, fast and effortless to use.', 'UX / UI / Development'],
+  ['SEO & content', 'Useful ideas and search systems that build authority before the sales conversation begins.', 'Search / Editorial / Demand'],
+  ['Paid growth', 'Clear offers, creative testing and channel systems designed around signal instead of vanity.', 'Media / Creative / Optimisation'],
+  ['Social presence', 'A consistent, human presence that gives your audience a reason to remember and return.', 'Strategy / Content / Community'],
+  ['Analytics & growth', 'A practical measurement layer that shows what is working and what the next move should be.', 'Tracking / Reporting / Iteration'],
+];
 
 function InnerHero({ eyebrow, title, accent, gradient, description }: { eyebrow: string; title: string; accent: string; gradient: string; description: string }) {
   return (
@@ -32,6 +40,7 @@ function ServicesPage() {
     <>
       <InnerHero eyebrow="Capabilities / 001" title="Make every" accent="move forward." gradient="from-blue-400 to-purple-500" description="A connected system of strategy, design and growth capabilities built around the next measurable move for your business." />
       <Services />
+      <section className="mx-auto max-w-6xl px-6 pb-24"><div className="mb-10 max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.3em] text-[#00f0ff]">The full system</p><h2 className="mt-4 text-4xl font-black tracking-tighter text-white sm:text-6xl">Built to work together.</h2><p className="mt-4 leading-relaxed text-gray-500">Choose the capability you need now, then let the system compound as your business gets clearer.</p></div><div className="grid gap-4 md:grid-cols-2">{serviceDetails.map(([title, body, tags], index) => <article key={title} className="rounded-3xl border border-white/10 bg-white/[.04] p-7 transition hover:border-[#00f0ff]/40 hover:bg-white/[.07]"><div className="flex items-center justify-between"><span className="text-sm font-bold text-[#b026ff]">0{index + 1}</span><span className="text-[10px] font-bold uppercase tracking-widest text-gray-600">{tags}</span></div><h3 className="mt-12 text-2xl font-bold text-white">{title}</h3><p className="mt-3 max-w-md leading-relaxed text-gray-500">{body}</p></article>)}</div></section>
       <section className="mx-auto max-w-6xl px-6 pb-32"><div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-transparent p-8 sm:p-12"><p className="text-xs font-bold uppercase tracking-[.3em] text-[#b026ff]">The difference</p><h2 className="mt-5 max-w-3xl text-4xl font-black tracking-tighter text-white sm:text-6xl">One sharp point of view. Every touchpoint working together.</h2><Link href="/preview/growthforge-marketing-agency/contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0c1128] transition hover:scale-105">Talk to the team <ArrowUpRight size={16} /></Link></div></section>
     </>
   );
