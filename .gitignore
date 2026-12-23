@@ -10,3 +10,5 @@ node_modules
 *.db-wal
 *.db-shm
 .vercel
+dev-out.log
+dev-err.log
