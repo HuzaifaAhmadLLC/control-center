@@ -183,7 +183,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v16';
+const KEY = 'cc_data_v17';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -318,7 +318,7 @@ function seed(): Data {
       { id: uid('act'), at: now, actor: 'content-publisher', action: 'inner_pages_published', entity: 'project', detail: 'Published Services, Work, Approach, Agency, Insights, Contact, Privacy and Terms plus service, concept and insight detail pages with six full articles.' },
       { id: uid('act'), at: now, actor: 'frontend-developer', action: 'mobile_qa_polish', entity: 'project', detail: 'Reworked the work gallery for mobile and separated the hero-to-chapter scroll transition; verified zero horizontal overflow at 1440px and 390px.' },
       { id: uid('act'), at: now, actor: 'backend-developer', action: 'lead_form_hardened', entity: 'project', detail: 'Hardened /api/work for read-only serverless hosts with an in-memory fallback when MongoDB is not configured; verified local queue POST.' },
-      { id: uid('act'), at: now, actor: 'final-qa-manager', action: 'release_verified', entity: 'project', detail: 'Rebuild passed with 24 routes, metadata, custom 404 handling, form submission and desktop/mobile QA. Production redeploy prepared.' },
+      { id: uid('act'), at: now, actor: 'final-qa-manager', action: 'release_verified', entity: 'project', detail: 'Rebuild passed with 26 site pages, metadata, custom 404 handling, form submission and desktop/mobile QA. Production redeploy prepared.' },
     ],
     chat: [
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Phase 1 Idea Intake is complete. Phase 2 Discovery & Research has started for the GrowthForge marketing agency website.' },
@@ -331,7 +331,7 @@ function seed(): Data {
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'final-qa-manager', senderType: 'agent', text: 'Approval gate closed. Production handoff is live at the approved GrowthForge preview URL.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'frontend-developer', senderType: 'agent', text: 'Hero rebuilt as a scroll-driven 3D stage: THE REVEAL / Build the Reality with camera push through the city, blueprint outline, perspective grid, wireframe cube, halo ring, glass chips and pointer parallax. Every internal page now has full content and detail routes.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'content-publisher', senderType: 'agent', text: 'Six insight articles, six service detail pages, five illustrative concept pages, approach, agency, contact and legal pages are all live on the preview.' },
-      { id: uid('msg'), projectId: 'p1', at: now, sender: 'testing-agent', senderType: 'agent', text: 'Desktop and mobile QA passed: 24 routes, metadata, custom 404s, form submission, no console errors and no horizontal overflow at 1440px or 390px. Mobile hero transitions and work gallery were fixed during QA.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'testing-agent', senderType: 'agent', text: 'Desktop and mobile QA passed: 26 site pages, metadata, custom 404s, form submission, no console errors and no horizontal overflow at 1440px or 390px. Mobile hero transitions and work gallery were fixed during QA.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'final-qa-manager', senderType: 'agent', text: 'Final build passed. Awaiting the production redeploy so the live preview matches the approved local build.' },
     ],
     reports: [
@@ -342,7 +342,7 @@ function seed(): Data {
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'Multi-page 3D website complete', summary: 'Home, Services, Work, Agency and Contact routes implemented with shared navigation, motion styling and a work-queue contact form.', status: 'Resolved' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'final-qa-manager', type: 'Final', title: 'Owner approval and release complete', summary: 'Owner approved the multi-page GrowthForge website after build, route, content, accessibility and deployment-gate review.', status: 'Approved' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: '3D scroll hero and expanded inner pages', summary: 'Hero rebuilt as a 300vh sticky 3D stage (THE REVEAL / Build the Reality) with scroll-driven camera push, chapter transition and pointer parallax. Added Services, Work, Approach, Agency, Insights, Contact, Privacy and Terms pages plus service, concept and insight detail routes.', status: 'Resolved' },
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'Full-site desktop and mobile QA passed', summary: 'Verified all 24 routes, custom 404 handling, metadata, zero console errors, no horizontal overflow at 1440px and 390px, hero chapter transitions, mobile work gallery and form POST to /api/work.', status: 'Resolved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'Full-site desktop and mobile QA passed', summary: 'Verified all 26 site pages (including Privacy and Terms), custom 404 handling, metadata, zero console errors, no horizontal overflow at 1440px and 390px, hero chapter transitions, mobile work gallery and form POST to /api/work.', status: 'Resolved' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'final-qa-manager', type: 'Final', title: 'Production release verified', summary: 'Owner approval remains recorded. The final build is deployed to Vercel and the live preview matches the approved local build; MongoDB Atlas credentials remain optional for durable lead storage.', status: 'Approved' },
     ],
     approvals: [

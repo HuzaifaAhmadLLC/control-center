@@ -55,7 +55,7 @@ The same `/api/work` endpoint receives GrowthForge website enquiries (compact fo
 
 ## Seed workspace
 
-Stored in browser `localStorage` under key `cc_data_v16`. Clearing site data resets to the owner-approved, live GrowthForge project, 15 fully trained software agents, build/QA/release history, reports, chat, approvals and a work queue. Production URLs are recorded only after owner approval. For real production use, connect a proper backend/database and real auth.
+Stored in browser `localStorage` under key `cc_data_v17`. Clearing site data resets to the owner-approved, live GrowthForge project, 15 fully trained software agents, build/QA/release history, reports, chat, approvals and a work queue. Production URLs are recorded only after owner approval. For real production use, connect a proper backend/database and real auth.
 
 ## Build
 
