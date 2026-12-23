@@ -3,8 +3,8 @@
 ## Phase status
 
 - Phase 1 — Idea Intake: complete
-- Phase 2 — Discovery & Research: in progress
-- Current output: initial positioning, audience and conversion direction
+- Phase 2 — Discovery & Research: complete
+- Current output: validated positioning direction, audience assumptions, service system and conversion handoff
 - Deployment: local only until final QA and Owner approval
 
 ## Working positioning
@@ -35,13 +35,15 @@ GrowthForge is a strategy-led marketing partner for ambitious businesses that ne
 4. Proof and point of view build trust.
 5. A short brief form starts a qualified conversation.
 
-## Risks to validate
+## Risks to validate before approval
 
 - Avoid promising guaranteed revenue or vanity metrics.
 - Validate primary target segment before final copy and case studies.
 - Add real proof, testimonials and outcomes before production launch.
 - Confirm service packages, pricing model and lead qualification process.
+- Replace illustrative work and concept media with approved client proof before public claims are added.
+- Complete responsive, keyboard, reduced-motion and form/API QA across every route.
 
 ## Handoff
 
-Data Checker validates assumptions. Competitor Researcher expands the market matrix. Project Planner converts the findings into the final sitemap, content model and build milestones.
+Data Checker and Competitor Researcher close the content/claims validation. Project Planner has converted the findings into the sitemap and build milestones. Final QA now owns route, accessibility, API and owner-approval evidence.

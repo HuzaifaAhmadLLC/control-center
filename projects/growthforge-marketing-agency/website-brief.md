@@ -13,6 +13,8 @@ A premium, editorial-feeling marketing agency website with a clear commercial me
 - Insights
 - Contact
 
+The local multi-page implementation maps these to Home, Services, Approach, Work, Agency, Insights and Contact. Work is currently labelled as illustrative concepts until approved client proof is supplied.
+
 ## First build scope
 
 - Hero with clear positioning and primary CTA

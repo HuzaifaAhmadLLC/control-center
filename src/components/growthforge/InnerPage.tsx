@@ -10,7 +10,7 @@ import Navbar from './Navbar';
 import Services from './Services';
 import Work from './Work';
 
-type InnerPageName = 'services' | 'work' | 'agency' | 'contact';
+type InnerPageName = 'services' | 'work' | 'agency' | 'contact' | 'approach' | 'insights' | 'privacy' | 'terms';
 const serviceDetails = [
   ['Brand strategy', 'Positioning, promise, voice and visual direction that make the right people pay attention.', 'Position / Message / Identity'],
   ['Web & digital', 'Conversion-first websites and digital products that feel distinctive, fast and effortless to use.', 'UX / UI / Development'],
@@ -71,16 +71,28 @@ function ContactPage() {
     <>
       <InnerHero eyebrow="Start here / 004" title="Let&apos;s make" accent="something real." gradient="from-blue-400 to-purple-500" description="Tell us what you are building, where you are stuck or what you want to make impossible to ignore. The first conversation is on us." />
       <section className="mx-auto grid max-w-6xl gap-12 px-6 pb-32 lg:grid-cols-[.8fr_1.2fr]">
-        <div><p className="text-xs font-bold uppercase tracking-[.3em] text-[#00f0ff]">Your next move</p><h2 className="mt-5 text-4xl font-black tracking-tighter text-white sm:text-6xl">Bring the ambition.<br /><span className="text-gray-500">We&apos;ll bring the forge.</span></h2><p className="mt-6 max-w-md leading-relaxed text-gray-400">Every brief enters the local GrowthForge work queue for review. We keep the project private and local until the owner approves the next stage.</p><a className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#00f0ff]" href="mailto:hello@growthforge.agency">hello@growthforge.agency <ArrowUpRight size={16} /></a></div>
+        <div><p className="text-xs font-bold uppercase tracking-[.3em] text-[#00f0ff]">Your next move</p><h2 className="mt-5 text-4xl font-black tracking-tighter text-white sm:text-6xl">Bring the ambition.<br /><span className="text-gray-500">We&apos;ll bring the forge.</span></h2><p className="mt-6 max-w-md leading-relaxed text-gray-400">Tell us what you&apos;re trying to change, launch or make clearer. We&apos;ll review the brief and come back with a useful next step—not a generic sales deck.</p><a className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#00f0ff]" href="mailto:hello@growthforge.agency">hello@growthforge.agency <ArrowUpRight size={16} /></a></div>
         <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-10"><ContactForm /></div>
       </section>
     </>
   );
 }
 
+function ApproachPage() {
+  return <><InnerHero eyebrow="How we work / 005" title="Less theatre." accent="More traction." gradient="from-cyan-300 to-blue-500" description="A clear, collaborative process that turns a business question into a sharper position, a better experience and a measurable next move." /><section className="mx-auto max-w-6xl px-6 pb-32"><div className="space-y-4">{[['01', 'Find the real problem', 'We start with context, customers and constraints—not a predetermined tactic.'], ['02', 'Choose the useful idea', 'We create a focused direction that gives the team something clear to build around.'], ['03', 'Make it tangible', 'We turn the direction into identity, experience, content and campaigns people can act on.'], ['04', 'Keep learning', 'We use evidence from the real world to improve the system after launch.']].map(([number, title, body]) => <div key={number} className="grid gap-4 rounded-3xl border border-white/10 bg-white/[.04] p-7 sm:grid-cols-[80px_1fr] sm:items-center"><span className="text-3xl font-black text-[#00f0ff]">{number}</span><div><h2 className="text-2xl font-bold text-white">{title}</h2><p className="mt-2 max-w-2xl leading-relaxed text-gray-500">{body}</p></div></div>)}</div></section></>;
+}
+
+function InsightsPage() {
+  return <><InnerHero eyebrow="Point of view / 006" title="Useful thinking." accent="No filler." gradient="from-purple-300 to-fuchsia-500" description="Short, practical notes on positioning, digital experience and the decisions that help ambitious teams move with more confidence." /><section className="mx-auto max-w-6xl px-6 pb-32"><div className="grid gap-4 md:grid-cols-3">{[['Positioning', 'Your audience does not need more options. It needs a clearer reason to choose.'], ['Experience', 'The best interface is not the one with the most motion. It is the one that makes the next action obvious.'], ['Growth', 'A useful growth system makes learning visible, repeatable and connected to the business.']].map(([title, body], index) => <article key={title} className="rounded-3xl border border-white/10 bg-white/[.04] p-8"><span className="text-xs font-bold uppercase tracking-widest text-[#b026ff]">Note 0{index + 1}</span><h2 className="mt-12 text-2xl font-bold text-white">{title}</h2><p className="mt-4 leading-relaxed text-gray-500">{body}</p></article>)}</div></section></>;
+}
+
+function LegalPage({ title, body }: { title: string; body: string }) {
+  return <><InnerHero eyebrow="GrowthForge / Legal" title={title} accent="& clarity." gradient="from-blue-300 to-purple-500" description={body} /><section className="mx-auto max-w-3xl px-6 pb-32 text-gray-400"><p>We are preparing the final legal copy for the approved GrowthForge operating model. Until publication, contact us at hello@growthforge.agency with any privacy or terms question.</p></section></>;
+}
+
 export default function GrowthForgeInnerPage({ page }: { page: string }) {
   const pageName = page as InnerPageName;
-  const content = pageName === 'services' ? <ServicesPage /> : pageName === 'work' ? <WorkPage /> : pageName === 'agency' ? <AgencyPage /> : pageName === 'contact' ? <ContactPage /> : null;
+  const content = pageName === 'services' ? <ServicesPage /> : pageName === 'work' ? <WorkPage /> : pageName === 'agency' ? <AgencyPage /> : pageName === 'contact' ? <ContactPage /> : pageName === 'approach' ? <ApproachPage /> : pageName === 'insights' ? <InsightsPage /> : pageName === 'privacy' ? <LegalPage title="Privacy, handled" body="Your brief is used only to understand your project and respond to your enquiry." /> : pageName === 'terms' ? <LegalPage title="Clear terms" body="We work transparently, define the scope together and keep launch decisions behind explicit approval." /> : null;
   if (!content) return <main className="min-h-screen bg-[#0c1128] px-6 pt-40 text-center text-white"><h1 className="text-4xl font-black">Page not found</h1><Link className="mt-6 inline-block text-[#00f0ff]" href="/preview/growthforge-marketing-agency">Back to GrowthForge</Link></main>;
-  return <div className="growthforge-page min-h-screen w-full overflow-x-hidden bg-[#0c1128] text-white selection:bg-blue-500/30"><Navbar /><main>{content}</main><Footer showForm={pageName !== 'contact'} /></div>;
+  return <div className="growthforge-page min-h-screen w-full overflow-x-hidden bg-[#0c1128] text-white selection:bg-blue-500/30"><a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0c1128]">Skip to content</a><Navbar /><main id="main-content">{content}</main><Footer showForm={pageName !== 'contact'} /></div>;
 }

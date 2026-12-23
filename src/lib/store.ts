@@ -183,7 +183,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v13';
+const KEY = 'cc_data_v14';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -253,21 +253,21 @@ function seed(): Data {
     { id: 's1', name: 'RC Rush Pakistan', slug: 'rc-rush-pakistan', category: 'RC Cars & Toys', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Pakistan-focused RC car store with COD and bank transfer.', agentIds: ['a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15'], createdAt: now, settings: defaultSettings('+92 300 1234567', 'support@rcrush.pk') },
   ];
   const agentSeed: Array<[string, string, string, string, string, string, 'Working' | 'Idle' | 'Reviewing' | 'Blocked', number, string]> = [
-    ['a1', 'Data Analyzer Agent', 'data-analyzer', 'Research & Analytics', 'Analyzes requirements, traffic, users and business data.', 'Synthesizing target client segments and pain points', 'Working', 86, 'Discovery'],
-    ['a2', 'Data Checker Agent', 'data-checker', 'Data Quality', 'Validates datasets, assumptions, inputs and source quality.', 'Validating agency service and audience assumptions', 'Working', 78, 'Discovery'],
-    ['a3', 'Competitor Researcher Agent', 'competitor-researcher', 'Competition Research', 'Studies competitors, positioning, UX patterns and market gaps.', 'Mapping competitor positioning and market gaps', 'Working', 70, 'Research'],
-    ['a4', 'All-Rounder Agent', 'all-rounder', 'Cross-functional Support', 'Handles gaps between research, design, development and delivery.', 'Synthesizing discovery findings across the pipeline', 'Reviewing', 74, 'Discovery'],
-    ['a5', 'Project Planner Agent', 'project-planner', 'Planning & Scoping', 'Turns requirements into milestones, tasks, dependencies and plans.', 'Turning findings into sitemap and delivery milestones', 'Working', 32, 'Planning'],
-    ['a6', 'Backend Developer Agent', 'backend-developer', 'Backend Development', 'Builds APIs, server logic, integrations and secure workflows.', 'Implementing order and customer APIs', 'Working', 61, 'Development'],
-    ['a7', 'Frontend Developer Agent', 'frontend-developer', 'Frontend Development', 'Builds responsive pages, dashboards, components and interactions.', 'Building responsive storefront components', 'Working', 78, 'Development'],
-    ['a8', 'Database Developer Agent', 'database-developer', 'Database Engineering', 'Designs data models, migrations, indexing and data integrity.', 'Reviewing schema and data relationships', 'Reviewing', 84, 'Development'],
-    ['a9', 'Testing Agent', 'testing-agent', 'Quality Assurance', 'Runs functional, regression, accessibility and workflow tests.', 'Running regression test suite', 'Working', 52, 'Testing'],
-    ['a10', 'Bug Detector Agent', 'bug-detector', 'Bug Detection', 'Finds defects through tests, logs, edge cases and exploratory review.', 'Scanning latest build for defects', 'Working', 39, 'Testing'],
-    ['a11', 'Bug Solver Agent', 'bug-solver', 'Bug Resolution', 'Reproduces, prioritizes and fixes reported defects.', 'Fixing checkout validation issue', 'Working', 47, 'Fixing'],
-    ['a12', 'Project Manager Agent', 'project-manager', 'Project Management', 'Manages the pipeline, dependencies, handoffs and delivery status.', 'Reviewing agent outputs and blockers', 'Working', 70, 'Management'],
-    ['a13', 'Content Publisher Agent', 'content-publisher', 'Content Publishing', 'Publishes approved copy, pages, SEO content and media.', 'Preparing approved product content for publish', 'Idle', 100, 'Publishing'],
-    ['a14', 'Product Lister Agent', 'product-lister', 'Product Operations', 'Creates product listings, variants, pricing and catalog metadata.', 'Structuring catalog listings and variants', 'Working', 63, 'Publishing'],
-    ['a15', 'Final QA Manager Agent', 'final-qa-manager', 'Final Review & Approval', 'Performs final multi-pass review before owner approval and release.', 'Final release checklist and approval gate', 'Reviewing', 88, 'Final QA'],
+    ['a1', 'Data Analyzer Agent', 'data-analyzer', 'Research & Analytics', 'Analyzes requirements, traffic, users and business data.', 'Discovery handoff closed; positioning evidence archived', 'Idle', 100, 'Discovery complete'],
+    ['a2', 'Data Checker Agent', 'data-checker', 'Data Quality', 'Validates datasets, assumptions, inputs and source quality.', 'Validating service promises, audience assumptions and unsupported claims', 'Working', 90, 'Content QA'],
+    ['a3', 'Competitor Researcher Agent', 'competitor-researcher', 'Competition Research', 'Studies competitors, positioning, UX patterns and market gaps.', 'Finishing competitor positioning matrix and proof requirements', 'Working', 85, 'Content QA'],
+    ['a4', 'All-Rounder Agent', 'all-rounder', 'Cross-functional Support', 'Handles gaps between research, design, development and delivery.', 'Consolidating cross-page UX and integration issues', 'Reviewing', 90, 'Integration review'],
+    ['a5', 'Project Planner Agent', 'project-planner', 'Planning & Scoping', 'Turns requirements into milestones, tasks, dependencies and plans.', 'Planning handoff closed; maintaining final release checklist', 'Idle', 100, 'Planning complete'],
+    ['a6', 'Backend Developer Agent', 'backend-developer', 'Backend Development', 'Builds APIs, server logic, integrations and secure workflows.', 'Verifying contact lead submission, API and local fallback behavior', 'Working', 70, 'Integration'],
+    ['a7', 'Frontend Developer Agent', 'frontend-developer', 'Frontend Development', 'Builds responsive pages, dashboards, components and interactions.', 'Applying final responsive, route, focus and motion polish', 'Working', 88, 'Final polish'],
+    ['a8', 'Database Developer Agent', 'database-developer', 'Database Engineering', 'Designs data models, migrations, indexing and data integrity.', 'Validating Atlas collection shape, environment and queue synchronization', 'Working', 85, 'Integration'],
+    ['a9', 'Testing Agent', 'testing-agent', 'Quality Assurance', 'Runs functional, regression, accessibility and workflow tests.', 'Smoke-testing all routes, form submission, mobile and accessibility', 'Working', 60, 'QA'],
+    ['a10', 'Bug Detector Agent', 'bug-detector', 'Bug Detection', 'Finds defects through tests, logs, edge cases and exploratory review.', 'Scanning broken links, overflow, focus, hydration and form edge cases', 'Working', 50, 'Defect scan'],
+    ['a11', 'Bug Solver Agent', 'bug-solver', 'Bug Resolution', 'Reproduces, prioritizes and fixes reported defects.', 'Queued for P0/P1 fixes from the active QA pass', 'Idle', 0, 'Fixing standby'],
+    ['a12', 'Project Manager Agent', 'project-manager', 'Project Management', 'Manages the pipeline, dependencies, handoffs and delivery status.', 'Owning gate matrix, handoffs and deployment sequencing', 'Working', 80, 'Release management'],
+    ['a13', 'Content Publisher Agent', 'content-publisher', 'Content Publishing', 'Publishes approved copy, pages, SEO content and media.', 'Finalizing service, work, metadata and contact copy', 'Working', 75, 'Content / SEO'],
+    ['a14', 'Product Lister Agent', 'product-lister', 'Product Operations', 'Creates product listings, variants, pricing and catalog metadata.', 'Not required for this agency website project', 'Idle', 100, 'Not assigned'],
+    ['a15', 'Final QA Manager Agent', 'final-qa-manager', 'Final Review & Approval', 'Performs final multi-pass review before owner approval and release.', 'Running final release checklist; approval remains blocked', 'Reviewing', 88, 'Final QA'],
   ];
   const profileFor = (name: string, username: string, specialty: string, description: string, stage: string) => ({
     jobDescription: `Owns ${specialty.toLowerCase()} for every agency project. ${description} This agent must understand the client's idea, business context, niche, constraints and success criteria before producing work.`,
@@ -291,6 +291,7 @@ function seed(): Data {
     ...profileFor(name, username, specialty, description, stage),
   }));
   const allAgentIds = agents.map(a => a.id);
+  const activeBuildAgentIds = ['a2', 'a3', 'a4', 'a6', 'a7', 'a8', 'a9', 'a10', 'a12', 'a13', 'a15'];
   return {
     users: [
       { id: 'u1', username: 'owner', password: 'ChangeMeNow!123', role: 'Owner', name: 'Workspace Owner', email: 'owner@controlcenter.pk', active: true, createdAt: now },
@@ -299,7 +300,7 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Testing', description: 'A premium multi-page 3D motion marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 82, tasksTotal: 24, tasksDone: 19, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Multi-page 3D build complete; final QA and MongoDB activation', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
+      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Phase 5 — QA & Integration', description: 'A professional multi-page 3D motion marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 79, tasksTotal: 24, tasksDone: 19, health: 'Needs Review', approvalStatus: 'Testing', pipelineStage: 'Phase 5 QA, content review and Mongo/API validation; deployment locked', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
     ],
     products: rcProducts('s1'),
     orders: [],
@@ -332,9 +333,9 @@ function seed(): Data {
     ],
     workItems: [{
       id: uid('work'), projectId: 'p1',
-      prompt: 'Start Phase 2 Discovery & Research for GrowthForge Marketing Agency Website. Analyze the marketing agency business model, target customer segments, service packages, positioning, competitor patterns, website sitemap, conversion journey, content requirements, technical requirements and all risks. Use the project brief already provided by the owner. Produce an evidence-based discovery report and a clear handoff for the planning agent. Do not deploy to Vercel.',
-      status: 'In Progress', progress: 82, currentStep: 'Multi-page 3D build complete; final responsive, content and MongoDB QA',
-      assignedAgentIds: allAgentIds, output: 'GrowthForge multi-page 3D motion website is ready locally. Home, Services, Work, Agency and Contact routes are implemented with shared motion navigation and local lead intake. Final owner QA, MongoDB Atlas activation and approval remain; Vercel deployment is locked.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/InnerPage.tsx', 'src/app/preview/[slug]/page.tsx', 'src/app/preview/[slug]/[page]/page.tsx', 'src/lib/mongodb.ts', 'src/app/api/work/route.ts'],
+      prompt: 'Complete Phase 5 QA & Integration for the GrowthForge multi-page 3D marketing agency website. Validate all routes, navigation, content claims, service outcomes, work concept labels, responsive behavior, keyboard accessibility, reduced motion, contact form submission, MongoDB/local fallback, metadata and deployment gates. Produce QA evidence and a final owner approval handoff. Do not deploy the project website without explicit owner approval.',
+      status: 'In Progress', progress: 79, currentStep: 'Final QA, responsive/accessibility checks, content review and Mongo/API validation',
+      assignedAgentIds: activeBuildAgentIds, output: 'Design and multi-page build are complete locally. Active agents are validating claims, content, navigation, responsive behavior, accessibility, MongoDB persistence and approval evidence. Deployment remains locked until Final QA and owner approval.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/Process.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/InnerPage.tsx', 'src/app/preview/[slug]/page.tsx', 'src/app/preview/[slug]/[page]/page.tsx', 'src/lib/mongodb.ts', 'src/app/api/work/route.ts'],
       workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
     }],
     activeStoreId: 's1',
