@@ -183,7 +183,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v10';
+const KEY = 'cc_data_v11';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -253,11 +253,11 @@ function seed(): Data {
     { id: 's1', name: 'RC Rush Pakistan', slug: 'rc-rush-pakistan', category: 'RC Cars & Toys', country: 'Pakistan', currency: 'PKR', status: 'Active', description: 'Pakistan-focused RC car store with COD and bank transfer.', agentIds: ['a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15'], createdAt: now, settings: defaultSettings('+92 300 1234567', 'support@rcrush.pk') },
   ];
   const agentSeed: Array<[string, string, string, string, string, string, 'Working' | 'Idle' | 'Reviewing' | 'Blocked', number, string]> = [
-    ['a1', 'Data Analyzer Agent', 'data-analyzer', 'Research & Analytics', 'Analyzes requirements, traffic, users and business data.', 'Requirement analysis and market data brief', 'Working', 72, 'Discovery'],
-    ['a2', 'Data Checker Agent', 'data-checker', 'Data Quality', 'Validates datasets, assumptions, inputs and source quality.', 'Checking source data and validation rules', 'Working', 58, 'Discovery'],
-    ['a3', 'Competitor Researcher Agent', 'competitor-researcher', 'Competition Research', 'Studies competitors, positioning, UX patterns and market gaps.', 'Competitor matrix and opportunity report', 'Working', 44, 'Research'],
-    ['a4', 'All-Rounder Agent', 'all-rounder', 'Cross-functional Support', 'Handles gaps between research, design, development and delivery.', 'Coordinating cross-team context', 'Idle', 100, 'Ready'],
-    ['a5', 'Project Planner Agent', 'project-planner', 'Planning & Scoping', 'Turns requirements into milestones, tasks, dependencies and plans.', 'Breaking the project into delivery milestones', 'Working', 66, 'Planning'],
+    ['a1', 'Data Analyzer Agent', 'data-analyzer', 'Research & Analytics', 'Analyzes requirements, traffic, users and business data.', 'Synthesizing target client segments and pain points', 'Working', 86, 'Discovery'],
+    ['a2', 'Data Checker Agent', 'data-checker', 'Data Quality', 'Validates datasets, assumptions, inputs and source quality.', 'Validating agency service and audience assumptions', 'Working', 78, 'Discovery'],
+    ['a3', 'Competitor Researcher Agent', 'competitor-researcher', 'Competition Research', 'Studies competitors, positioning, UX patterns and market gaps.', 'Mapping competitor positioning and market gaps', 'Working', 70, 'Research'],
+    ['a4', 'All-Rounder Agent', 'all-rounder', 'Cross-functional Support', 'Handles gaps between research, design, development and delivery.', 'Synthesizing discovery findings across the pipeline', 'Reviewing', 74, 'Discovery'],
+    ['a5', 'Project Planner Agent', 'project-planner', 'Planning & Scoping', 'Turns requirements into milestones, tasks, dependencies and plans.', 'Turning findings into sitemap and delivery milestones', 'Working', 32, 'Planning'],
     ['a6', 'Backend Developer Agent', 'backend-developer', 'Backend Development', 'Builds APIs, server logic, integrations and secure workflows.', 'Implementing order and customer APIs', 'Working', 61, 'Development'],
     ['a7', 'Frontend Developer Agent', 'frontend-developer', 'Frontend Development', 'Builds responsive pages, dashboards, components and interactions.', 'Building responsive storefront components', 'Working', 78, 'Development'],
     ['a8', 'Database Developer Agent', 'database-developer', 'Database Engineering', 'Designs data models, migrations, indexing and data integrity.', 'Reviewing schema and data relationships', 'Reviewing', 84, 'Development'],
@@ -299,7 +299,7 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Discovery & Research', description: 'A premium marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 8, tasksTotal: 24, tasksDone: 2, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Research in Progress', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
+      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Discovery & Research', description: 'A premium marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 28, tasksTotal: 24, tasksDone: 7, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Discovery report drafted', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
     ],
     products: rcProducts('s1'),
     orders: [],
@@ -307,13 +307,16 @@ function seed(): Data {
     activity: [
       { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'GrowthForge Marketing Agency project workspace ready for local development.' },
       { id: uid('act'), at: now, actor: 'project-planner', action: 'phase_started', entity: 'project', detail: 'Phase 1 Idea Intake complete. Phase 2 Discovery & Research started.' },
+      { id: uid('act'), at: now, actor: 'data-analyzer', action: 'discovery_report_updated', entity: 'project', detail: 'Target segments, service positioning and conversion goals drafted for GrowthForge.' },
     ],
     chat: [
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Phase 1 Idea Intake is complete. Phase 2 Discovery & Research has started for the GrowthForge marketing agency website.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'data-analyzer', senderType: 'agent', text: 'Discovery scope: understand the agency goals, target clients, service packages, positioning, conversion journey and website success metrics.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Initial discovery is drafted. The local website foundation can now start while Data Checker and Competitor Researcher continue validation.' },
     ],
     reports: [
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Phase 2 discovery started', summary: 'The research agents are analyzing business goals, target audience, services, competitors and conversion requirements.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'data-analyzer', type: 'Progress', title: 'GrowthForge discovery report v0.1', summary: 'Initial target segments, service architecture, positioning direction and conversion path drafted for review.', status: 'Open' },
     ],
     approvals: [
       { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Pending', note: 'Final owner approval will be required before any Vercel deployment.' },
@@ -321,8 +324,8 @@ function seed(): Data {
     workItems: [{
       id: uid('work'), projectId: 'p1',
       prompt: 'Start Phase 2 Discovery & Research for GrowthForge Marketing Agency Website. Analyze the marketing agency business model, target customer segments, service packages, positioning, competitor patterns, website sitemap, conversion journey, content requirements, technical requirements and all risks. Use the project brief already provided by the owner. Produce an evidence-based discovery report and a clear handoff for the planning agent. Do not deploy to Vercel.',
-      status: 'Queued', progress: 8, currentStep: 'Discovery agents queued for local OpenCode worker',
-      assignedAgentIds: allAgentIds, output: 'Phase 2 is queued. Run the local OpenCode worker to process this research task.', filesChanged: [],
+      status: 'In Progress', progress: 28, currentStep: 'Discovery report drafted; converting findings into website structure',
+      assignedAgentIds: allAgentIds, output: 'Discovery report v0.1 drafted. Data validation and competitor research continue while the first local website foundation is being built.', filesChanged: ['discovery.md', 'website-brief.md'],
       workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
     }],
     activeStoreId: 's1',
