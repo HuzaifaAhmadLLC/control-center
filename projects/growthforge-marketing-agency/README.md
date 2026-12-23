@@ -39,3 +39,7 @@ The full MotionSites-AI reference library is indexed at:
 The MotionSites.ai template and prompt catalog is saved at:
 
 `references/motionsites-template-catalog.md`
+
+## MongoDB Atlas
+
+The local work queue and GrowthForge contact briefs support MongoDB Atlas. Copy `.env.example` to `.env.local`, create a MongoDB Atlas database user and allow the development machine IP, then set `MONGODB_URI` and `MONGODB_DB`. Without credentials, the app safely uses the local `data/work-queue.json` fallback.

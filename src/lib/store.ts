@@ -149,7 +149,7 @@ export type Order = {
 
 export type Activity = { id: string; at: string; actor: string; action: string; entity: string; detail: string };
 export type ChatMessage = { id: string; projectId: string; at: string; sender: string; senderType: 'owner' | 'agent' | 'system'; text: string };
-export type Report = { id: string; projectId: string; at: string; author: string; type: 'Progress' | 'QA' | 'Bug' | 'Final'; title: string; summary: string; status: 'Open' | 'Resolved' | 'Approved' };
+export type Report = { id: string; projectId: string; at: string; author: string; type: 'Progress' | 'Build' | 'QA' | 'Bug' | 'Final'; title: string; summary: string; status: 'Open' | 'Resolved' | 'Approved' };
 export type Approval = { id: string; projectId: string; at: string; requestedBy: string; stage: string; status: 'Pending' | 'Approved' | 'Changes Requested'; note: string };
 export type WorkItem = {
   id: string;
