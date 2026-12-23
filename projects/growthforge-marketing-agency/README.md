@@ -31,3 +31,11 @@ The MotionSites Walk-In Skill is saved locally at:
 Use it when a client needs a cinematic walkthrough, scroll-driven camera movement, interactive 3D space, film-scrubbed hero, virtual tour or immersive local-business website. The reference workflow includes media planning, six walk patterns, scroll-scrubbing guidance, acceptance checks and final handoff rules.
 
 Original repository: https://github.com/Motionsites-AI/walk-in-skill
+
+The full MotionSites-AI reference library is indexed at:
+
+`references/Motionsites-AI-INDEX.md`
+
+The MotionSites.ai template and prompt catalog is saved at:
+
+`references/motionsites-template-catalog.md`
