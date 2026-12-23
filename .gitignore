@@ -12,3 +12,4 @@ node_modules
 .vercel
 dev-out.log
 dev-err.log
+data/work-queue.json

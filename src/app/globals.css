@@ -8,10 +8,68 @@
 html, body { height: 100%; }
 body { @apply bg-[#f5f6f8] text-slate-900 antialiased; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .growthforge-page { font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; }
+
+/* GrowthForge 3D hero decorations */
+.gf-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, .55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 26% 8%, rgba(255, 255, 255, .4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 68% 12%, rgba(255, 255, 255, .45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 24%, rgba(255, 255, 255, .4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 22%, rgba(160, 220, 255, .5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 9%, rgba(255, 255, 255, .35) 50%, transparent 51%);
+  background-size: 520px 320px;
+}
+.gf-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, .28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, .28) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gf-grid-move 8s linear infinite;
+}
+@keyframes gf-grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 64px; }
+}
+.gf-float { animation: gf-float 7s ease-in-out infinite; will-change: transform; }
+@keyframes gf-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+.gf-orb {
+  background: radial-gradient(circle at 32% 28%, #c9fbff 0%, #43d6ff 16%, #4d6dff 44%, #6f22d8 72%, #160a38 100%);
+  box-shadow:
+    inset -18px -22px 46px rgba(6, 8, 34, .65),
+    0 0 50px rgba(0, 240, 255, .3),
+    0 0 110px rgba(176, 38, 255, .24);
+}
+.gf-cube {
+  transform-style: preserve-3d;
+  animation: gf-cube-spin 18s linear infinite;
+  will-change: transform;
+}
+.gf-cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 240, 255, .6);
+  background: linear-gradient(135deg, rgba(0, 240, 255, .16), rgba(176, 38, 255, .12));
+  box-shadow: inset 0 0 22px rgba(0, 240, 255, .16);
+}
+@keyframes gf-cube-spin {
+  from { transform: rotateX(-20deg) rotateY(0deg); }
+  to { transform: rotateX(-20deg) rotateY(360deg); }
+}
+.gf-spin-slow { animation: gf-spin 14s linear infinite; }
+.gf-spin-slow-reverse { animation: gf-spin 46s linear infinite reverse; }
+@keyframes gf-spin {
+  to { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .growthforge-page *,
   .growthforge-page *::before,
   .growthforge-page *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .gf-hero { height: 100vh !important; }
 }
 
 /* Brand */

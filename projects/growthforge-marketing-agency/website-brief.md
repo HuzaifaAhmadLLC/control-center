@@ -1,33 +1,52 @@
-# GrowthForge Website Brief v0.1
+# GrowthForge Website Brief v1.0
 
 ## Direction
 
-A premium, editorial-feeling marketing agency website with a clear commercial message. The first local preview uses a warm paper background, deep forest typography, coral action color and structured sections that make the agency feel strategic and capable.
+A premium, cinematic 3D/motion marketing agency website: deep navy-indigo base (`#0c1128`), electric cyan (`#00f0ff`) and violet (`#b026ff`) accents, bold Outfit display typography, glass surfaces and a layered scroll-driven hero. The tone is sharp, confident and commercially useful — strategy-led, never gimmicky.
 
-## Initial sitemap
+The earlier warm-paper / forest-green direction was superseded after the owner asked for a MotionSites-inspired 3D hero matching the “THE REVEAL / Build the Reality.” city reference.
 
-- Home
-- Services
-- Approach
-- Work / Proof
-- Insights
-- Contact
+## Hero direction
 
-The local multi-page implementation maps these to Home, Services, Approach, Work, Agency, Insights and Contact. Work is currently labelled as illustrative concepts until approved client proof is supplied.
+- 300vh scroll runway with a sticky full-viewport stage inside `.gf-hero`.
+- Z-layered 3D scene: illustrated city skyline, screen-blended blueprint outline, perspective grid floor, floating glass capability chips, 3D orb, wireframe cube, tilted halo ring and a rotating ring behind the title.
+- Pointer-driven tilt and parallax with spring smoothing; scroll-driven camera push, outline fade and title repositioning.
+- Headline “Build the / Reality.” with gradient second line; clears fully before the mid-scroll chapter “Strategy. Design. Growth.” fades in, so the two messages never overlap.
+- Reduced-motion mode: static single-screen hero, no chapter crossfade, no floating animations.
 
-## First build scope
+## Final sitemap
 
-- Hero with clear positioning and primary CTA
-- Six-service capability grid
-- Four-step approach section
-- Proof/point-of-view CTA band
-- Lead brief form
-- Local preview banner and Agency Control Center link
+- Home (`/`)
+- Services (`/services`) + six detail pages (`/services/[slug]`)
+- Work (`/work`) + five illustrative concept pages (`/work/[slug]`)
+- Approach (`/approach`)
+- Agency (`/agency`)
+- Insights (`/insights`) + six full articles (`/insights/[slug]`)
+- Contact (`/contact`)
+- Privacy (`/privacy`) and Terms (`/terms`)
+- Custom 404 for unknown GrowthForge pages and details
 
-## Acceptance criteria for the next handoff
+## Implemented scope
 
-- Message is understandable within five seconds.
-- Services are easy to scan and tied to business outcomes.
-- Mobile layout remains readable and CTA remains visible.
-- No fake testimonials, fake client logos or unsupported claims.
-- Local preview is accessible from the project dashboard.
+- 3D/motion hero and shared sticky glass navbar with active-route indicators and mobile menu.
+- Home sections: audience marquee (“Who we work with”), six-service accordion/grid with detail links, interactive expanding Work gallery (stacked cards on mobile), animated four-phase Approach visual, Agency values teaser, Insights preview, CTA band and rich footer with compact brief form.
+- Services page with capability overview, engagement models, FAQ and detail links; per-service detail pages with deliverables, process, timeline/team info and related services.
+- Work archive with concept disclosure banner, service tags and per-concept detail pages clearly labelled “Illustrative Concept”.
+- Approach page: four-phase method, principles, engagement models, working rhythm and FAQ.
+- Agency page: point of view, values, disciplines, who we work with, what we will not do.
+- Insights index and six full-length articles with takeaways, author/date/read time, related notes and CTA.
+- Contact page: full project brief form (name, email, company, service type, budget pills, brief, consent note) posting to `/api/work`; email contact card; what-happens-next guidance.
+- Legal pages (Privacy, Terms) using a shared LegalPage layout.
+- Server route files with per-page metadata, Open Graph images, metadataBase and proper 404 handling.
+- Shared content model (`content.ts`, `insights-content.ts`), UI primitives (`ui.tsx`) and localized visual media under `public/growthforge/`.
+
+## Acceptance criteria
+
+- [x] Message is understandable within five seconds.
+- [x] Hero delivers real 3D depth, motion and scroll-driven storytelling.
+- [x] Internal pages have professional depth (not thin placeholders) and working detail routes.
+- [x] Services are easy to scan and tied to business outcomes.
+- [x] Mobile layout remains readable, CTA stays visible and no horizontal overflow occurs.
+- [x] No fake testimonials, fake client logos or unsupported claims; work is labelled illustrative concept.
+- [x] Contact form submits successfully through `/api/work` and handles read-only serverless hosts.
+- [x] Local preview is accessible from the project dashboard and deployed to Vercel after owner approval.

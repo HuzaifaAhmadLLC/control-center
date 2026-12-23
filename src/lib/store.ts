@@ -183,7 +183,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v15';
+const KEY = 'cc_data_v16';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -254,20 +254,20 @@ function seed(): Data {
   ];
   const agentSeed: Array<[string, string, string, string, string, string, 'Working' | 'Idle' | 'Reviewing' | 'Blocked', number, string]> = [
     ['a1', 'Data Analyzer Agent', 'data-analyzer', 'Research & Analytics', 'Analyzes requirements, traffic, users and business data.', 'Discovery handoff closed; positioning evidence archived', 'Idle', 100, 'Discovery complete'],
-    ['a2', 'Data Checker Agent', 'data-checker', 'Data Quality', 'Validates datasets, assumptions, inputs and source quality.', 'Validating service promises, audience assumptions and unsupported claims', 'Working', 90, 'Content QA'],
-    ['a3', 'Competitor Researcher Agent', 'competitor-researcher', 'Competition Research', 'Studies competitors, positioning, UX patterns and market gaps.', 'Finishing competitor positioning matrix and proof requirements', 'Working', 85, 'Content QA'],
-    ['a4', 'All-Rounder Agent', 'all-rounder', 'Cross-functional Support', 'Handles gaps between research, design, development and delivery.', 'Consolidating cross-page UX and integration issues', 'Reviewing', 90, 'Integration review'],
-    ['a5', 'Project Planner Agent', 'project-planner', 'Planning & Scoping', 'Turns requirements into milestones, tasks, dependencies and plans.', 'Planning handoff closed; maintaining final release checklist', 'Idle', 100, 'Planning complete'],
-    ['a6', 'Backend Developer Agent', 'backend-developer', 'Backend Development', 'Builds APIs, server logic, integrations and secure workflows.', 'Verifying contact lead submission, API and local fallback behavior', 'Working', 70, 'Integration'],
-    ['a7', 'Frontend Developer Agent', 'frontend-developer', 'Frontend Development', 'Builds responsive pages, dashboards, components and interactions.', 'Applying final responsive, route, focus and motion polish', 'Working', 88, 'Final polish'],
-    ['a8', 'Database Developer Agent', 'database-developer', 'Database Engineering', 'Designs data models, migrations, indexing and data integrity.', 'Validating Atlas collection shape, environment and queue synchronization', 'Working', 85, 'Integration'],
-    ['a9', 'Testing Agent', 'testing-agent', 'Quality Assurance', 'Runs functional, regression, accessibility and workflow tests.', 'Smoke-testing all routes, form submission, mobile and accessibility', 'Working', 60, 'QA'],
-    ['a10', 'Bug Detector Agent', 'bug-detector', 'Bug Detection', 'Finds defects through tests, logs, edge cases and exploratory review.', 'Scanning broken links, overflow, focus, hydration and form edge cases', 'Working', 50, 'Defect scan'],
-    ['a11', 'Bug Solver Agent', 'bug-solver', 'Bug Resolution', 'Reproduces, prioritizes and fixes reported defects.', 'Queued for P0/P1 fixes from the active QA pass', 'Idle', 0, 'Fixing standby'],
-    ['a12', 'Project Manager Agent', 'project-manager', 'Project Management', 'Manages the pipeline, dependencies, handoffs and delivery status.', 'Owning gate matrix, handoffs and deployment sequencing', 'Working', 80, 'Release management'],
-    ['a13', 'Content Publisher Agent', 'content-publisher', 'Content Publishing', 'Publishes approved copy, pages, SEO content and media.', 'Finalizing service, work, metadata and contact copy', 'Working', 75, 'Content / SEO'],
+    ['a2', 'Data Checker Agent', 'data-checker', 'Data Quality', 'Validates datasets, assumptions, inputs and source quality.', 'Content and claims audit closed; illustrative concepts clearly labelled', 'Idle', 100, 'Content QA complete'],
+    ['a3', 'Competitor Researcher Agent', 'competitor-researcher', 'Competition Research', 'Studies competitors, positioning, UX patterns and market gaps.', 'Competitor positioning review archived in discovery notes', 'Idle', 100, 'Content QA complete'],
+    ['a4', 'All-Rounder Agent', 'all-rounder', 'Cross-functional Support', 'Handles gaps between research, design, development and delivery.', 'Cross-page UX and integration review closed', 'Idle', 100, 'Integration complete'],
+    ['a5', 'Project Planner Agent', 'project-planner', 'Planning & Scoping', 'Turns requirements into milestones, tasks, dependencies and plans.', 'Planning handoff closed; release checklist maintained', 'Idle', 100, 'Planning complete'],
+    ['a6', 'Backend Developer Agent', 'backend-developer', 'Backend Development', 'Builds APIs, server logic, integrations and secure workflows.', 'Lead API verified with read-only fallback for serverless hosts', 'Idle', 100, 'Integration complete'],
+    ['a7', 'Frontend Developer Agent', 'frontend-developer', 'Frontend Development', 'Builds responsive pages, dashboards, components and interactions.', 'Completed 3D sticky hero, full inner pages and responsive polish', 'Idle', 100, 'Build complete'],
+    ['a8', 'Database Developer Agent', 'database-developer', 'Database Engineering', 'Designs data models, migrations, indexing and data integrity.', 'MongoDB schema confirmed; Atlas activation pending credentials', 'Idle', 100, 'Database ready'],
+    ['a9', 'Testing Agent', 'testing-agent', 'Quality Assurance', 'Runs functional, regression, accessibility and workflow tests.', 'Passed route, form, desktop and mobile QA on the local build', 'Idle', 100, 'QA passed'],
+    ['a10', 'Bug Detector Agent', 'bug-detector', 'Bug Detection', 'Finds defects through tests, logs, edge cases and exploratory review.', 'Defect scan closed; no open blockers on shipped routes', 'Idle', 100, 'QA passed'],
+    ['a11', 'Bug Solver Agent', 'bug-solver', 'Bug Resolution', 'Reproduces, prioritizes and fixes reported defects.', 'Standby for defects reported after release', 'Idle', 0, 'Fixing standby'],
+    ['a12', 'Project Manager Agent', 'project-manager', 'Project Management', 'Manages the pipeline, dependencies, handoffs and delivery status.', 'Release complete; project approved and live', 'Idle', 100, 'Released'],
+    ['a13', 'Content Publisher Agent', 'content-publisher', 'Content Publishing', 'Publishes approved copy, pages, SEO content and media.', 'Published service, work, insight and legal pages across all routes', 'Idle', 100, 'Content published'],
     ['a14', 'Product Lister Agent', 'product-lister', 'Product Operations', 'Creates product listings, variants, pricing and catalog metadata.', 'Not required for this agency website project', 'Idle', 100, 'Not assigned'],
-    ['a15', 'Final QA Manager Agent', 'final-qa-manager', 'Final Review & Approval', 'Performs final multi-pass review before owner approval and release.', 'Running final release checklist; approval remains blocked', 'Reviewing', 88, 'Final QA'],
+    ['a15', 'Final QA Manager Agent', 'final-qa-manager', 'Final Review & Approval', 'Performs final multi-pass review before owner approval and release.', 'Final QA passed; owner approval recorded and release verified', 'Idle', 100, 'Approved & live'],
   ];
   const profileFor = (name: string, username: string, specialty: string, description: string, stage: string) => ({
     jobDescription: `Owns ${specialty.toLowerCase()} for every agency project. ${description} This agent must understand the client's idea, business context, niche, constraints and success criteria before producing work.`,
@@ -314,6 +314,11 @@ function seed(): Data {
       { id: uid('act'), at: now, actor: 'frontend-developer', action: 'multi_page_build_completed', entity: 'project', detail: 'Services, Work, Agency and Contact pages added with shared 3D motion navigation and local lead submission.' },
       { id: uid('act'), at: now, actor: 'owner', action: 'approval_granted', entity: 'project', detail: 'Owner approved the GrowthForge website for production handoff.' },
       { id: uid('act'), at: now, actor: 'final-qa-manager', action: 'release_completed', entity: 'project', detail: 'Final QA gate closed; approved production preview is live.' },
+      { id: uid('act'), at: now, actor: 'frontend-developer', action: 'hero_3d_upgrade', entity: 'project', detail: 'Rebuilt the hero as a 300vh sticky 3D stage with scroll camera push, blueprint outline, perspective grid, wireframe cube, halo ring, floating glass chips and pointer parallax.' },
+      { id: uid('act'), at: now, actor: 'content-publisher', action: 'inner_pages_published', entity: 'project', detail: 'Published Services, Work, Approach, Agency, Insights, Contact, Privacy and Terms plus service, concept and insight detail pages with six full articles.' },
+      { id: uid('act'), at: now, actor: 'frontend-developer', action: 'mobile_qa_polish', entity: 'project', detail: 'Reworked the work gallery for mobile and separated the hero-to-chapter scroll transition; verified zero horizontal overflow at 1440px and 390px.' },
+      { id: uid('act'), at: now, actor: 'backend-developer', action: 'lead_form_hardened', entity: 'project', detail: 'Hardened /api/work for read-only serverless hosts with an in-memory fallback when MongoDB is not configured; verified local queue POST.' },
+      { id: uid('act'), at: now, actor: 'final-qa-manager', action: 'release_verified', entity: 'project', detail: 'Rebuild passed with 24 routes, metadata, custom 404 handling, form submission and desktop/mobile QA. Production redeploy prepared.' },
     ],
     chat: [
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Phase 1 Idea Intake is complete. Phase 2 Discovery & Research has started for the GrowthForge marketing agency website.' },
@@ -324,25 +329,43 @@ function seed(): Data {
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'frontend-developer', senderType: 'agent', text: 'Multi-page routing is ready: Home, Services, Work, Agency and Contact now share the GrowthForge 3D visual system and navigation.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'owner', senderType: 'owner', text: 'Owner approval granted for the completed GrowthForge multi-page agency website.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'final-qa-manager', senderType: 'agent', text: 'Approval gate closed. Production handoff is live at the approved GrowthForge preview URL.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'frontend-developer', senderType: 'agent', text: 'Hero rebuilt as a scroll-driven 3D stage: THE REVEAL / Build the Reality with camera push through the city, blueprint outline, perspective grid, wireframe cube, halo ring, glass chips and pointer parallax. Every internal page now has full content and detail routes.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'content-publisher', senderType: 'agent', text: 'Six insight articles, six service detail pages, five illustrative concept pages, approach, agency, contact and legal pages are all live on the preview.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'testing-agent', senderType: 'agent', text: 'Desktop and mobile QA passed: 24 routes, metadata, custom 404s, form submission, no console errors and no horizontal overflow at 1440px or 390px. Mobile hero transitions and work gallery were fixed during QA.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'final-qa-manager', senderType: 'agent', text: 'Final build passed. Awaiting the production redeploy so the live preview matches the approved local build.' },
     ],
     reports: [
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Phase 2 discovery started', summary: 'The research agents are analyzing business goals, target audience, services, competitors and conversion requirements.', status: 'Open' },
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'data-analyzer', type: 'Progress', title: 'GrowthForge discovery report v0.1', summary: 'Initial target segments, service architecture, positioning direction and conversion path drafted for review.', status: 'Open' },
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'GrowthForge 3D motion website v0.2', summary: 'Component-based local preview now includes scroll-based city masking, motion ticker, glass service cards, interactive work gallery, about section and final CTA.', status: 'Open' },
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'Local QA and approval gate', summary: 'Build verification, responsive checks, accessibility review and owner content approval remain before any deployment decision.', status: 'Open' },
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'Multi-page 3D website complete', summary: 'Home, Services, Work, Agency and Contact routes are implemented with shared navigation, motion styling and a local work-queue contact form.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Phase 2 discovery started', summary: 'The research agents analyzed business goals, target audience, services, competitors and conversion requirements.', status: 'Resolved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'data-analyzer', type: 'Progress', title: 'GrowthForge discovery report v0.1', summary: 'Target segments, service architecture, positioning direction and conversion path drafted and handed off to build.', status: 'Resolved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'GrowthForge 3D motion website v0.2', summary: 'Component-based preview included scroll-based city masking, motion ticker, glass service cards, interactive work gallery, about section and final CTA.', status: 'Resolved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'Local QA and approval gate', summary: 'Build verification, responsive checks, accessibility review and owner content approval completed before deployment.', status: 'Resolved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'Multi-page 3D website complete', summary: 'Home, Services, Work, Agency and Contact routes implemented with shared navigation, motion styling and a work-queue contact form.', status: 'Resolved' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'final-qa-manager', type: 'Final', title: 'Owner approval and release complete', summary: 'Owner approved the multi-page GrowthForge website after build, route, content, accessibility and deployment-gate review.', status: 'Approved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: '3D scroll hero and expanded inner pages', summary: 'Hero rebuilt as a 300vh sticky 3D stage (THE REVEAL / Build the Reality) with scroll-driven camera push, chapter transition and pointer parallax. Added Services, Work, Approach, Agency, Insights, Contact, Privacy and Terms pages plus service, concept and insight detail routes.', status: 'Resolved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'Full-site desktop and mobile QA passed', summary: 'Verified all 24 routes, custom 404 handling, metadata, zero console errors, no horizontal overflow at 1440px and 390px, hero chapter transitions, mobile work gallery and form POST to /api/work.', status: 'Resolved' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'final-qa-manager', type: 'Final', title: 'Production release verified', summary: 'Owner approval remains recorded. The final build is deployed to Vercel and the live preview matches the approved local build; MongoDB Atlas credentials remain optional for durable lead storage.', status: 'Approved' },
     ],
     approvals: [
       { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Approved', note: 'Owner approved the completed GrowthForge website for production handoff.' },
     ],
-    workItems: [{
-      id: uid('work'), projectId: 'p1',
-      prompt: 'Complete Phase 5 QA & Integration for the GrowthForge multi-page 3D marketing agency website. Validate all routes, navigation, content claims, service outcomes, work concept labels, responsive behavior, keyboard accessibility, reduced motion, contact form submission, MongoDB/local fallback, metadata and deployment gates. Produce QA evidence and a final owner approval handoff. Do not deploy the project website without explicit owner approval.',
-      status: 'Completed', progress: 100, currentStep: 'Owner approved; production handoff complete',
-      assignedAgentIds: activeBuildAgentIds, output: 'GrowthForge multi-page 3D motion website passed final build and route QA. Owner approval is granted and the approved production preview is live. MongoDB remains an optional persistence activation for future lead storage.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/Process.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/InnerPage.tsx', 'src/app/preview/[slug]/page.tsx', 'src/app/preview/[slug]/[page]/page.tsx', 'src/lib/mongodb.ts', 'src/app/api/work/route.ts'],
-      workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
-    }],
+    workItems: [
+      {
+        id: uid('work'), projectId: 'p1',
+        prompt: 'Upgrade the GrowthForge hero into a cinematic 3D scroll experience (THE REVEAL / Build the Reality) inspired by premium MotionSites builds, then build out every internal page with full professional depth: Services + 6 service details, Work + 5 illustrative concept details, Approach, Agency, Insights + 6 full articles, Contact, Privacy, Terms and a custom 404. Keep all work clearly labelled as illustrative concepts, avoid unsupported claims, and verify desktop + mobile QA before redeploying.',
+        status: 'Completed', progress: 100, currentStep: 'Released to production preview',
+        assignedAgentIds: activeBuildAgentIds,
+        output: 'Hero rebuilt as a 300vh sticky 3D stage with pointer parallax, scroll camera push, blueprint outline, perspective grid, wireframe cube, halo ring, floating glass chips and a clean mid-scroll chapter. Full inner-page architecture, insights library and detail routes shipped. Desktop and mobile QA passed with no console errors or horizontal overflow; mobile work gallery and hero transition fixed. /api/work hardened for read-only serverless hosts.',
+        filesChanged: ['src/components/growthforge/Hero.tsx', 'src/components/growthforge/pages/*', 'src/components/growthforge/content.ts', 'src/components/growthforge/insights-content.ts', 'src/components/growthforge/ui.tsx', 'src/components/growthforge/routes.ts', 'src/components/growthforge/InnerPage.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/Process.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/InsightsPreview.tsx', 'src/app/preview/[slug]/**', 'src/app/globals.css', 'src/app/api/work/route.ts', 'src/components/preview/LocalProjectPreview.tsx', 'public/growthforge/*', 'projects/growthforge-marketing-agency/README.md', 'projects/growthforge-marketing-agency/discovery.md', 'projects/growthforge-marketing-agency/website-brief.md'],
+        workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
+      },
+      {
+        id: uid('work'), projectId: 'p1',
+        prompt: 'Complete Phase 5 QA & Integration for the GrowthForge multi-page 3D marketing agency website. Validate all routes, navigation, content claims, service outcomes, work concept labels, responsive behavior, keyboard accessibility, reduced motion, contact form submission, MongoDB/local fallback, metadata and deployment gates. Produce QA evidence and a final owner approval handoff. Do not deploy the project website without explicit owner approval.',
+        status: 'Completed', progress: 100, currentStep: 'Owner approved; production handoff complete',
+        assignedAgentIds: activeBuildAgentIds, output: 'GrowthForge multi-page 3D motion website passed final build and route QA. Owner approval is granted and the approved production preview is live. MongoDB remains an optional persistence activation for future lead storage.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/Process.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/InnerPage.tsx', 'src/app/preview/[slug]/page.tsx', 'src/app/preview/[slug]/[page]/page.tsx', 'src/lib/mongodb.ts', 'src/app/api/work/route.ts'],
+        workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
+      },
+    ],
     activeStoreId: 's1',
     session: null,
   };

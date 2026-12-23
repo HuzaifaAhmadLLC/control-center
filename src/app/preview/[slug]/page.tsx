@@ -1,16 +1,23 @@
-'use client';
-
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import type { Metadata } from 'next';
 import GrowthForgeApp from '@/components/growthforge/App';
-import { useData } from '@/lib/use-store';
+import LocalProjectPreview from '@/components/preview/LocalProjectPreview';
 
-export default function LocalProjectPreviewPage() {
-  const params = useParams<{ slug: string }>();
-  const data = useData();
-  const project = data.projects.find(p => p.slug === params.slug);
+const GF_SLUG = 'growthforge-marketing-agency';
 
-  if (!project) return <main className="min-h-screen flex items-center justify-center bg-slate-950 text-white"><div className="text-center"><h1 className="text-2xl font-bold">Project preview not found</h1><Link href="/dashboard" className="text-orange-400 hover:underline mt-3 inline-block">Back to Control Center</Link></div></main>;
-  if (project.slug === 'growthforge-marketing-agency') return <GrowthForgeApp />;
-  return <main className="min-h-screen flex items-center justify-center bg-slate-950 text-white"><div className="max-w-xl text-center px-6"><span className="badge bg-orange-500/20 text-orange-300">LOCAL ONLY · {project.pipelineStage || project.phase}</span><h1 className="text-4xl font-bold mt-6">{project.name}</h1><p className="text-slate-300 mt-4">{project.description}</p><Link href="/dashboard" className="btn btn-primary mt-8">Back to Agency Dashboard</Link></div></main>;
+export const metadata: Metadata = {
+  title: 'GrowthForge — Strategy, Design & Growth',
+  description:
+    'GrowthForge is a strategy-led digital agency helping ambitious teams sharpen their story, elevate their digital presence and grow what comes next. Explore brand strategy, web experience, SEO, paid growth and analytics services.',
+  openGraph: {
+    title: 'GrowthForge — Build the Reality.',
+    description: 'Strategy, design and growth for ambitious teams. Imagine the future. Then build the reality.',
+    type: 'website',
+    images: [{ url: '/growthforge/hero-city.jpg', width: 2752, height: 1536, alt: 'GrowthForge — Build the Reality.' }],
+  },
+};
+
+export default async function PreviewPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (slug === GF_SLUG) return <GrowthForgeApp />;
+  return <LocalProjectPreview slug={slug} />;
 }

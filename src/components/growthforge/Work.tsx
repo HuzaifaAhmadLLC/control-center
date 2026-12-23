@@ -1,18 +1,92 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import { useState } from 'react';
-
-const projects = [
-  { name: 'Pixzen', type: 'Creative technology', detail: 'Make complex product stories feel immediate through a motion-led interface and a sharper visual system.', image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781522720269-Pixzen.webp', accent: 'from-cyan-500/70' },
-  { name: 'Wander', type: 'Travel experience', detail: 'Turn planning into a sense of place with an editorial journey that makes exploration feel close.', image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781631791578-Wander_Hero.webp', accent: 'from-violet-500/70' },
-  { name: 'Agentify', type: 'AI platform', detail: 'Bring a technical promise into a clear product story that earns curiosity, confidence and a demo.', image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781671943344-Agentify_Hero.webp', accent: 'from-blue-500/70' },
-  { name: 'Future', type: 'Automotive future', detail: 'Make innovation feel tangible before the first test drive with a bold, cinematic product reveal.', image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781679053418-Future_Carousel.webp', accent: 'from-fuchsia-500/70' },
-  { name: 'Genova', type: 'Digital identity', detail: 'Build a distinctive identity system that turns a strong point of view into a memorable experience.', image: 'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781670271708-Genova_Hero.webp', accent: 'from-emerald-500/70' },
-];
+import { BASE, workProjects } from './content';
+import { Reveal, SectionIntro } from './ui';
 
 export default function Work() {
   const [active, setActive] = useState(0);
-  return <section id="work" className="py-24 sm:py-32"><div className="mx-auto max-w-[1400px] px-6"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[.3em] text-[#b026ff]">Illustrative explorations</p><h2 className="mt-4 text-4xl font-black tracking-tighter text-white sm:text-6xl">Ideas in motion.</h2></div><a href="/preview/growthforge-marketing-agency/work" className="group flex items-center gap-2 text-sm font-bold text-gray-300 hover:text-white">View the work archive <ArrowUpRight size={16} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a></div><p className="mt-5 max-w-xl text-sm leading-relaxed text-gray-500">A selection of concept directions used to demonstrate how strategy, story and interaction can work together. Approved client proof will be added during final content review.</p><div className="mt-12 flex h-[560px] flex-col gap-3 md:h-[460px] md:flex-row">{projects.map((project, index) => <motion.article key={project.name} tabIndex={0} aria-label={`Explore ${project.name} concept`} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') setActive(index); }} animate={{ flex: active === index ? 4 : .8 }} transition={{ duration: .6, ease: [.25, 1, .5, 1] }} className="group relative min-h-[90px] cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-gray-900 outline-none focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/40 md:min-h-0"><img src={project.image} alt={`${project.name} illustrative project concept`} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-1000 group-hover:scale-105" /><div className={`absolute inset-0 bg-gradient-to-t ${project.accent} via-black/20 to-black/60`} /><div className="absolute inset-x-0 bottom-0 p-5 md:p-7"><div className="text-xs font-bold uppercase tracking-widest text-white/70">{project.type}</div><h3 className="mt-2 text-2xl font-black tracking-tight text-white">{project.name}</h3><motion.div initial={false} animate={{ opacity: active === index ? 1 : 0, height: active === index ? 'auto' : 0 }} className="overflow-hidden"><p className="mt-3 max-w-md text-sm font-light leading-relaxed text-white/75">{project.detail}</p><a href="/preview/growthforge-marketing-agency/contact" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0c1128] transition hover:scale-105">Discuss a similar direction <ArrowUpRight size={14} /></a></motion.div></div></motion.article>)}</div></div></section>;
+
+  return (
+    <section id="work" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-[1320px] px-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionIntro eyebrow="Selected concepts" title="Ideas in motion." accent="Built to be felt." tone="violet">
+            Concept directions that show how strategy, story and interaction can work together. Each one is an illustrative exploration, clearly labelled and created to demonstrate how we think.
+          </SectionIntro>
+          <Link href={`${BASE}/work`} className="group inline-flex items-center gap-2 text-sm font-bold text-gray-300 transition hover:text-white">
+            View the work archive
+            <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
+        <Reveal className="mt-12">
+          <div className="flex flex-col gap-3 md:h-[480px] md:flex-row">
+            {workProjects.map((project, index) => {
+              const isActive = active === index;
+              return (
+                <Link
+                  key={project.slug}
+                  href={`${BASE}/work/${project.slug}`}
+                  onMouseEnter={() => setActive(index)}
+                  onFocus={() => setActive(index)}
+                  aria-label={`${project.name} — ${project.tagline} View this illustrative concept.`}
+                  style={{ flexGrow: isActive ? 4 : 1 }}
+                  className={`group relative h-[360px] w-full shrink-0 overflow-hidden rounded-3xl border bg-[#101738] outline-none transition-[flex-grow,border-color] duration-700 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:ring-2 focus-visible:ring-[#00f0ff]/60 md:h-auto md:min-h-0 md:min-w-0 md:flex-1 md:shrink md:basis-0 ${
+                    isActive ? 'border-white/30' : 'border-white/10 hover:border-white/25'
+                  }`}
+                >
+                  <img
+                    src={project.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className={`absolute inset-0 h-full w-full object-cover transition duration-1000 ${
+                      isActive
+                        ? 'scale-105 opacity-90'
+                        : 'scale-110 opacity-80 group-hover:opacity-90 md:opacity-55 md:group-hover:opacity-75'
+                    }`}
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${project.gradient} via-transparent to-transparent mix-blend-multiply`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060a1c] via-[#060a1c]/45 to-[#060a1c]/10" />
+
+                  <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-5">
+                    <span className="rounded-full border border-white/15 bg-[#0c1128]/65 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/80 backdrop-blur">
+                      Concept
+                    </span>
+                    <span className="rounded-full border border-white/15 bg-[#0c1128]/65 p-2 text-white opacity-100 backdrop-blur transition md:opacity-0 md:group-hover:opacity-100">
+                      <ArrowUpRight size={14} />
+                    </span>
+                  </div>
+
+                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
+                    <p className="text-[10px] font-bold uppercase tracking-[.22em] text-white/65 sm:text-xs">{project.type}</p>
+                    <h3 className="mt-1.5 text-2xl font-black tracking-tight text-white sm:text-3xl">{project.name}</h3>
+                    <div
+                      className={`overflow-hidden transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
+                        isActive ? 'max-h-72 opacity-100' : 'max-h-72 opacity-100 md:max-h-0 md:opacity-0'
+                      }`}
+                    >
+                      <p className="mt-2 text-sm font-semibold text-white/90 sm:text-base">{project.tagline}</p>
+                      <p className="mt-2 hidden max-w-md text-sm font-light leading-relaxed text-white/70 sm:block">{project.summary}</p>
+                      <span className="mt-4 hidden items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0c1128] transition group-hover:scale-105 sm:inline-flex">
+                        View the concept
+                        <ArrowUpRight size={14} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </Reveal>
+
+        <p className="mt-5 text-xs leading-relaxed text-gray-500">
+          All projects shown here are illustrative concepts, not client engagements. Approved client case studies will be added as they become available.
+        </p>
+      </div>
+    </section>
+  );
 }

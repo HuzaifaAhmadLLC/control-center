@@ -8,17 +8,30 @@ export const dynamic = 'force-dynamic';
 
 const queueFile = path.join(process.cwd(), 'data', 'work-queue.json');
 
+// Serverless hosts (e.g. Vercel) expose a read-only project directory. When the
+// local JSON fallback cannot be written, keep the queue in module memory so the
+// API still accepts work items and enquiries while MongoDB is not configured.
+let localWritesAvailable = true;
+const memoryQueue: unknown[] = [];
+
 async function readLocalQueue() {
+  if (!localWritesAvailable) return memoryQueue;
   try {
     return JSON.parse(await readFile(queueFile, 'utf8')) as unknown[];
   } catch {
-    return [];
+    return memoryQueue;
   }
 }
 
 async function saveLocalQueue(items: unknown[]) {
-  await mkdir(path.dirname(queueFile), { recursive: true });
-  await writeFile(queueFile, JSON.stringify(items, null, 2), 'utf8');
+  try {
+    await mkdir(path.dirname(queueFile), { recursive: true });
+    await writeFile(queueFile, JSON.stringify(items, null, 2), 'utf8');
+  } catch (error) {
+    localWritesAvailable = false;
+    memoryQueue.splice(0, memoryQueue.length, ...items);
+    console.warn('[api/work] Local queue is read-only; item kept in memory. Configure MONGODB_URI for durable persistence.', error);
+  }
 }
 
 async function readQueue() {

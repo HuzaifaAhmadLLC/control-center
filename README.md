@@ -37,7 +37,9 @@ Data Analyzer → Data Checker → Competitor Researcher → All-Rounder → Pro
 
 ## Active project
 
-The workspace currently contains one active project: **GrowthForge Marketing Agency Website**. Its source workspace is `projects/growthforge-marketing-agency`. Projects remain local while agents build and test; Vercel deployment is only allowed after final owner approval.
+The workspace currently contains one active project: **GrowthForge Marketing Agency Website** — owner approved, completed and live at `https://control-center-seven-pi.vercel.app/preview/growthforge-marketing-agency`. Its source workspace is `projects/growthforge-marketing-agency`.
+
+The GrowthForge site is a full multi-page 3D/motion build: a 300vh sticky 3D hero (“THE REVEAL / Build the Reality.”), Services + six service details, Work + five illustrative concept details, Approach, Agency, Insights + six articles, Contact, Privacy, Terms and a custom 404. All work is clearly labelled as illustrative concepts; no fake proof or metrics are used. Production deploys remain owner-approval gated.
 
 ## Local OpenCode worker
 
@@ -49,9 +51,11 @@ npm run worker
 
 The worker reads `data/work-queue.json`, runs the local `opencode run` command inside the relevant project folder and writes status/output back for **Live Work Queue**. OpenCode must be installed and available on PATH.
 
+The same `/api/work` endpoint receives GrowthForge website enquiries (compact footer form and full Contact page brief). Items persist in MongoDB Atlas when `MONGODB_URI` and `MONGODB_DB` are set; otherwise they use the git-ignored local `data/work-queue.json`, with an in-memory fallback on read-only serverless hosts such as Vercel.
+
 ## Seed workspace
 
-Stored in browser `localStorage` under key `cc_data_v10`. Clearing site data resets to one local-only GrowthForge project, 15 fully trained software agents, Phase 2 discovery work, local previews, reports, chat, approvals and a work queue. Vercel links are added only after final approval. For real production use, connect a proper backend/database and real auth.
+Stored in browser `localStorage` under key `cc_data_v16`. Clearing site data resets to the owner-approved, live GrowthForge project, 15 fully trained software agents, build/QA/release history, reports, chat, approvals and a work queue. Production URLs are recorded only after owner approval. For real production use, connect a proper backend/database and real auth.
 
 ## Build
 
