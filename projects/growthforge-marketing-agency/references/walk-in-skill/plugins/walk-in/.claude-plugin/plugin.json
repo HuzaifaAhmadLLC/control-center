@@ -1,0 +1,11 @@
+{
+  "name": "walk-in",
+  "description": "Build walk-in websites: a scroll walks the visitor from the street into your place. Starts from six finished open-source walk-in sites and their full build prompts, with guides for the film and the scroll engine.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MotionSites",
+    "url": "https://motionsites.ai"
+  },
+  "homepage": "https://motionsites.ai/?utm_source=github&utm_medium=walk-in-skill",
+  "keywords": ["web design", "landing page", "scroll animation", "virtual tour", "3d", "skill"]
+}

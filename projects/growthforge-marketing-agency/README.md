@@ -21,3 +21,13 @@ The only active project workspace in the agency control center.
 6. Only after approval is a Vercel live URL added.
 
 Local preview: `http://127.0.0.1:3010/preview/growthforge-marketing-agency`
+
+## Motion / 3D reference skill
+
+The MotionSites Walk-In Skill is saved locally at:
+
+`references/walk-in-skill/plugins/walk-in/skills/walk-in/SKILL.md`
+
+Use it when a client needs a cinematic walkthrough, scroll-driven camera movement, interactive 3D space, film-scrubbed hero, virtual tour or immersive local-business website. The reference workflow includes media planning, six walk patterns, scroll-scrubbing guidance, acceptance checks and final handoff rules.
+
+Original repository: https://github.com/Motionsites-AI/walk-in-skill
