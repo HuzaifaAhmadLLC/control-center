@@ -183,7 +183,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v11';
+const KEY = 'cc_data_v12';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -299,7 +299,7 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Discovery & Research', description: 'A premium marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 28, tasksTotal: 24, tasksDone: 7, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Discovery report drafted', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
+      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Development', description: 'A premium 3D motion marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 68, tasksTotal: 24, tasksDone: 16, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: '3D motion build complete; local QA in progress', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
     ],
     products: rcProducts('s1'),
     orders: [],
@@ -308,15 +308,21 @@ function seed(): Data {
       { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'GrowthForge Marketing Agency project workspace ready for local development.' },
       { id: uid('act'), at: now, actor: 'project-planner', action: 'phase_started', entity: 'project', detail: 'Phase 1 Idea Intake complete. Phase 2 Discovery & Research started.' },
       { id: uid('act'), at: now, actor: 'data-analyzer', action: 'discovery_report_updated', entity: 'project', detail: 'Target segments, service positioning and conversion goals drafted for GrowthForge.' },
+      { id: uid('act'), at: now, actor: 'frontend-developer', action: 'motion_build_completed', entity: 'project', detail: 'GrowthForge 3D motion agency preview built with scroll reveal, animated sections and interactive work gallery.' },
+      { id: uid('act'), at: now, actor: 'testing-agent', action: 'local_qa_started', entity: 'project', detail: 'Local QA is checking build output, responsive behavior, accessibility and reduced-motion behavior before owner review.' },
     ],
     chat: [
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Phase 1 Idea Intake is complete. Phase 2 Discovery & Research has started for the GrowthForge marketing agency website.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'data-analyzer', senderType: 'agent', text: 'Discovery scope: understand the agency goals, target clients, service packages, positioning, conversion journey and website success metrics.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Initial discovery is drafted. The local website foundation can now start while Data Checker and Competitor Researcher continue validation.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'frontend-developer', senderType: 'agent', text: 'The first GrowthForge 3D motion build is ready locally: scroll-masked city reveal, neon visual system, services, client ticker, expanding work gallery, agency section and CTA footer.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'testing-agent', senderType: 'agent', text: 'Current gate: local QA and owner content review. Deployment remains locked until final QA and explicit approval.' },
     ],
     reports: [
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Phase 2 discovery started', summary: 'The research agents are analyzing business goals, target audience, services, competitors and conversion requirements.', status: 'Open' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'data-analyzer', type: 'Progress', title: 'GrowthForge discovery report v0.1', summary: 'Initial target segments, service architecture, positioning direction and conversion path drafted for review.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'GrowthForge 3D motion website v0.2', summary: 'Component-based local preview now includes scroll-based city masking, motion ticker, glass service cards, interactive work gallery, about section and final CTA.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'Local QA and approval gate', summary: 'Build verification, responsive checks, accessibility review and owner content approval remain before any deployment decision.', status: 'Open' },
     ],
     approvals: [
       { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Pending', note: 'Final owner approval will be required before any Vercel deployment.' },
@@ -324,8 +330,8 @@ function seed(): Data {
     workItems: [{
       id: uid('work'), projectId: 'p1',
       prompt: 'Start Phase 2 Discovery & Research for GrowthForge Marketing Agency Website. Analyze the marketing agency business model, target customer segments, service packages, positioning, competitor patterns, website sitemap, conversion journey, content requirements, technical requirements and all risks. Use the project brief already provided by the owner. Produce an evidence-based discovery report and a clear handoff for the planning agent. Do not deploy to Vercel.',
-      status: 'In Progress', progress: 28, currentStep: 'Discovery report drafted; converting findings into website structure',
-      assignedAgentIds: allAgentIds, output: 'Discovery report v0.1 drafted. Data validation and competitor research continue while the first local website foundation is being built.', filesChanged: ['discovery.md', 'website-brief.md'],
+      status: 'In Progress', progress: 68, currentStep: '3D motion build complete; responsive and owner-content QA in progress',
+      assignedAgentIds: allAgentIds, output: 'GrowthForge 3D motion website v0.2 is built locally. Discovery report, website brief, component architecture, hero reveal, animated sections and interactive work gallery are ready. Final QA and owner approval remain; Vercel deployment is locked.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/app/preview/[slug]/page.tsx'],
       workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
     }],
     activeStoreId: 's1',
