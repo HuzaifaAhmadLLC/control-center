@@ -183,7 +183,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v12';
+const KEY = 'cc_data_v13';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -299,7 +299,7 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Development', description: 'A premium 3D motion marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 68, tasksTotal: 24, tasksDone: 16, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: '3D motion build complete; local QA in progress', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
+      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Testing', description: 'A premium multi-page 3D motion marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 82, tasksTotal: 24, tasksDone: 19, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Multi-page 3D build complete; final QA and MongoDB activation', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
     ],
     products: rcProducts('s1'),
     orders: [],
@@ -310,6 +310,7 @@ function seed(): Data {
       { id: uid('act'), at: now, actor: 'data-analyzer', action: 'discovery_report_updated', entity: 'project', detail: 'Target segments, service positioning and conversion goals drafted for GrowthForge.' },
       { id: uid('act'), at: now, actor: 'frontend-developer', action: 'motion_build_completed', entity: 'project', detail: 'GrowthForge 3D motion agency preview built with scroll reveal, animated sections and interactive work gallery.' },
       { id: uid('act'), at: now, actor: 'testing-agent', action: 'local_qa_started', entity: 'project', detail: 'Local QA is checking build output, responsive behavior, accessibility and reduced-motion behavior before owner review.' },
+      { id: uid('act'), at: now, actor: 'frontend-developer', action: 'multi_page_build_completed', entity: 'project', detail: 'Services, Work, Agency and Contact pages added with shared 3D motion navigation and local lead submission.' },
     ],
     chat: [
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Phase 1 Idea Intake is complete. Phase 2 Discovery & Research has started for the GrowthForge marketing agency website.' },
@@ -317,12 +318,14 @@ function seed(): Data {
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Initial discovery is drafted. The local website foundation can now start while Data Checker and Competitor Researcher continue validation.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'frontend-developer', senderType: 'agent', text: 'The first GrowthForge 3D motion build is ready locally: scroll-masked city reveal, neon visual system, services, client ticker, expanding work gallery, agency section and CTA footer.' },
       { id: uid('msg'), projectId: 'p1', at: now, sender: 'testing-agent', senderType: 'agent', text: 'Current gate: local QA and owner content review. Deployment remains locked until final QA and explicit approval.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'frontend-developer', senderType: 'agent', text: 'Multi-page routing is ready: Home, Services, Work, Agency and Contact now share the GrowthForge 3D visual system and navigation.' },
     ],
     reports: [
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Phase 2 discovery started', summary: 'The research agents are analyzing business goals, target audience, services, competitors and conversion requirements.', status: 'Open' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'data-analyzer', type: 'Progress', title: 'GrowthForge discovery report v0.1', summary: 'Initial target segments, service architecture, positioning direction and conversion path drafted for review.', status: 'Open' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'GrowthForge 3D motion website v0.2', summary: 'Component-based local preview now includes scroll-based city masking, motion ticker, glass service cards, interactive work gallery, about section and final CTA.', status: 'Open' },
       { id: uid('rpt'), projectId: 'p1', at: now, author: 'testing-agent', type: 'QA', title: 'Local QA and approval gate', summary: 'Build verification, responsive checks, accessibility review and owner content approval remain before any deployment decision.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'frontend-developer', type: 'Build', title: 'Multi-page 3D website complete', summary: 'Home, Services, Work, Agency and Contact routes are implemented with shared navigation, motion styling and a local work-queue contact form.', status: 'Open' },
     ],
     approvals: [
       { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Pending', note: 'Final owner approval will be required before any Vercel deployment.' },
@@ -330,8 +333,8 @@ function seed(): Data {
     workItems: [{
       id: uid('work'), projectId: 'p1',
       prompt: 'Start Phase 2 Discovery & Research for GrowthForge Marketing Agency Website. Analyze the marketing agency business model, target customer segments, service packages, positioning, competitor patterns, website sitemap, conversion journey, content requirements, technical requirements and all risks. Use the project brief already provided by the owner. Produce an evidence-based discovery report and a clear handoff for the planning agent. Do not deploy to Vercel.',
-      status: 'In Progress', progress: 68, currentStep: '3D motion build complete; responsive and owner-content QA in progress',
-      assignedAgentIds: allAgentIds, output: 'GrowthForge 3D motion website v0.2 is built locally. Discovery report, website brief, component architecture, hero reveal, animated sections and interactive work gallery are ready. Final QA and owner approval remain; Vercel deployment is locked.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/app/preview/[slug]/page.tsx'],
+      status: 'In Progress', progress: 82, currentStep: 'Multi-page 3D build complete; final responsive, content and MongoDB QA',
+      assignedAgentIds: allAgentIds, output: 'GrowthForge multi-page 3D motion website is ready locally. Home, Services, Work, Agency and Contact routes are implemented with shared motion navigation and local lead intake. Final owner QA, MongoDB Atlas activation and approval remain; Vercel deployment is locked.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/InnerPage.tsx', 'src/app/preview/[slug]/page.tsx', 'src/app/preview/[slug]/[page]/page.tsx', 'src/lib/mongodb.ts', 'src/app/api/work/route.ts'],
       workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
     }],
     activeStoreId: 's1',
