@@ -183,7 +183,7 @@ export type Data = {
   session: string | null;
 };
 
-const KEY = 'cc_data_v9';
+const KEY = 'cc_data_v10';
 
 const IMG = {
   crawler: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?q=80&w=900&auto=format&fit=crop',
@@ -299,25 +299,32 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'Planning', phase: 'Idea Intake', description: 'A premium marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 0, tasksTotal: 0, tasksDone: 0, health: 'Needs Review', approvalStatus: 'Not Started', pipelineStage: 'Discovery', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
+      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'In Progress', phase: 'Discovery & Research', description: 'A premium marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 8, tasksTotal: 24, tasksDone: 2, health: 'Healthy', approvalStatus: 'Not Started', pipelineStage: 'Research in Progress', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Local Testing', workspacePath: 'projects/growthforge-marketing-agency' },
     ],
     products: rcProducts('s1'),
     orders: [],
     cart: [],
     activity: [
-      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'GrowthForge Marketing Agency project workspace ready for discovery.' },
-      { id: uid('act'), at: now, actor: 'project-planner', action: 'pipeline_started', entity: 'project', detail: 'GrowthForge Marketing Agency Website is ready for the first owner brief.' },
+      { id: uid('act'), at: now, actor: 'system', action: 'workspace_initialized', entity: 'system', detail: 'GrowthForge Marketing Agency project workspace ready for local development.' },
+      { id: uid('act'), at: now, actor: 'project-planner', action: 'phase_started', entity: 'project', detail: 'Phase 1 Idea Intake complete. Phase 2 Discovery & Research started.' },
     ],
     chat: [
-      { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'GrowthForge workspace is ready. Send the agency vision, services, target clients and concerns here to start the local build.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'project-planner', senderType: 'agent', text: 'Phase 1 Idea Intake is complete. Phase 2 Discovery & Research has started for the GrowthForge marketing agency website.' },
+      { id: uid('msg'), projectId: 'p1', at: now, sender: 'data-analyzer', senderType: 'agent', text: 'Discovery scope: understand the agency goals, target clients, service packages, positioning, conversion journey and website success metrics.' },
     ],
     reports: [
-      { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Marketing agency discovery pending', summary: 'Waiting for the owner brief before the research and planning agents begin.', status: 'Open' },
+      { id: uid('rpt'), projectId: 'p1', at: now, author: 'project-planner', type: 'Progress', title: 'Phase 2 discovery started', summary: 'The research agents are analyzing business goals, target audience, services, competitors and conversion requirements.', status: 'Open' },
     ],
     approvals: [
       { id: uid('apr'), projectId: 'p1', at: now, requestedBy: 'final-qa-manager', stage: 'Final QA', status: 'Pending', note: 'Final owner approval will be required before any Vercel deployment.' },
     ],
-    workItems: [],
+    workItems: [{
+      id: uid('work'), projectId: 'p1',
+      prompt: 'Start Phase 2 Discovery & Research for GrowthForge Marketing Agency Website. Analyze the marketing agency business model, target customer segments, service packages, positioning, competitor patterns, website sitemap, conversion journey, content requirements, technical requirements and all risks. Use the project brief already provided by the owner. Produce an evidence-based discovery report and a clear handoff for the planning agent. Do not deploy to Vercel.',
+      status: 'Queued', progress: 8, currentStep: 'Discovery agents queued for local OpenCode worker',
+      assignedAgentIds: allAgentIds, output: 'Phase 2 is queued. Run the local OpenCode worker to process this research task.', filesChanged: [],
+      workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
+    }],
     activeStoreId: 's1',
     session: null,
   };

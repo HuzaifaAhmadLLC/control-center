@@ -51,7 +51,7 @@ The worker reads `data/work-queue.json`, runs the local `opencode run` command i
 
 ## Seed workspace
 
-Stored in browser `localStorage` under key `cc_data_v9`. Clearing site data resets to one local-only GrowthForge project, 15 fully trained software agents, local previews, reports, chat, approvals and a work queue. Vercel links are added only after final approval. For real production use, connect a proper backend/database and real auth.
+Stored in browser `localStorage` under key `cc_data_v10`. Clearing site data resets to one local-only GrowthForge project, 15 fully trained software agents, Phase 2 discovery work, local previews, reports, chat, approvals and a work queue. Vercel links are added only after final approval. For real production use, connect a proper backend/database and real auth.
 
 ## Build
 
