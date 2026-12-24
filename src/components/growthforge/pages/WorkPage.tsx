@@ -2,7 +2,8 @@
 
 import { ArrowUpRight, Info } from 'lucide-react';
 import Link from 'next/link';
-import { ACCENTS, BASE, workProjects, type WorkProject } from '../content';
+import { ACCENTS, BASE, services, workProjects, type WorkProject } from '../content';
+import { RelatedInsights, RelatedServices } from '../Related';
 import { ButtonLink, CtaBand, PageHero, Reveal, SectionIntro } from '../ui';
 
 function WorkArchiveCard({ project, featured = false, index }: { project: WorkProject; featured?: boolean; index: number }) {
@@ -15,6 +16,7 @@ function WorkArchiveCard({ project, featured = false, index }: { project: WorkPr
             src={project.image}
             alt={`${project.name} illustrative concept visual`}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
           />
           <div className={`absolute inset-0 bg-gradient-to-t ${project.gradient} via-transparent to-[#0c1128]/40 mix-blend-multiply`} />
@@ -119,6 +121,23 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
+
+      <RelatedServices
+        slugs={services.map(service => service.slug)}
+        eyebrow="Built from six disciplines"
+        title="Every concept draws on"
+        accent="the same system."
+        intro="Each direction starts with a commercial question, then combines the capabilities needed to answer it. Explore the services behind the work."
+      />
+
+      <RelatedInsights
+        slugs={['positioning-before-promotion', 'website-that-explains-itself', 'content-system-that-compounds']}
+        eyebrow="From the journal"
+        title="Read the thinking"
+        accent="behind the work."
+        intro="Practical notes on the strategy, story and interaction decisions that shape directions like these."
+        className="border-y border-white/5 bg-white/[.02] py-24 sm:py-28"
+      />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-24 sm:py-28 lg:grid-cols-[1fr_.9fr] lg:items-center">
         <div>

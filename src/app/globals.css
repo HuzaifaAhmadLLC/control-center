@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,7 +5,73 @@
 :root { color-scheme: light; }
 html, body { height: 100%; }
 body { @apply bg-[#f5f6f8] text-slate-900 antialiased; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.growthforge-page { font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif; }
+
+/* ------------------------------------------------------------------ */
+/* GrowthForge design system                                           */
+/* ------------------------------------------------------------------ */
+.growthforge-page {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: #0c1128;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.gf-serif {
+  font-family: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+html:has(.growthforge-page) { scroll-behavior: smooth; }
+
+/* Scroll reveal (lightweight IntersectionObserver-driven) */
+.gf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gf-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (scripting: none) {
+  .gf-reveal { opacity: 1; transform: none; }
+}
+
+/* Entrance motion */
+@keyframes gf-rise {
+  from { transform: translate3d(0, 112%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes gf-fade-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes gf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes gf-menu-in {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gf-scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(12px); opacity: 0.15; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.gf-rise { animation: gf-rise 0.68s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.gf-fade-up { animation: gf-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.gf-fade-in { animation: gf-fade-in 0.9s ease both; }
+.gf-menu-in { animation: gf-menu-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.gf-scroll-dot { animation: gf-scroll-dot 1.8s ease-in-out infinite; }
+
+/* Defer layout/paint work for long below-the-fold sections until they approach the viewport. */
+.gf-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
 
 /* GrowthForge 3D hero decorations */
 .gf-stars {
@@ -25,13 +89,11 @@ body { @apply bg-[#f5f6f8] text-slate-900 antialiased; font-family: ui-sans-seri
     linear-gradient(to right, rgba(0, 240, 255, .28) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 240, 255, .28) 1px, transparent 1px);
   background-size: 64px 64px;
-  animation: gf-grid-move 8s linear infinite;
 }
-@keyframes gf-grid-move {
-  from { background-position: 0 0; }
-  to { background-position: 0 64px; }
+.gf-float { animation: gf-float 7s ease-in-out infinite; }
+@media (min-width: 768px) {
+  .gf-float { will-change: transform; }
 }
-.gf-float { animation: gf-float 7s ease-in-out infinite; will-change: transform; }
 @keyframes gf-float {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -12px, 0); }
@@ -46,7 +108,9 @@ body { @apply bg-[#f5f6f8] text-slate-900 antialiased; font-family: ui-sans-seri
 .gf-cube {
   transform-style: preserve-3d;
   animation: gf-cube-spin 18s linear infinite;
-  will-change: transform;
+}
+@media (min-width: 768px) {
+  .gf-cube { will-change: transform; }
 }
 .gf-cube-face {
   position: absolute;
@@ -65,14 +129,34 @@ body { @apply bg-[#f5f6f8] text-slate-900 antialiased; font-family: ui-sans-seri
   to { transform: rotate(360deg); }
 }
 
+/* Phones: keep the layered static scene and scroll choreography, skip continuous decorative loops. */
+@media (max-width: 767px) {
+  .gf-hero { height: 240vh; }
+  .gf-float,
+  .gf-cube,
+  .gf-spin-slow,
+  .gf-spin-slow-reverse {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .growthforge-page *,
   .growthforge-page *::before,
-  .growthforge-page *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .growthforge-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   .gf-hero { height: 100vh !important; }
+  .gf-reveal { opacity: 1 !important; transform: none !important; }
+  html:has(.growthforge-page) { scroll-behavior: auto; }
 }
 
-/* Brand */
+/* ------------------------------------------------------------------ */
+/* Control Center brand                                                */
+/* ------------------------------------------------------------------ */
 .brand-mark { @apply inline-flex items-center justify-center w-9 h-9 rounded-lg bg-orange-600 text-white font-extrabold text-sm tracking-tight; }
 .card { @apply bg-white rounded-xl border border-slate-200 shadow-sm; }
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors; }

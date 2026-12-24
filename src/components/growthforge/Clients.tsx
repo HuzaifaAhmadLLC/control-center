@@ -1,45 +1,70 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
-import { Compass, Layers3, Lightbulb, Orbit, Sparkles, Workflow } from 'lucide-react';
+import { BASE } from './content';
+import { ButtonLink, Eyebrow, Reveal } from './ui';
 
-const audience = [
-  ['Founder-led teams', Lightbulb],
-  ['Growing ecommerce brands', Sparkles],
-  ['Digital products', Layers3],
-  ['B2B teams', Workflow],
-  ['Future makers', Orbit],
-  ['Local leaders', Compass],
-] as const;
+const audiences = [
+  'Founder-led teams',
+  'Growing ecommerce brands',
+  'B2B companies',
+  'Digital products',
+  'Established local businesses',
+];
+
+const proof = [
+  ['Senior-led', 'The people who shape the thinking stay close through delivery.'],
+  ['Strategy first', 'Every design and channel decision starts from a commercial question.'],
+  ['Built to last', 'You leave with assets, systems and know-how your team owns.'],
+];
 
 export default function Clients() {
-  const reduceMotion = useReducedMotion();
-  const items = [...audience, ...audience];
-
   return (
-    <section aria-label="Who we work with" className="border-y border-white/5 py-12">
+    <section aria-label="Who we are" className="gf-defer relative border-b border-white/[.06] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium text-gray-400">Built for ambitious teams with something to prove</p>
-          <span className="rounded-full border border-[#00f0ff]/30 bg-[#00f0ff]/5 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#00f0ff]">
-            Who we work with
-          </span>
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-20">
+          <Reveal>
+            <Eyebrow>Independent digital studio</Eyebrow>
+            <h2 className="mt-6 text-[2.4rem] font-extrabold leading-[1.02] tracking-[-.03em] text-white sm:text-5xl lg:text-[3.6rem]">
+              We turn a clear idea into a brand, website and growth engine{' '}
+              <span className="gf-serif text-[1.07em] font-normal leading-[.9] text-[#9fe8ff]">people choose.</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+              GrowthForge is a strategy-led studio for ambitious teams. We bring positioning, design, web and growth into
+              one senior team, so every touchpoint says the same clear thing — and gives people a reason to act.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={`${BASE}/agency`}>Meet the studio</ButtonLink>
+              <ButtonLink href={`${BASE}/approach`} variant="secondary">
+                How we work
+              </ButtonLink>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:pt-12">
+            <dl className="divide-y divide-white/[.08] border-y border-white/[.08]">
+              {proof.map(([title, text], index) => (
+                <div key={title} className="grid grid-cols-[2.25rem_1fr] gap-4 py-5">
+                  <dt className="pt-0.5 text-xs font-bold text-[#7ce7ff]">0{index + 1}</dt>
+                  <dd>
+                    <span className="block text-base font-semibold text-white">{title}</span>
+                    <span className="mt-1.5 block text-sm leading-relaxed text-slate-400">{text}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
-        <div className="relative overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0c1128] to-transparent" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0c1128] to-transparent" />
-          <motion.div
-            animate={reduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 42, ease: 'linear', repeat: Infinity }}
-            className="flex w-max items-center gap-12"
-          >
-            {items.map(([name, Icon], index) => (
-              <div key={`${name}-${index}`} className="flex min-w-[170px] items-center gap-3 text-gray-400" aria-hidden={index >= audience.length ? true : undefined}>
-                <Icon size={20} strokeWidth={1.5} className="text-[#00f0ff]" />
-                <span className="whitespace-nowrap text-sm font-semibold tracking-tight">{name}</span>
-              </div>
+
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/[.06] pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] font-bold uppercase tracking-[.24em] text-gray-500">Built for</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
+            {audiences.map(audience => (
+              <li key={audience} className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#7ce7ff]/70" />
+                {audience}
+              </li>
             ))}
-          </motion.div>
+          </ul>
         </div>
       </div>
     </section>

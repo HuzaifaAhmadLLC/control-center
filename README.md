@@ -39,7 +39,9 @@ Data Analyzer → Data Checker → Competitor Researcher → All-Rounder → Pro
 
 The workspace currently contains one active project: **GrowthForge Marketing Agency Website** — owner approved, completed and live at `https://control-center-seven-pi.vercel.app/preview/growthforge-marketing-agency`. Its source workspace is `projects/growthforge-marketing-agency`.
 
-The GrowthForge site is a full multi-page 3D/motion build: a 300vh sticky 3D hero (“THE REVEAL / Build the Reality.”), Services + six service details, Work + five illustrative concept details, Approach, Agency, Insights + six articles, Contact, Privacy, Terms and a custom 404. All work is clearly labelled as illustrative concepts; no fake proof or metrics are used. Production deploys remain owner-approval gated.
+The GrowthForge site is a full multi-page 3D/motion build: a scroll-driven sticky 3D hero (“THE REVEAL / Build the Reality.”), Services + six service details, Work + five illustrative concept details, Approach, Agency, Insights + six articles, Contact, Privacy, Terms and a custom 404. All work is clearly labelled as illustrative concepts; no fake proof or metrics are used. Production deploys remain owner-approval gated.
+
+The latest polish round made the home page substantially faster (self-hosted fonts, responsive AVIF/WebP hero media, no animation library, lighter visuals and deferred below-fold sections) and deepened internal linking: every service, concept and insight links to related services, concept work and notes, with explore sections across the main pages and complete concept/insight strips in the footer. All 26 preview routes are reachable in one click from the home page with unique titles and no broken links or anchors.
 
 ## Local OpenCode worker
 

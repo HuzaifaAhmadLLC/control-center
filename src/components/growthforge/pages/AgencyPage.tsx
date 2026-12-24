@@ -1,7 +1,10 @@
 'use client';
 
-import { X } from 'lucide-react';
-import { agencyValues, audienceSegments, BASE, disciplines, wontDo } from '../content';
+import { ArrowUpRight, X } from 'lucide-react';
+import Link from 'next/link';
+import { disciplineServiceLinks } from '../connections';
+import { agencyValues, audienceSegments, BASE, disciplines, services, wontDo } from '../content';
+import { ExploreGrid } from '../Related';
 import { ButtonLink, CtaBand, Eyebrow, PageHero, Reveal, SectionIntro } from '../ui';
 
 export default function AgencyPage() {
@@ -43,8 +46,8 @@ export default function AgencyPage() {
 
           <Reveal delay={0.1}>
             <aside className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#17255a] via-[#111a44] to-[#0d1230] p-8 sm:p-10">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#b026ff]/20 blur-[90px]" />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#00f0ff]/15 blur-[90px]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(176,38,255,.28)_0%,rgba(176,38,255,0)_68%)]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(0,240,255,.22)_0%,rgba(0,240,255,0)_68%)]" />
               <div className="relative">
                 <p className="text-xs font-bold uppercase tracking-[.3em] text-[#00f0ff]">Our point of view</p>
                 <blockquote className="mt-6 text-2xl font-bold leading-snug tracking-tight text-white sm:text-3xl">
@@ -101,12 +104,30 @@ export default function AgencyPage() {
                   <h3 className="text-2xl font-bold tracking-tight text-white">{discipline.title}</h3>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-400">{discipline.text}</p>
                 </div>
-                <div className="flex flex-wrap gap-2 sm:max-w-[15rem] sm:justify-end">
-                  {discipline.tags.map(tag => (
-                    <span key={tag} className="rounded-full border border-white/10 bg-white/[.03] px-2.5 py-1 text-[11px] font-semibold text-gray-400">
-                      {tag}
-                    </span>
-                  ))}
+                <div className="flex flex-col gap-3 sm:max-w-[17rem] sm:items-end">
+                  <div className="flex flex-wrap gap-2 sm:justify-end">
+                    {discipline.tags.map(tag => (
+                      <span key={tag} className="rounded-full border border-white/10 bg-white/[.03] px-2.5 py-1 text-[11px] font-semibold text-gray-400">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1.5 sm:justify-end">
+                    {(disciplineServiceLinks[discipline.title] ?? []).map(slug => {
+                      const service = services.find(item => item.slug === slug);
+                      if (!service) return null;
+                      return (
+                        <Link
+                          key={slug}
+                          href={`${BASE}/services/${slug}`}
+                          className="group inline-flex items-center gap-1 rounded-sm text-xs font-bold text-[#9fe8ff] transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7ce7ff]/60"
+                        >
+                          {service.title}
+                          <ArrowUpRight size={12} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -149,6 +170,47 @@ export default function AgencyPage() {
           </Reveal>
         </div>
       </section>
+
+      <ExploreGrid
+        className="border-t border-white/5 bg-white/[.02] py-24 sm:py-28"
+        eyebrow="Keep exploring"
+        title="Get to know"
+        accent="the studio."
+        items={[
+          {
+            label: 'Work',
+            title: 'Concepts in practice',
+            text: 'Illustrative directions that show how our disciplines come together around a clear idea.',
+            href: `${BASE}/work`,
+            cta: 'View concept work',
+            accent: 'violet',
+          },
+          {
+            label: 'Approach',
+            title: 'How we run engagements',
+            text: 'The four-phase method and working rhythm that keep projects calm, visible and on course.',
+            href: `${BASE}/approach`,
+            cta: 'Explore our approach',
+            accent: 'cyan',
+          },
+          {
+            label: 'Insights',
+            title: 'What we are thinking about',
+            text: 'Practical notes on positioning, experience and growth from the people doing the work.',
+            href: `${BASE}/insights`,
+            cta: 'Read insights',
+            accent: 'blue',
+          },
+          {
+            label: 'Contact',
+            title: 'Start a conversation',
+            text: 'Tell us what you are building and what is getting in the way. We will reply with a useful next step.',
+            href: `${BASE}/contact`,
+            cta: 'Start a project',
+            accent: 'emerald',
+          },
+        ]}
+      />
 
       <CtaBand
         eyebrow="Work with us"

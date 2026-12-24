@@ -71,6 +71,8 @@ These are ongoing guardrails, not release blockers — the site is live and comp
 - Desktop (1440×900) and mobile (390×844): zero console errors, zero failed requests, zero broken images, no horizontal overflow.
 - Interactions: hero scroll chapter transition verified; mobile work gallery reworked to a readable stacked layout; contact form POST verified against `/api/work`; read-only serverless fallback added.
 - Accessibility: skip link, semantic landmarks, active nav `aria-current`, focus-visible rings, keyboard-accessible accordion cards and reduced-motion hero fallback.
+- Performance round: self-hosted fonts, AVIF/WebP hero with compressed JPG fallback, recompressed concept WebPs, `framer-motion` removed, heavy blur filters and continuous mobile loops removed, below-fold home sections deferred. Local production probe: home desktop FCP/LCP dropped from ~3.54s to ~0.56s, long-task time from 1003ms to 124–238ms, and transfer from 1162KB to 391KB (JS 260KB → 210KB); request count stayed essentially flat (26 → 28). CPU-throttled headless mobile timings varied widely with machine load, so desktop figures are the stable reference.
+- Internal linking audit: all 26 preview routes return 200 with unique titles, every route is reachable in one click from the home page, no orphan pages, and no broken internal links or anchors.
 
 ## Handoff
 

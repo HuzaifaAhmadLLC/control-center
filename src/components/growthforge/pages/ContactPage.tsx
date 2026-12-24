@@ -3,6 +3,7 @@
 import { ArrowUpRight, Clock, Mail, MessageSquareText, ShieldCheck } from 'lucide-react';
 import { BASE, CONTACT_EMAIL, generalFaqs } from '../content';
 import { ContactForm } from '../Footer';
+import { ExploreGrid } from '../Related';
 import { Eyebrow, FaqList, PageHero, Reveal, SectionIntro } from '../ui';
 
 const nextSteps = [
@@ -96,7 +97,7 @@ export default function ContactPage() {
 
           <Reveal delay={0.08}>
             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[.08] to-white/[.02] p-7 sm:p-10">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#b026ff]/15 blur-[90px]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(176,38,255,.22)_0%,rgba(176,38,255,0)_68%)]" />
               <div className="relative">
                 <Eyebrow tone="violet">Project brief</Eyebrow>
                 <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">Tell us what you are working on.</h2>
@@ -120,6 +121,46 @@ export default function ContactPage() {
           <FaqList faqs={generalFaqs.slice(0, 4)} />
         </div>
       </section>
+
+      <ExploreGrid
+        eyebrow="While you are here"
+        title="Get a feel for how"
+        accent="we think."
+        items={[
+          {
+            label: 'Services',
+            title: 'Six connected disciplines',
+            text: 'See the capabilities we bring together and the engagement models we use to scope them.',
+            href: `${BASE}/services`,
+            cta: 'Explore services',
+            accent: 'cyan',
+          },
+          {
+            label: 'Work',
+            title: 'Concepts in practice',
+            text: 'Illustrative directions that show how strategy, story and interaction come together.',
+            href: `${BASE}/work`,
+            cta: 'View concept work',
+            accent: 'violet',
+          },
+          {
+            label: 'Insights',
+            title: 'Notes from the team',
+            text: 'Practical thinking on positioning, digital experience and growth. No gated PDFs.',
+            href: `${BASE}/insights`,
+            cta: 'Read insights',
+            accent: 'blue',
+          },
+          {
+            label: 'Approach',
+            title: 'How we run engagements',
+            text: 'The four-phase method that keeps projects calm, visible and tied to a real decision.',
+            href: `${BASE}/approach`,
+            cta: 'Explore our approach',
+            accent: 'emerald',
+          },
+        ]}
+      />
     </>
   );
 }

@@ -139,7 +139,7 @@ export const insights: Insight[] = [
     readTime: '6 min read',
     date: 'July 2026',
     author: 'GrowthForge Analytics',
-    cover: '/growthforge/work-genova.webp',
+    cover: '/growthforge/work-pixzen.webp',
     blocks: [
       { type: 'paragraph', text: 'A business can collect more data than it can responsibly use. New dashboards often add visibility without improving decisions: the same chart is discussed, definitions differ between teams, and nobody is sure what action follows a change. Measurement becomes useful when it connects an important business question to observable behaviour, a trustworthy source, and an owner who can respond. The point is not to track everything. It is to reduce avoidable uncertainty.' },
       { type: 'heading', text: 'Start with a decision, not a metric' },
@@ -167,7 +167,7 @@ export const insights: Insight[] = [
     readTime: '6 min read',
     date: 'June 2026',
     author: 'GrowthForge Design',
-    cover: '/growthforge/work-pixzen.webp',
+    cover: '/growthforge/work-genova.webp',
     blocks: [
       { type: 'paragraph', text: 'Brand consistency is often reduced to a narrow checklist: use the approved colours, place the logo correctly, and select the designated typeface. Those rules matter, but they do not make a brand coherent on their own. A company can follow every visual rule and still sound different on each channel or leave people unsure what it stands for. Equally, a team that treats consistency as exact repetition can make useful communication feel mechanical. The goal is recognisable character, expressed appropriately.' },
       { type: 'heading', text: 'Separate the anchors from the variables' },

@@ -2,12 +2,19 @@
 
 import { ArrowLeft, ArrowUpRight, Info } from 'lucide-react';
 import Link from 'next/link';
-import { ACCENTS, BASE, workProjects, type WorkProject } from '../content';
-import { ButtonLink, CheckList, CtaBand, Eyebrow, PageHero, Reveal, SectionIntro } from '../ui';
+import { getWorkConnection } from '../connections';
+import { ACCENTS, BASE, services, workProjects, type WorkProject } from '../content';
+import { RelatedInsights, RelatedServices } from '../Related';
+import { ButtonLink, CheckList, CtaBand, Eyebrow, HeroMeta, PageHero, Reveal, SectionIntro } from '../ui';
 
 export default function WorkDetail({ project }: { project: WorkProject }) {
   const accent = ACCENTS[project.accent];
+  const connection = getWorkConnection(project.slug);
   const others = workProjects.filter(item => item.slug !== project.slug).slice(0, 2);
+
+  const asideLinks: { label: string; href: string }[] = [];
+  if (connection.services[0]) asideLinks.push({ label: 'Explore the lead service', href: `${BASE}/services/${connection.services[0]}` });
+  if (connection.insights[0]) asideLinks.push({ label: 'Read the thinking behind it', href: `${BASE}/insights/${connection.insights[0]}` });
 
   return (
     <>
@@ -18,6 +25,17 @@ export default function WorkDetail({ project }: { project: WorkProject }) {
         title={project.name}
         description={project.tagline}
         breadcrumb={[{ label: 'Home', href: BASE }, { label: 'Work', href: `${BASE}/work` }, { label: project.name }]}
+        aside={
+          <HeroMeta
+            title="Concept snapshot"
+            rows={[
+              ['Format', project.type],
+              ['Disciplines', project.services.join(' · ')],
+              ['Status', 'Illustrative concept'],
+            ]}
+            links={asideLinks}
+          />
+        }
       >
         <ButtonLink href={`${BASE}/contact`}>Discuss a similar direction</ButtonLink>
         <ButtonLink href={`${BASE}/work`} variant="secondary">
@@ -25,25 +43,44 @@ export default function WorkDetail({ project }: { project: WorkProject }) {
         </ButtonLink>
       </PageHero>
 
-      <section className="mx-auto max-w-6xl px-6 pb-14">
+      <section className="mx-auto max-w-6xl px-6 pb-14 pt-12">
         <Reveal>
           <figure className="relative m-0 overflow-hidden rounded-[2rem] border border-white/10">
             <div className="aspect-[16/10] sm:aspect-[21/9]">
-              <img src={project.image} alt={`${project.name} illustrative concept visual`} className="h-full w-full object-cover" />
+              <img
+                src={project.image}
+                alt={`${project.name} illustrative concept visual`}
+                width={640}
+                height={520}
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${project.gradient} via-transparent to-[#0c1128]/30 mix-blend-multiply`} />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1128]/80 via-transparent to-[#0c1128]/20" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1128]/85 via-[#0c1128]/10 to-[#0c1128]/20" />
             <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-6 sm:p-8">
               <div>
                 <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-200 backdrop-blur">Illustrative concept</span>
                 <p className="mt-3 max-w-xl text-sm text-white/85 sm:text-base">{project.summary}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                {project.services.map(service => (
-                  <span key={service} className="rounded-full border border-white/20 bg-[#0c1128]/60 px-3 py-1 text-[11px] font-semibold text-white/80 backdrop-blur">
-                    {service}
-                  </span>
-                ))}
+                {project.services.map(name => {
+                  const match = services.find(service => service.title === name);
+                  return match ? (
+                    <Link
+                      key={name}
+                      href={`${BASE}/services/${match.slug}`}
+                      className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#0c1128]/60 px-3 py-1 text-[11px] font-semibold text-white/85 backdrop-blur transition hover:border-[#7ce7ff]/70 hover:text-white"
+                    >
+                      {name}
+                      <ArrowUpRight size={11} />
+                    </Link>
+                  ) : (
+                    <span key={name} className="rounded-full border border-white/20 bg-[#0c1128]/60 px-3 py-1 text-[11px] font-semibold text-white/80 backdrop-blur">
+                      {name}
+                    </span>
+                  );
+                })}
               </div>
             </figcaption>
           </figure>
@@ -96,10 +133,36 @@ export default function WorkDetail({ project }: { project: WorkProject }) {
                   This is a concept direction created to demonstrate GrowthForge&apos;s thinking. It does not represent a client engagement, result or endorsement.
                 </span>
               </div>
+              <div className="mt-6">
+                <Link
+                  href={`${BASE}/approach`}
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-gray-300 transition hover:text-white"
+                >
+                  See how we take ideas from brief to launch
+                  <ArrowUpRight size={15} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </article>
           </Reveal>
         </div>
       </section>
+
+      <RelatedInsights
+        slugs={connection.insights}
+        eyebrow="Read the thinking"
+        title="The ideas behind"
+        accent="this direction."
+        intro="Notes from our team that explore the strategy and craft decisions at work in this concept."
+      />
+
+      <RelatedServices
+        slugs={connection.services}
+        eyebrow="Built on"
+        title="Services behind"
+        accent="this direction."
+        intro="The disciplines that typically combine to bring this kind of concept to life."
+        className="pb-24 sm:pb-28"
+      />
 
       <section className="border-y border-white/5 bg-white/[.02] py-24">
         <div className="mx-auto max-w-6xl px-6">
@@ -116,7 +179,13 @@ export default function WorkDetail({ project }: { project: WorkProject }) {
               return (
                 <article key={item.slug} className="group relative flex overflow-hidden rounded-3xl border border-white/10 bg-[#0c1128]/70 transition hover:-translate-y-1 hover:border-white/25">
                   <div className="hidden w-40 shrink-0 overflow-hidden sm:block">
-                    <img src={item.image} alt={`${item.name} illustrative concept visual`} loading="lazy" className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105" />
+                    <img
+                      src={item.image}
+                      alt={`${item.name} illustrative concept visual`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105"
+                    />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{item.type} · Concept</span>
@@ -133,6 +202,20 @@ export default function WorkDetail({ project }: { project: WorkProject }) {
                 </article>
               );
             })}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm">
+            <Link href={`${BASE}/insights`} className="group inline-flex items-center gap-2 font-semibold text-gray-300 transition hover:text-white">
+              Read all insights
+              <ArrowUpRight size={15} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+            <Link href={`${BASE}/services`} className="group inline-flex items-center gap-2 font-semibold text-gray-300 transition hover:text-white">
+              Explore all services
+              <ArrowUpRight size={15} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+            <Link href={`${BASE}/agency`} className="group inline-flex items-center gap-2 font-semibold text-gray-300 transition hover:text-white">
+              Meet the agency
+              <ArrowUpRight size={15} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
       </section>

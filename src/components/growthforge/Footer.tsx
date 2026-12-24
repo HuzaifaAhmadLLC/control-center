@@ -3,7 +3,8 @@
 import { ArrowUpRight, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
-import { BASE, CONTACT_EMAIL, services } from './content';
+import { BASE, CONTACT_EMAIL, services, workProjects } from './content';
+import { insights } from './insights-content';
 
 const PROJECT_TYPES = [
   'Brand Strategy',
@@ -201,8 +202,8 @@ const companyLinks = [
 export default function Footer({ showForm = true }: { showForm?: boolean }) {
   return (
     <footer id="contact" className="relative overflow-hidden border-t border-white/5 bg-[#080c1c] pb-10 pt-24 sm:pt-32">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[#b026ff]/[.08] blur-[130px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#00f0ff]/[.06] blur-[130px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(176,38,255,.12)_0%,rgba(176,38,255,0)_68%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(0,240,255,.09)_0%,rgba(0,240,255,0)_68%)]" />
 
       <div className="relative mx-auto max-w-6xl px-6">
         {showForm && (
@@ -248,7 +249,7 @@ export default function Footer({ showForm = true }: { showForm?: boolean }) {
             <ul className="mt-4 space-y-2.5">
               {services.map(service => (
                 <li key={service.slug}>
-                  <Link href={`${BASE}/services/${service.slug}`} className="text-sm text-gray-400 transition hover:text-white">
+                  <Link href={`${BASE}/services/${service.slug}`} prefetch={false} className="text-sm text-gray-400 transition hover:text-white">
                     {service.title}
                   </Link>
                 </li>
@@ -261,7 +262,7 @@ export default function Footer({ showForm = true }: { showForm?: boolean }) {
             <ul className="mt-4 space-y-2.5">
               {companyLinks.map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-gray-400 transition hover:text-white">
+                  <Link href={link.href} prefetch={false} className="text-sm text-gray-400 transition hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -284,6 +285,44 @@ export default function Footer({ showForm = true }: { showForm?: boolean }) {
                 </Link>
               </div>
             )}
+          </div>
+        </div>
+
+        <div className="grid gap-8 border-b border-white/10 py-10 lg:grid-cols-[.75fr_1.25fr]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Concept work</p>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5">
+              {workProjects.map(project => (
+                <li key={project.slug}>
+                  <Link href={`${BASE}/work/${project.slug}`} prefetch={false} className="text-sm text-gray-400 transition hover:text-white">
+                    {project.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`${BASE}/work`}
+              prefetch={false}
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#9fe8ff] transition hover:text-white"
+            >
+              All concept work
+              <ArrowUpRight size={13} />
+            </Link>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-gray-600">
+              Every concept is an illustrative exploration, not a client engagement.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Latest insights</p>
+            <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+              {insights.map(insight => (
+                <li key={insight.slug}>
+                  <Link href={`${BASE}/insights/${insight.slug}`} prefetch={false} className="text-sm leading-snug text-gray-400 transition hover:text-white">
+                    {insight.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

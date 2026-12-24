@@ -2,12 +2,20 @@
 
 import { ArrowLeft, ArrowUpRight, Check, Clock } from 'lucide-react';
 import Link from 'next/link';
-import { BASE } from '../content';
-import { insights, type Insight } from '../insights-content';
-import { ButtonLink, CtaBand, Eyebrow, InsightCard, PageHero, Reveal } from '../ui';
+import { getInsightConnection } from '../connections';
+import { BASE, getService, getWorkProject } from '../content';
+import { getInsight, insights, type Insight } from '../insights-content';
+import { ServiceCard, WorkCard } from '../Related';
+import { ButtonLink, CtaBand, Eyebrow, InsightCard, PageHero, Reveal, SectionIntro } from '../ui';
 
 export default function InsightDetail({ insight }: { insight: Insight }) {
-  const related = insights.filter(item => item.slug !== insight.slug).slice(0, 3);
+  const connection = getInsightConnection(insight.slug);
+  const relatedService = getService(connection.service);
+  const relatedWork = getWorkProject(connection.work);
+  const connected = connection.related
+    .map(slug => getInsight(slug))
+    .filter((item): item is Insight => Boolean(item));
+  const related = (connected.length > 0 ? connected : insights.filter(item => item.slug !== insight.slug)).slice(0, 3);
 
   return (
     <>
@@ -24,7 +32,7 @@ export default function InsightDetail({ insight }: { insight: Insight }) {
         ]}
       />
 
-      <section className="mx-auto max-w-6xl px-6 pb-14">
+      <section className="mx-auto max-w-6xl px-6 pb-14 pt-10">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-5 text-sm text-gray-400">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -47,7 +55,13 @@ export default function InsightDetail({ insight }: { insight: Insight }) {
         <Reveal delay={0.08}>
           <figure className="relative m-0 mt-8 overflow-hidden rounded-[2rem] border border-white/10">
             <div className="aspect-[16/9] sm:aspect-[21/9]">
-              <img src={insight.cover} alt="" className="h-full w-full object-cover opacity-90" />
+              <img
+                src={insight.cover}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover opacity-90"
+              />
             </div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1128] via-[#0c1128]/20 to-transparent" />
             <figcaption className="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-2">
@@ -129,6 +143,34 @@ export default function InsightDetail({ insight }: { insight: Insight }) {
                   <Eyebrow tone="violet">Put this into practice</Eyebrow>
                   <h3 className="mt-4 text-2xl font-black leading-tight tracking-tight text-white">Want help applying this to your business?</h3>
                   <p className="mt-3 text-sm leading-relaxed text-gray-400">Bring us the context and we will turn the idea into a focused plan with clear next steps.</p>
+                  {(relatedService || relatedWork) && (
+                    <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4">
+                      {relatedService && (
+                        <Link
+                          href={`${BASE}/services/${relatedService.slug}`}
+                          className="group flex items-center justify-between gap-3 text-sm font-semibold text-[#9fe8ff] transition hover:text-white"
+                        >
+                          <span>
+                            <span className="block text-[10px] font-bold uppercase tracking-[.2em] text-gray-500">Related service</span>
+                            {relatedService.title}
+                          </span>
+                          <ArrowUpRight size={15} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
+                      )}
+                      {relatedWork && (
+                        <Link
+                          href={`${BASE}/work/${relatedWork.slug}`}
+                          className="group flex items-center justify-between gap-3 text-sm font-semibold text-[#9fe8ff] transition hover:text-white"
+                        >
+                          <span>
+                            <span className="block text-[10px] font-bold uppercase tracking-[.2em] text-gray-500">Concept to explore</span>
+                            {relatedWork.name} — {relatedWork.tagline}
+                          </span>
+                          <ArrowUpRight size={15} className="shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
+                      )}
+                    </div>
+                  )}
                   <div className="mt-6">
                     <ButtonLink href={`${BASE}/contact`} className="w-full">
                       Start a conversation
@@ -140,6 +182,18 @@ export default function InsightDetail({ insight }: { insight: Insight }) {
           </aside>
         </div>
       </section>
+
+      {(relatedService || relatedWork) && (
+        <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-28">
+          <SectionIntro eyebrow="Where this shows up" title="From thinking to" accent="practice.">
+            See how this point of view connects to the way we work with clients and the directions we explore.
+          </SectionIntro>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {relatedService && <ServiceCard slug={relatedService.slug} />}
+            {relatedWork && <WorkCard slug={relatedWork.slug} delay={0.06} />}
+          </div>
+        </section>
+      )}
 
       <section className="border-y border-white/5 bg-white/[.02] py-24">
         <div className="mx-auto max-w-6xl px-6">

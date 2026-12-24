@@ -3,6 +3,7 @@
 import { ArrowUpRight, FileCheck2 } from 'lucide-react';
 import Link from 'next/link';
 import { approachPhases, BASE, generalFaqs, principles, workingRhythm } from '../content';
+import { ExploreGrid } from '../Related';
 import { ButtonLink, CtaBand, Eyebrow, FaqList, PageHero, Reveal, SectionIntro } from '../ui';
 
 export default function ApproachPage() {
@@ -138,7 +139,7 @@ export default function ApproachPage() {
           <p className="max-w-xl text-sm leading-relaxed text-gray-400">
             Curious how engagements are scoped? See our sprint, project and growth-partner models on the services page.
           </p>
-          <Link href={`${BASE}/services`} className="group inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-[#00f0ff]">
+          <Link href={`${BASE}/services#engagement`} className="group inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-[#00f0ff]">
             Ways to work together
             <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
@@ -167,6 +168,47 @@ export default function ApproachPage() {
           </Reveal>
         </div>
       </section>
+
+      <ExploreGrid
+        className="border-t border-white/5 bg-white/[.02] py-24 sm:py-28"
+        eyebrow="Keep exploring"
+        title="See the method"
+        accent="in motion."
+        items={[
+          {
+            label: 'Services',
+            title: 'Six connected disciplines',
+            text: 'The capabilities we bring together to turn a clear position into a stronger experience and sustainable growth.',
+            href: `${BASE}/services`,
+            cta: 'Explore services',
+            accent: 'cyan',
+          },
+          {
+            label: 'Work',
+            title: 'Concepts in practice',
+            text: 'Illustrative directions that show how strategy, story and interaction come together in the work.',
+            href: `${BASE}/work`,
+            cta: 'View concept work',
+            accent: 'violet',
+          },
+          {
+            label: 'Insights',
+            title: 'Thinking behind the method',
+            text: 'Practical notes on positioning, digital experience and measurement from the team doing the work.',
+            href: `${BASE}/insights`,
+            cta: 'Read insights',
+            accent: 'blue',
+          },
+          {
+            label: 'Agency',
+            title: 'Who you will work with',
+            text: 'Meet the senior team, the values that keep us honest and the way we decide what work to take on.',
+            href: `${BASE}/agency`,
+            cta: 'Meet the agency',
+            accent: 'emerald',
+          },
+        ]}
+      />
 
       <CtaBand
         eyebrow="Next step"

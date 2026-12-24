@@ -33,7 +33,30 @@ export default function PreviewNotFound() {
           >
             Explore services
           </Link>
+          <Link
+            href={`${BASE}/work`}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:border-[#00f0ff] hover:text-[#00f0ff]"
+          >
+            View concept work
+          </Link>
+          <Link
+            href={`${BASE}/insights`}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:border-[#00f0ff] hover:text-[#00f0ff]"
+          >
+            Read insights
+          </Link>
         </div>
+        <nav aria-label="Helpful links" className="relative mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-500">
+          <Link href={`${BASE}/approach`} className="transition hover:text-white">
+            Approach
+          </Link>
+          <Link href={`${BASE}/agency`} className="transition hover:text-white">
+            Agency
+          </Link>
+          <Link href={`${BASE}/contact`} className="transition hover:text-white">
+            Contact
+          </Link>
+        </nav>
       </main>
       <Footer showForm={false} />
     </div>

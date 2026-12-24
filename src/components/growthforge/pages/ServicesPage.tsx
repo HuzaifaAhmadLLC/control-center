@@ -3,6 +3,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { ACCENTS, BASE, engagementModels, services } from '../content';
+import { RelatedInsights, RelatedWork } from '../Related';
 import { ButtonLink, CheckList, CtaBand, Eyebrow, PageHero, Reveal, SectionIntro, serviceIcons } from '../ui';
 
 export default function ServicesPage() {
@@ -75,7 +76,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/5 bg-white/[.02] py-24 sm:py-28">
+      <section id="engagement" className="scroll-mt-24 border-y border-white/5 bg-white/[.02] py-24 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <SectionIntro eyebrow="Ways to work together" title="Right-sized for the" accent="decision in front of you." tone="violet">
             Some teams need a sharp sprint. Others need a full launch or a long-term growth partner. We scope the engagement around the outcome, not a one-size-fits-all package.
@@ -134,6 +135,23 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <RelatedWork
+        slugs={['pixzen', 'wander', 'future']}
+        eyebrow="In practice"
+        title="See how the disciplines"
+        accent="show up in the work."
+        intro="A few illustrative concept directions that show strategy, design and growth working together. Each one is clearly labelled as a concept exploration, not a client engagement."
+      />
+
+      <RelatedInsights
+        slugs={['positioning-before-promotion', 'website-that-explains-itself', 'brand-consistency-without-boredom']}
+        eyebrow="From the journal"
+        title="Read the thinking"
+        accent="behind the services."
+        intro="Short, practical notes on the questions that come up most often before a team decides where to start."
+        className="border-t border-white/5 bg-white/[.02] py-24 sm:py-28"
+      />
 
       <CtaBand
         title="Not sure which service you need first?"

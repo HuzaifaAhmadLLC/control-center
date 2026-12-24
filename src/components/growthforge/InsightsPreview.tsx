@@ -12,15 +12,16 @@ export default function InsightsPreview() {
   const shown = [featured, ...rest];
 
   return (
-    <section id="insights" className="py-24 sm:py-32">
+    <section id="insights" className="gf-defer scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionIntro eyebrow="Insights" title="Useful thinking." accent="No filler.">
-            Practical notes on positioning, digital experience and growth from the people doing the work. No gated PDFs, no trend chasing.
+          <SectionIntro eyebrow="Insights" title="Thinking we use" accent="every day.">
+            Practical notes on positioning, digital experience and growth from the people doing the work. No gated PDFs,
+            no trend chasing.
           </SectionIntro>
           <Link
             href={`${BASE}/insights`}
-            className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-bold text-gray-200 transition hover:border-[#00f0ff] hover:text-[#00f0ff]"
+            className="group hidden items-center gap-2 rounded-sm text-sm font-semibold text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7ce7ff]/60 sm:inline-flex"
           >
             Read all insights
             <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -34,6 +35,14 @@ export default function InsightsPreview() {
             </Reveal>
           ))}
         </div>
+
+        <Link
+          href={`${BASE}/insights`}
+          className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white sm:hidden"
+        >
+          Read all insights
+          <ArrowUpRight size={16} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </section>
   );
