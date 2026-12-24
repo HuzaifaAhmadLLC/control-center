@@ -60,7 +60,7 @@ These are ongoing guardrails, not release blockers — the site is live and comp
 - Real client proof, approved case studies and testimonials should replace concept entries only when supplied and approved.
 - Service packages, pricing model and lead qualification process are still owner decisions.
 - Privacy and Terms pages are practical templates and should receive final legal review before commercial reliance.
-- MongoDB Atlas (`MONGODB_URI` / `MONGODB_DB`) is not yet configured. Leads currently fall back to the local queue, or in-memory storage on serverless production; configure Atlas for durable lead capture.
+- MongoDB Atlas (`MONGODB_URI` / `MONGODB_DB`) is not yet configured. Local development writes to the git-ignored queue file; Vercel cannot persist leads without MongoDB and the API reports the failure instead of claiming success. Configure Atlas before accepting production enquiries.
 - Analytics/tag manager IDs are not installed; add an approved measurement tool if campaign reporting is required.
 
 ## QA evidence summary

@@ -203,7 +203,7 @@ export default function ProjectsPage() {
             </div>
             <div className="mt-5">
               <h3 className="font-semibold">Assigned agent pipeline</h3>
-              <div className="grid sm:grid-cols-2 gap-2 mt-3">{selectedProject.agentIds.map(id => { const agent = data.agents.find(a => a.id === id); return agent ? <div key={id} className="flex items-center gap-2 rounded-lg border border-slate-100 p-2 text-sm"><span className={`office-light ${agent.workingState === 'Working' ? 'on' : agent.workingState === 'Blocked' ? 'danger' : 'idle'}`} /><span className="truncate">{agent.name}</span><span className="ml-auto text-xs text-slate-500">{agent.trainingProgress || 0}% trained</span></div> : null; })}</div>
+              <div className="grid sm:grid-cols-2 gap-2 mt-3">{selectedProject.agentIds.map(id => { const agent = data.agents.find(a => a.id === id); return agent ? <div key={id} className="flex items-center gap-2 rounded-lg border border-slate-100 p-2 text-sm"><span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-slate-300" /><span className="truncate">{agent.name}</span><span className="ml-auto text-xs text-slate-500">Role profile</span></div> : null; })}</div>
             </div>
             <div className="flex justify-end mt-6"><button className="btn btn-outline" onClick={() => setSelectedProject(null)}>Close</button></div>
           </div>

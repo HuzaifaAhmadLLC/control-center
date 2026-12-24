@@ -9,7 +9,7 @@ export default function PreviewNotFound() {
     <div className="growthforge-page min-h-screen w-full overflow-x-clip bg-[#0c1128] text-white selection:bg-blue-500/30">
       <Navbar />
       <main id="main-content" className="relative flex min-h-[78vh] flex-col items-center justify-center px-6 pb-24 pt-40 text-center">
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-32 h-96 w-96 -translate-x-1/2 rounded-full bg-[#b026ff]/10 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-20 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(176,38,255,.14)_0%,rgba(176,38,255,0)_68%)]" />
         <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-40 h-72 w-72 -translate-x-1/2 rounded-full border border-[#00f0ff]/20 [transform:translateX(-50%)_perspective(800px)_rotateX(62deg)_rotateZ(-18deg)]" />
         <p className="relative text-xs font-bold uppercase tracking-[.35em] text-[#00f0ff]">404 / Off the map</p>
         <h1 className="relative mt-6 max-w-4xl text-5xl font-black leading-[.98] tracking-tighter text-white sm:text-7xl">

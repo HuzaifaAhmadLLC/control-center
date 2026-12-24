@@ -1,12 +1,21 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getService, getWorkProject } from '@/components/growthforge/content';
-import { getInsight } from '@/components/growthforge/insights-content';
+import { getService, getWorkProject, services, workProjects } from '@/components/growthforge/content';
+import { getInsight, insights } from '@/components/growthforge/insights-content';
 import GrowthForgeInnerPage from '@/components/growthforge/InnerPage';
 import { GROWTHFORGE_SLUG } from '@/components/growthforge/routes';
 import LocalProjectPreview from '@/components/preview/LocalProjectPreview';
 
 const GF_SLUG = GROWTHFORGE_SLUG;
+
+// Prerender every service, concept-work and insight detail page as static HTML.
+export function generateStaticParams() {
+  return [
+    ...services.map(service => ({ slug: GF_SLUG, page: 'services', detail: service.slug })),
+    ...workProjects.map(project => ({ slug: GF_SLUG, page: 'work', detail: project.slug })),
+    ...insights.map(insight => ({ slug: GF_SLUG, page: 'insights', detail: insight.slug })),
+  ];
+}
 
 type Params = { slug: string; page: string; detail: string };
 

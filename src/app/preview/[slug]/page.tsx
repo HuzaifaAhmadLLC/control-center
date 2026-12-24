@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
 import GrowthForgeApp from '@/components/growthforge/App';
+import { GROWTHFORGE_SLUG } from '@/components/growthforge/routes';
 import LocalProjectPreview from '@/components/preview/LocalProjectPreview';
 
-const GF_SLUG = 'growthforge-marketing-agency';
+const GF_SLUG = GROWTHFORGE_SLUG;
+
+// Prerender the GrowthForge home at build time so Vercel can serve static HTML
+// from the edge. Other project slugs still render on demand.
+export function generateStaticParams() {
+  return [{ slug: GF_SLUG }];
+}
 
 export const metadata: Metadata = {
   title: 'GrowthForge — Strategy, Design & Growth',

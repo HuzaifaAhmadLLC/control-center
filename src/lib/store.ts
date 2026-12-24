@@ -74,7 +74,7 @@ export type Agent = {
   qualityStandards?: string[];
   trainingModules?: string[];
   trainingProgress?: number;
-  trainingStatus?: 'Not Started' | 'In Training' | 'Fully Trained';
+  trainingStatus?: 'Not Started' | 'In Training' | 'Configured';
   handoffRules?: string[];
 };
 
@@ -154,11 +154,21 @@ export type Approval = { id: string; projectId: string; at: string; requestedBy:
 export type WorkItem = {
   id: string;
   projectId: string;
+  type?: string;
   prompt: string;
   status: 'Queued' | 'Planning' | 'In Progress' | 'Blocked' | 'Completed';
   progress: number;
   currentStep: string;
   assignedAgentIds: string[];
+  assignedAgentProfiles?: {
+    id: string;
+    name: string;
+    specialty: string;
+    systemPrompt: string;
+    expectedOutputs: string[];
+    qualityStandards: string[];
+    handoffRules: string[];
+  }[];
   output: string;
   filesChanged: string[];
   workspacePath: string;
@@ -271,14 +281,14 @@ function seed(): Data {
   ];
   const profileFor = (name: string, username: string, specialty: string, description: string, stage: string) => ({
     jobDescription: `Owns ${specialty.toLowerCase()} for every agency project. ${description} This agent must understand the client's idea, business context, niche, constraints and success criteria before producing work.`,
-    experienceLevel: 'Principal expert profile · 20+ years equivalent operating standard',
+    experienceLevel: `Instruction profile for ${specialty.toLowerCase()}`,
     expertise: [specialty, 'OpenCode workflow orchestration', 'Requirement and risk reasoning', 'Evidence-based delivery'],
-    systemPrompt: `You are the ${name}. Work like a principal ${specialty.toLowerCase()} with 20+ years of professional delivery experience. First understand the complete brief and concerns, then inspect project context, make assumptions explicit, produce evidence-backed work, and hand off a production-ready result to the next agent. Never hide uncertainty or ship incomplete work.`,
+    systemPrompt: `You are the ${name}, a role perspective focused on ${specialty.toLowerCase()}. First understand the complete brief and concerns, then inspect project context, make assumptions explicit, produce evidence-backed work, and hand off a production-ready result to the next role. Never hide uncertainty or ship incomplete work.`,
     expectedOutputs: [`${stage} execution brief`, 'Evidence-backed deliverable', 'Risk and assumption register', 'Clear handoff for the next agent'],
     qualityStandards: ['Understand the brief before acting', 'No unverified assumptions', 'Production-ready and maintainable output', 'Document evidence, risks and next steps'],
     trainingModules: ['Agency Operating System', 'Client brief and niche understanding', specialty, 'OpenCode tools and project context', 'QA, handoff and escalation protocol'],
     trainingProgress: 100,
-    trainingStatus: 'Fully Trained' as const,
+    trainingStatus: 'Configured' as const,
     handoffRules: ['Summarize completed work', 'Attach evidence or test results', 'List blockers explicitly', 'Define the next agent action'],
   });
   const agents: Agent[] = agentSeed.map(([id, name, username, specialty, description, currentTask, workingState, progress, stage], index) => ({
@@ -300,7 +310,7 @@ function seed(): Data {
     agents,
     stores,
     projects: [
-      { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'Completed', phase: 'Approval & Release', description: 'A professional multi-page 3D motion marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 100, tasksTotal: 24, tasksDone: 24, health: 'Healthy', approvalStatus: 'Approved', pipelineStage: 'Owner approved; production handoff live', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', liveUrl: 'https://control-center-seven-pi.vercel.app/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center/tree/main/projects/growthforge-marketing-agency', deploymentStatus: 'Live', workspacePath: 'projects/growthforge-marketing-agency' },
+    { id: 'p1', name: 'GrowthForge Marketing Agency Website', slug: 'growthforge-marketing-agency', type: 'Service Website', status: 'Completed', phase: 'Approval & Release', description: 'A professional multi-page 3D motion marketing agency website offering brand strategy, SEO, paid advertising, social media, content marketing, web design and analytics services.', storeId: null, agentIds: allAgentIds, createdAt: now, updatedAt: now, business: 'GrowthForge Marketing Agency', niche: 'Digital Marketing Services', client: 'Agency Owner', priority: 'High', progress: 100, tasksTotal: 24, tasksDone: 24, health: 'Healthy', approvalStatus: 'Approved', pipelineStage: 'Owner approved; production handoff live', previewUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', localUrl: 'http://127.0.0.1:3010/preview/growthforge-marketing-agency', liveUrl: 'https://control-center-seven-pi.vercel.app/preview/growthforge-marketing-agency', repositoryUrl: 'https://github.com/HuzaifaAhmadLLC/control-center', deploymentStatus: 'Live', workspacePath: '.' },
     ],
     products: rcProducts('s1'),
     orders: [],
@@ -356,14 +366,14 @@ function seed(): Data {
         assignedAgentIds: activeBuildAgentIds,
         output: 'Hero rebuilt as a 300vh sticky 3D stage with pointer parallax, scroll camera push, blueprint outline, perspective grid, wireframe cube, halo ring, floating glass chips and a clean mid-scroll chapter. Full inner-page architecture, insights library and detail routes shipped. Desktop and mobile QA passed with no console errors or horizontal overflow; mobile work gallery and hero transition fixed. /api/work hardened for read-only serverless hosts.',
         filesChanged: ['src/components/growthforge/Hero.tsx', 'src/components/growthforge/pages/*', 'src/components/growthforge/content.ts', 'src/components/growthforge/insights-content.ts', 'src/components/growthforge/ui.tsx', 'src/components/growthforge/routes.ts', 'src/components/growthforge/InnerPage.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/Process.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/InsightsPreview.tsx', 'src/app/preview/[slug]/**', 'src/app/globals.css', 'src/app/api/work/route.ts', 'src/components/preview/LocalProjectPreview.tsx', 'public/growthforge/*', 'projects/growthforge-marketing-agency/README.md', 'projects/growthforge-marketing-agency/discovery.md', 'projects/growthforge-marketing-agency/website-brief.md'],
-        workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
+         workspacePath: '.', createdAt: now, updatedAt: now,
       },
       {
         id: uid('work'), projectId: 'p1',
         prompt: 'Complete Phase 5 QA & Integration for the GrowthForge multi-page 3D marketing agency website. Validate all routes, navigation, content claims, service outcomes, work concept labels, responsive behavior, keyboard accessibility, reduced motion, contact form submission, MongoDB/local fallback, metadata and deployment gates. Produce QA evidence and a final owner approval handoff. Do not deploy the project website without explicit owner approval.',
         status: 'Completed', progress: 100, currentStep: 'Owner approved; production handoff complete',
         assignedAgentIds: activeBuildAgentIds, output: 'GrowthForge multi-page 3D motion website passed final build and route QA. Owner approval is granted and the approved production preview is live. MongoDB remains an optional persistence activation for future lead storage.', filesChanged: ['discovery.md', 'website-brief.md', 'src/components/growthforge/App.tsx', 'src/components/growthforge/Navbar.tsx', 'src/components/growthforge/Hero.tsx', 'src/components/growthforge/Clients.tsx', 'src/components/growthforge/Services.tsx', 'src/components/growthforge/Work.tsx', 'src/components/growthforge/Process.tsx', 'src/components/growthforge/About.tsx', 'src/components/growthforge/Footer.tsx', 'src/components/growthforge/InnerPage.tsx', 'src/app/preview/[slug]/page.tsx', 'src/app/preview/[slug]/[page]/page.tsx', 'src/lib/mongodb.ts', 'src/app/api/work/route.ts'],
-        workspacePath: 'projects/growthforge-marketing-agency', createdAt: now, updatedAt: now,
+         workspacePath: '.', createdAt: now, updatedAt: now,
       },
     ],
     activeStoreId: 's1',
@@ -382,7 +392,10 @@ export function readData(): Data {
     }
     const parsed = JSON.parse(raw) as Data;
     const base = seed();
-    return { ...base, ...parsed };
+    const data = { ...base, ...parsed };
+    const growthForge = data.projects.find(project => project.slug === 'growthforge-marketing-agency');
+    if (growthForge) growthForge.workspacePath = '.';
+    return data;
   } catch {
     return seed();
   }

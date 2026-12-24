@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import GrowthForgeInnerPage from '@/components/growthforge/InnerPage';
-import { GROWTHFORGE_SLUG, isGrowthForgePage, type GrowthForgePage } from '@/components/growthforge/routes';
+import { GROWTHFORGE_PAGES, GROWTHFORGE_SLUG, isGrowthForgePage, type GrowthForgePage } from '@/components/growthforge/routes';
 import LocalProjectPreview from '@/components/preview/LocalProjectPreview';
 
 const GF_SLUG = GROWTHFORGE_SLUG;
+
+// Prerender all GrowthForge inner pages at build time; other slugs stay dynamic.
+export function generateStaticParams() {
+  return GROWTHFORGE_PAGES.map(page => ({ slug: GF_SLUG, page }));
+}
 
 const PAGE_META: Record<GrowthForgePage, { title: string; description: string }> = {
   services: {

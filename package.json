@@ -9,7 +9,9 @@
     "start": "next start -p 3010",
     "lint": "next lint",
     "db:init": "node scripts/init-db.mjs",
-    "worker": "node scripts/opencode-worker.mjs"
+    "worker": "node scripts/opencode-worker.mjs",
+    "agency:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-agency.ps1",
+    "agency:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-local-agency.ps1"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

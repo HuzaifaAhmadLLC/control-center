@@ -58,12 +58,14 @@ A premium multi-page 3D/motion marketing agency website built inside the Control
 
 ## Workflow
 
-1. Owner sends the idea or change request in Project ChatGPT.
-2. The request enters the local Live Work Queue.
-3. `npm run worker` gives the request to the local OpenCode worker (requires `opencode` on PATH).
-4. Agents inspect, plan, build and test inside this workspace.
+1. Owner sends the idea or change request in Project Chat.
+2. The request enters the local Live Work Queue with a snapshot of the project’s role instructions.
+3. `npm run worker` gives queued project tasks to one local OpenCode CLI process.
+4. That worker inspects, plans, edits and tests the repository; the role profiles are instructions, not separate parallel bots.
 5. Owner reviews final QA and approves deployment.
 6. Only after approval is a Vercel live URL added.
+
+The worker can only see a queue on the same machine. The Vercel-hosted dashboard is not connected to the local worker; use the local Control Center or provision a persistent shared queue and hosted worker.
 
 ## Motion / 3D reference skill
 
