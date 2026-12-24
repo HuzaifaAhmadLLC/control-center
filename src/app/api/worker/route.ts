@@ -17,6 +17,17 @@ type WorkerRecord = {
 };
 
 export async function GET() {
+  if (process.env.VERCEL) {
+    return NextResponse.json({
+      online: false,
+      state: 'offline',
+      heartbeatAt: null,
+      currentWorkId: null,
+      currentStep: 'Vercel cannot reach a worker running on your PC',
+      error: null,
+      scope: 'local-machine',
+    }, { headers: { 'Cache-Control': 'no-store' } });
+  }
   try {
     const record = JSON.parse(await readFile(statusFile, 'utf8')) as WorkerRecord;
     const heartbeat = record.heartbeatAt ? Date.parse(record.heartbeatAt) : 0;
